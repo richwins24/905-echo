@@ -804,6 +804,24 @@
     .trip-lyrics summary::-webkit-details-marker { display:none; }.trip-lyrics summary::marker { content:''; }.trip-lyrics-toggle { display:grid; width:2.3rem; height:2.3rem; flex:0 0 auto; place-items:center; border:1px solid rgba(253,186,116,.24); border-radius:50%; color:#fcd38d; background:rgba(251,191,36,.08); transition:transform .2s ease; }.trip-lyrics[open] .trip-lyrics-toggle { transform:rotate(180deg); }.trip-lyrics-body { max-height:34rem; overflow-y:auto; padding-right:.5rem; }.trip-lyrics-body h4 { margin-bottom:.5rem; color:#fcd38d; font-size:.76rem; font-weight:900; letter-spacing:.04em; }.trip-lyrics-body p + p { margin-top:.65rem; }.trip-lyrics-body section { border-left:2px solid rgba(253,186,116,.24); padding-left:.85rem; }
     @media (max-width:480px) { .trip-memory-grid { gap:.35rem; }.trip-memory-card { min-height:4.5rem; border-radius:.75rem; }.trip-card-icon { font-size:1rem; }.trip-card-label { font-size:.55rem; }.trip-stop b { font-size:.61rem; }.trip-hero { padding:1rem; } }
 
+    /* 畢旅雙歌企劃：主推曲與第二首歌詞切換 */
+    #tripDualSongSection { border:1px solid rgba(253,186,116,.22); background:radial-gradient(ellipse at 92% 0%,rgba(251,191,36,.12),transparent 36%),linear-gradient(145deg,rgba(15,23,42,.94),rgba(30,41,59,.78)); box-shadow:0 18px 48px rgba(2,6,23,.22); }
+    .trip-song-tab { min-height:3.2rem; border:1px solid rgba(148,163,184,.2); border-radius:.9rem; padding:.65rem .85rem; color:#cbd5e1; background:rgba(15,23,42,.62); text-align:left; transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+    .trip-song-tab:hover { transform:translateY(-1px); border-color:rgba(253,186,116,.45); }
+    .trip-song-tab[aria-selected="true"] { border-color:rgba(253,186,116,.72); color:#fff7ed; background:linear-gradient(110deg,rgba(245,158,11,.2),rgba(45,212,191,.1)); box-shadow:0 0 0 2px rgba(245,158,11,.08); }
+    .trip-song-tab .trip-song-tab-title { display:block; font-size:.78rem; font-weight:900; line-height:1.45; }
+    .trip-song-tab .trip-song-tab-meta { display:block; margin-top:.12rem; color:#94a3b8; font-size:.62rem; }
+    .trip-song-panel { border:1px solid rgba(253,186,116,.16); border-radius:1.2rem; background:rgba(2,6,23,.34); }
+    .trip-song-panel[hidden] { display:none !important; }
+    .trip-lyrics-scroll { max-height:min(34rem,65vh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(253,186,116,.4) rgba(15,23,42,.6); }
+    .trip-lyric-block { padding:.95rem 1rem; border-left:2px solid rgba(253,186,116,.28); border-radius:.15rem .75rem .75rem .15rem; background:linear-gradient(100deg,rgba(251,191,36,.045),transparent 72%); }
+    .trip-lyric-block + .trip-lyric-block { margin-top:.65rem; }
+    .trip-lyric-label { margin-bottom:.45rem; color:#fcd38d; font-size:.68rem; font-weight:900; letter-spacing:.06em; }
+    .trip-lyric-text { white-space:pre-line; color:#e2e8f0; font-size:.82rem; line-height:1.9; }
+    @media (max-width:480px) { .trip-song-tab { padding:.55rem .65rem; }.trip-lyric-block { padding:.75rem; }.trip-lyric-text { font-size:.78rem; } }
+    @media (prefers-reduced-motion:reduce) { .trip-song-tab { transition:none; } }
+
+
     /* 只有畢業旅行主題的全螢幕 KTV 使用新底部播放器；舊主題播放器不變 */
     #travelKtvControlBar { display:none; }
     body.theme-travel #ktvControlBar { display:none !important; }
@@ -1258,6 +1276,108 @@
         <div class="trip-stop"><span>04</span><b>安平・回憶停靠的地方</b></div>
       </div>
     </div>
+
+    <section id="tripDualSongSection" class="mt-5 rounded-3xl border p-4 sm:p-6" aria-labelledby="tripDualSongTitle">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div><p class="trip-kicker-small">905 GRADUATION TRIP · TWO SONGS</p><h3 id="tripDualSongTitle" class="mt-1 text-xl font-black text-white sm:text-2xl">畢業旅行雙歌企劃</h3><p class="mt-1 text-xs leading-5 text-slate-400">一首唱著沿途同行，一首想把相聚的日子再留久一點。</p></div>
+        <span class="trip-coming-soon mt-0"><i class="fa-solid fa-music" aria-hidden="true"></i> 兩首歌・同一段回憶</span>
+      </div>
+      <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2" role="tablist" aria-label="畢業旅行雙歌選曲">
+        <button id="tripSongTabAlong" type="button" class="trip-song-tab" role="tab" aria-selected="true" aria-controls="tripSongPanelAlong" data-trip-song-tab="along">
+          <span class="flex items-center justify-between gap-2"><span class="trip-song-tab-title">沿途有你</span><span class="rounded-full border border-amber-200/30 bg-amber-300/15 px-2 py-0.5 text-[9px] font-black text-amber-200">主推歌曲</span></span>
+          <span class="trip-song-tab-meta">905 畢業旅行主題曲</span>
+        </button>
+        <button id="tripSongTabKeepDay" type="button" class="trip-song-tab" role="tab" aria-selected="false" aria-controls="tripSongPanelKeepDay" data-trip-song-tab="keep-day">
+          <span class="flex items-center justify-between gap-2"><span class="trip-song-tab-title">再把這一天留久一點</span><span class="rounded-full border border-teal-200/25 bg-teal-300/10 px-2 py-0.5 text-[9px] font-bold text-teal-200">第二首</span></span>
+          <span class="trip-song-tab-meta">寫給不想太快翻篇的我們</span>
+        </button>
+      </div>
+
+      <div id="tripSongPanelAlong" class="trip-song-panel mt-3 p-4 sm:p-5" role="tabpanel" aria-labelledby="tripSongTabAlong" data-trip-song-panel="along">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><p class="trip-kicker-small">FEATURED · 主推</p><h4 class="mt-1 text-lg font-black text-white">沿途有你</h4><p class="mt-1 max-w-2xl text-sm leading-7 text-slate-300">寫給 905 畢業旅行與青春同行的主題曲。從一起出發到沿途看風景，最珍貴的，是有你們在身旁。</p></div>
+          <button type="button" class="trip-primary-btn shrink-0" data-trip-play-title="沿途有你"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放主推歌曲</button>
+        </div>
+      </div>
+
+      <div id="tripSongPanelKeepDay" class="trip-song-panel mt-3 p-4 sm:p-5" role="tabpanel" aria-labelledby="tripSongTabKeepDay" data-trip-song-panel="keep-day" hidden>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div><p class="trip-kicker-small">SONG 02 · 第二首</p><h4 class="mt-1 text-lg font-black text-white">再把這一天留久一點</h4><p class="mt-1 text-xs text-slate-400">柔和鋼琴與弦樂，收藏那些一起走過、還沒說完的話。</p></div>
+          <button type="button" class="trip-primary-btn shrink-0" data-trip-play-title="再把這一天留久一點"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放第二首</button>
+        </div>
+        <div class="trip-lyrics-scroll rounded-2xl border border-white/10 bg-slate-950/35 p-3 sm:p-4" aria-label="再把這一天留久一點完整歌詞">
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Intro｜柔和鋼琴前奏</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Verse 1｜年輕男聲、低音輕柔</p><p class="trip-lyric-text">車窗外的風景　一直向後退
+有人靠著窗　有人還在聊天
+相機裡的照片　拍了一遍又一遍
+好像這樣　就能把時間留住一些
+
+走過陌生的街　看過不同的天
+那些隨口說的話　現在想起特別珍貴
+原本以為只是　普通的一次旅行
+卻沒想到　會這麼捨不得離開</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Pre-Chorus｜慢慢加入大提琴</p><p class="trip-lyric-text">我們總說　下次還有機會
+卻忘了時間　不會為誰停歇
+當熟悉的笑聲　又在耳邊出現
+才發現這幾天　真的好值得紀念</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Chorus｜溫柔深情、旋律簡單好唱</p><p class="trip-lyric-text">能不能再把這一天　留久一點
+讓我們再多笑幾遍
+那些一起走過的路　看過的風景
+都成了不想忘記的畫面
+
+能不能再把這一刻　留在身邊
+別讓故事這麼快就翻篇
+如果明天　我們回到各自的世界
+至少記得　我們曾有過這幾天</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Verse 2｜加入輕柔木吉他</p><p class="trip-lyric-text">還記得誰在車上　唱著那首歌
+還記得誰的笑聲　總是特別大聲
+那些沒有計畫　卻發生的片刻
+現在想起來　比風景還值得
+
+夜晚的燈光　映在每個人的臉
+聊著以後　聊著還沒實現的明天
+那時候誰也沒有想過
+這樣的日子　會過得這麼快</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Pre-Chorus 2｜弦樂逐漸加入</p><p class="trip-lyric-text">或許以後　我們會走得很遠
+也許不再　每天見到彼此的臉
+但那些一起經歷過的瞬間
+我想會一直　留在某個夏天</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Chorus｜情緒加深，保持自然</p><p class="trip-lyric-text">能不能再把這一天　留久一點
+讓我們再多笑幾遍
+那些一起走過的路　看過的風景
+都成了不想忘記的畫面
+
+能不能再把這一刻　留在身邊
+別讓故事這麼快就翻篇
+如果明天　我們回到各自的世界
+至少記得　我們曾有過這幾天</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Bridge｜鋼琴與大提琴，真誠演唱</p><p class="trip-lyric-text">其實還有好多話　沒有說完
+還有好多地方　想和你們一起看
+如果時間真的　能夠慢一點
+我想再看看　現在的每一張笑臉
+
+也許我們　不會永遠走在一起
+但至少這段路　我們沒有缺席
+等到多年以後　再次想起今天
+希望我們　還記得彼此的笑臉</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Final Chorus｜完整弦樂，感情加深但不嘶吼</p><p class="trip-lyric-text">能不能再把這一天　留久一點
+讓這段回憶　再多一些時間
+那些曾經以為　平凡不過的瞬間
+原來都是青春　最珍貴的紀念
+
+就算有一天　我們走向不同終點
+就算見面的機會　慢慢少了一些
+當某首熟悉的歌　再次在耳邊出現
+我會想起　我們一起走過的那幾天</p></div>
+          <div class="trip-lyric-block"><p class="trip-lyric-label">Outro｜鋼琴慢慢淡出</p><p class="trip-lyric-text">車窗外的風景　還在向後退
+這一次　真的要說再見
+
+謝謝這幾天
+也謝謝　一起走過的我們。</p></div>
+        </div>
+      </div>
+      <p id="tripSongPlayerStatus" class="mt-3 min-h-5 text-xs text-slate-400" role="status" aria-live="polite">主推歌曲：沿途有你。</p>
+    </section>
 
     <div class="mt-5 grid gap-5 lg:grid-cols-[.9fr_1.1fr]">
       <section class="trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripGameTitle">
@@ -3366,6 +3486,50 @@
       });
       startBtn.addEventListener('click', startGame); resetBtn.addEventListener('click', resetGame);
       updateBest(); resetGame();
+    })();
+
+    // ===== 畢旅雙歌企劃：切換曲目介紹／歌詞並連結歌曲庫 =====
+    (() => {
+      const tabs = [...document.querySelectorAll('[data-trip-song-tab]')];
+      const panels = [...document.querySelectorAll('[data-trip-song-panel]')];
+      const status = document.getElementById('tripSongPlayerStatus');
+      if (!tabs.length || !panels.length) return;
+      function selectTripSong(key) {
+        tabs.forEach(tab => {
+          const active = tab.dataset.tripSongTab === key;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.dataset.tripSongPanel !== key; });
+        if (status) status.textContent = key === 'along' ? '主推歌曲：沿途有你。' : '第二首：再把這一天留久一點。';
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTripSong(tab.dataset.tripSongTab));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+            : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[nextIndex].focus();
+          selectTripSong(tabs[nextIndex].dataset.tripSongTab);
+        });
+      });
+      document.querySelectorAll('[data-trip-play-title]').forEach(button => {
+        button.addEventListener('click', () => {
+          const title = button.dataset.tripPlayTitle;
+          const exact = songs.find(song => String(song.title || '').trim() === title);
+          const match = exact || songs.find(song => String(song.title || '').includes(title));
+          if (!match) {
+            if (status) status.textContent = `「${title}」歌詞已收錄；音檔尚未加入 music/songs.json，因此目前無法播放。`;
+            return;
+          }
+          if (typeof window.playSongById === 'function') {
+            window.playSongById(match.id);
+            if (status) status.textContent = `已載入「${title}」至下方播放器。`;
+          }
+        });
+      });
+      selectTripSong('along');
     })();
 
     // ===== ⏩ ⏪ 快進 5 秒 / 後退 5 秒 =====
