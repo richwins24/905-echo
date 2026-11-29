@@ -1,3 +1,4 @@
+
 [
   {
     "id": 1,
@@ -62,5 +63,14 @@
     "cover": "music/covers/cover-07.png",
     "src": "music/mp3/song-07.mp3",
     "lyrics_file": "music/lyrics/song-07.json"
+  },
+  {
+    "id": 8,
+    "title": "把今天留久一點",
+    "intro": "有些旅程，原本以為只是平凡的一次旅行，卻在即將告別時，才發現每個笑聲與瞬間都如此珍貴。希望時間能再慢一點，讓我們把一起走過的日子，留在青春最美好的回憶裡。",
+    "genre": "畢業旅行",
+    "cover": "music/covers/cover-08.png",
+    "src": "music/mp3/song-08.mp3",
+    "lyrics_file": "music/lyrics/song-08.json"
   }
 ]
