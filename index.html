@@ -804,7 +804,7 @@
     .trip-lyrics summary::-webkit-details-marker { display:none; }.trip-lyrics summary::marker { content:''; }.trip-lyrics-toggle { display:grid; width:2.3rem; height:2.3rem; flex:0 0 auto; place-items:center; border:1px solid rgba(253,186,116,.24); border-radius:50%; color:#fcd38d; background:rgba(251,191,36,.08); transition:transform .2s ease; }.trip-lyrics[open] .trip-lyrics-toggle { transform:rotate(180deg); }.trip-lyrics-body { max-height:34rem; overflow-y:auto; padding-right:.5rem; }.trip-lyrics-body h4 { margin-bottom:.5rem; color:#fcd38d; font-size:.76rem; font-weight:900; letter-spacing:.04em; }.trip-lyrics-body p + p { margin-top:.65rem; }.trip-lyrics-body section { border-left:2px solid rgba(253,186,116,.24); padding-left:.85rem; }
     @media (max-width:480px) { .trip-memory-grid { gap:.35rem; }.trip-memory-card { min-height:4.5rem; border-radius:.75rem; }.trip-card-icon { font-size:1rem; }.trip-card-label { font-size:.55rem; }.trip-stop b { font-size:.61rem; }.trip-hero { padding:1rem; } }
 
-    /* 畢旅雙歌企劃：主推曲與第二首歌詞切換 */
+    /* 畢旅雙歌企劃：主推 60% 與第二首 40% 同時呈現 */
     #tripDualSongSection { border:1px solid rgba(253,186,116,.22); background:radial-gradient(ellipse at 92% 0%,rgba(251,191,36,.12),transparent 36%),linear-gradient(145deg,rgba(15,23,42,.94),rgba(30,41,59,.78)); box-shadow:0 18px 48px rgba(2,6,23,.22); }
     .trip-song-tab { min-height:3.2rem; border:1px solid rgba(148,163,184,.2); border-radius:.9rem; padding:.65rem .85rem; color:#cbd5e1; background:rgba(15,23,42,.62); text-align:left; transition:background .18s ease,border-color .18s ease,transform .18s ease; }
     .trip-song-tab:hover { transform:translateY(-1px); border-color:rgba(253,186,116,.45); }
@@ -1244,142 +1244,72 @@
 
   <!-- 畢業旅行主題限定：旅程回憶、歌詞與配對小遊戲；其他主題不顯示 -->
   <section id="tripExperienceSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="畢業旅行回憶">
-    <div class="trip-hero relative overflow-hidden rounded-[2rem] border p-5 sm:p-7 md:p-10">
-      <div class="trip-sun" aria-hidden="true"></div>
-      <div class="trip-route-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div class="relative z-10 grid gap-7 md:grid-cols-[1.2fr_.8fr] md:items-center">
-        <div>
-          <p class="trip-kicker"><i class="fa-solid fa-route mr-2"></i>905 CLASS TRIP · OUR MEMORY POSTCARD</p>
-          <span class="trip-coming-soon"><i class="fa-regular fa-clock" aria-hidden="true"></i> 905 畢業旅行・沿途有你</span>
-          <h2 class="mt-3 text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">畢業旅行<br><span class="trip-title-accent">沿途有你，風景都珍貴</span></h2>
-          <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">從井仔腳的陽光，到高雄港邊的海風；把一起出發、一起大笑、一起不想說再見的日子，收進 905 的旅行明信片。</p>
-          <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
-            <span class="trip-chip"><i class="fa-solid fa-sun mr-1.5"></i>井仔腳</span>
-            <span class="trip-chip"><i class="fa-solid fa-water mr-1.5"></i>旗津・壽山</span>
-            <span class="trip-chip"><i class="fa-solid fa-train mr-1.5"></i>哈瑪星</span>
-            <span class="trip-chip"><i class="fa-solid fa-heart mr-1.5"></i>愛河・安平</span>
-          </div>
-        </div>
-        <div class="trip-postcard relative mx-auto w-full max-w-sm rotate-1 p-3 sm:p-4">
-          <div class="trip-postcard-scene" aria-hidden="true"><span class="trip-postcard-sun"></span><span class="trip-sea"></span><span class="trip-hill trip-hill-one"></span><span class="trip-hill trip-hill-two"></span><span class="trip-road"></span></div>
-          <div class="relative z-10 flex min-h-32 flex-col justify-between p-3 sm:min-h-40">
-            <span class="self-start rounded-full bg-slate-950/35 px-3 py-1 text-[10px] font-bold tracking-[.18em] text-white">SOUTHERN TAIWAN · 905</span>
-            <div><p class="text-xl font-black text-white sm:text-2xl">沿途有你</p><p class="mt-1 text-xs text-white/80">最好的風景，是有你們在。</p></div>
-          </div>
-          <div class="trip-postcard-caption">一張寫給 905 的旅行明信片</div>
-        </div>
+<section id="tripCreationStorySection" class="rounded-3xl border p-4 sm:p-6" aria-labelledby="tripCreationStoryTitle">
+      <header class="max-w-4xl">
+        <p class="trip-kicker-small">905・青春的回聲</p>
+        <h3 id="tripCreationStoryTitle" class="mt-1 text-xl font-black text-white sm:text-2xl">畢業旅行雙歌推薦｜我的創作歷程與想法</h3>
+        <p class="mt-2 text-sm leading-7 text-slate-300">除了照片和影片，我也想用歌曲記錄這段特別的時光。畢業旅行不只是走過不同地方，更是和同學一起聊天、歡笑、拍照與陪伴的過程；我希望把這些平凡卻珍貴的瞬間，留下屬於我們的旋律。</p>
+      </header>
+      <div class="mt-5 grid gap-3 lg:grid-cols-2">
+        <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+          <h4 class="font-black text-amber-200">一、創作的起點：一個想留下回憶的想法</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">這次畢業旅行，我開始思考：除了照片和影片之外，還有沒有其他方式，能夠記錄這段特別的時光？從出發前的期待，到旅途中一起聊天、歡笑、拍照，每個看似平凡的瞬間，都可能成為以後值得回想的回憶。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">因此，我有了創作歌曲的想法，希望把這些感受寫進音樂裡，讓這趟旅行除了照片之外，也能留下屬於我們的旋律。</p>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+          <h4 class="font-black text-teal-200">二、歌詞創作：把心情變成文字</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">開始創作前，我先思考每首歌想傳達什麼，以及聽眾聽完後可能產生什麼感受。我沒有單純把行程寫成歌詞，而是希望描寫旅行中的畫面、同學間的陪伴，以及對這段時光的珍惜。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">寫作時，我會確認每句話是否符合歌曲情緒、句子之間是否自然，也留意整首歌想表達的故事是否完整。有些感受很難直接說出口，所以我選擇把它們寫進歌詞，讓旋律替文字增加情感。</p>
+        </article>
       </div>
-      <div class="relative z-10 mt-7 grid grid-cols-2 gap-2 border-t border-white/15 pt-4 text-xs sm:grid-cols-4 sm:gap-3">
-        <div class="trip-stop"><span>01</span><b>井仔腳・出發的陽光</b></div>
-        <div class="trip-stop"><span>02</span><b>旗津・吹過臉龐的海風</b></div>
-        <div class="trip-stop"><span>03</span><b>哈瑪星・一起走過的鐵道</b></div>
-        <div class="trip-stop"><span>04</span><b>安平・回憶停靠的地方</b></div>
+      <div class="mt-4 grid items-stretch gap-3 md:grid-cols-[3fr_2fr]">
+        <article class="rounded-2xl border border-amber-200/20 bg-gradient-to-br from-amber-950/55 via-slate-950/70 to-teal-950/30 p-4 sm:p-5">
+          <p class="trip-kicker-small text-amber-200">主打推薦｜主要作品</p>
+          <h4 class="mt-1 text-lg font-black text-white">《沿途有你》</h4>
+          <p class="mt-3 text-xs leading-6 text-slate-300">這首歌是整個畢業旅行企劃的主要作品。我想表達的是，旅行的意義不只是抵達某個目的地，而是一路上有人陪伴；相同的風景，因為有不同的人一起經歷，也會留下不一樣的回憶。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">歌詞以同行、友情、風景和陪伴為主要方向，希望讓聽眾想起一起走過的地方，以及曾經分享過的快樂。我希望這首歌能成為這次畢業旅行的代表，讓大家聽見時，就能聯想到這趟旅程。</p>
+        </article>
+        <article class="rounded-2xl border border-teal-200/20 bg-gradient-to-br from-teal-950/45 via-slate-950/70 to-indigo-950/45 p-4 sm:p-5">
+          <p class="trip-kicker-small text-teal-200">第二首推薦｜珍惜當下</p>
+          <h4 class="mt-1 text-lg font-black leading-6 text-white">《再把這一天留久一點》</h4>
+          <p class="mt-3 text-xs leading-6 text-slate-300">如果說《沿途有你》記錄的是一路上的陪伴，那麼這首歌更著重在珍惜當下的心情。有時候，一起聊天、坐車、看風景，甚至只是大家聚在一起的普通時刻，當下可能不覺得特別，回頭想起卻會發現那些都是珍貴的片段。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">我希望透過這首歌，表達想讓時間慢一點、想把快樂多保留一些的感受。兩首歌主題不同，卻都圍繞著記錄一起經歷過的時光。</p>
+        </article>
       </div>
-    </div>
-
-    <section id="tripDualSongSection" class="mt-5 rounded-3xl border p-4 sm:p-6" aria-labelledby="tripDualSongTitle">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div><p class="trip-kicker-small">905 GRADUATION TRIP · TWO SONGS</p><h3 id="tripDualSongTitle" class="mt-1 text-xl font-black text-white sm:text-2xl">畢業旅行雙歌企劃</h3><p class="mt-1 text-xs leading-5 text-slate-400">一首唱著沿途同行，一首想把相聚的日子再留久一點。</p></div>
-        <span class="trip-coming-soon mt-0"><i class="fa-solid fa-music" aria-hidden="true"></i> 兩首歌・同一段回憶</span>
+      <div class="mt-4 grid gap-3 lg:grid-cols-2">
+        <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+          <h4 class="font-black text-violet-200">四、歌曲製作：讓文字有自己的旋律</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">完成歌詞後，我使用 Suno AI 協助生成歌曲，並依照心中想要的感覺設定音樂風格與演唱方向。我希望兩首歌都以單人男聲演唱為主，採用比較緩慢、自然、深情的方式呈現，而不是太過激昂或刻意強調情緒。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">製作時，我也思考鋼琴、弦樂和其他樂器如何搭配，讓音樂襯托歌詞，而不是蓋過歌詞本身。歌曲不只是有旋律，更重要的是整體能不能真正表達原本想傳達的心情。</p>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+          <h4 class="font-black text-pink-200">五、作品完成：不只是兩首歌</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">歌曲完成後，我繼續整理歌詞、製作歌曲封面、設計聆聽 QR Code，並規劃分享用的介紹版面。我希望同學看到作品時，不只能聽歌，也能了解每首歌曲背後的想法。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">從最初的靈感、歌詞撰寫，到歌曲生成、風格調整，再到封面與分享素材，每個部分都是這次創作的一部分。我希望把它整理成完整的音樂作品企劃，而不是單純分享兩個音樂檔案。</p>
+        </article>
       </div>
-      <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2" role="tablist" aria-label="畢業旅行雙歌選曲">
-        <button id="tripSongTabAlong" type="button" class="trip-song-tab" role="tab" aria-selected="true" aria-controls="tripSongPanelAlong" data-trip-song-tab="along">
-          <span class="flex items-center justify-between gap-2"><span class="trip-song-tab-title">沿途有你</span><span class="rounded-full border border-amber-200/30 bg-amber-300/15 px-2 py-0.5 text-[9px] font-black text-amber-200">主推歌曲</span></span>
-          <span class="trip-song-tab-meta">905 畢業旅行主題曲</span>
-        </button>
-        <button id="tripSongTabKeepDay" type="button" class="trip-song-tab" role="tab" aria-selected="false" aria-controls="tripSongPanelKeepDay" data-trip-song-tab="keep-day">
-          <span class="flex items-center justify-between gap-2"><span class="trip-song-tab-title">再把這一天留久一點</span><span class="rounded-full border border-teal-200/25 bg-teal-300/10 px-2 py-0.5 text-[9px] font-bold text-teal-200">第二首</span></span>
-          <span class="trip-song-tab-meta">寫給不想太快翻篇的我們</span>
-        </button>
+      <div class="mt-4 grid gap-3 lg:grid-cols-2">
+        <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+          <h4 class="font-black text-cyan-200">六、關於時間：為什麼想把這段時光留下來？</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">時間總是過得很快，大家一起經歷的事情，往往不知不覺就成為回憶。值得記錄的不一定是轟轟烈烈的大事，有時反而是平常不會特別注意的小事：車上的聊天聲、一起看過的風景、突然出現的笑聲，或是大家一起走過的一段路。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">這些事情看起來普通，卻可能在多年以後成為最想再次想起的畫面。因此我想透過兩首歌保存這些感受，讓未來的某一天，我們還能透過音樂重新想起這段旅行。</p>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+          <h4 class="font-black text-rose-200">七、我真正想表達的事情</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">這次創作不只是完成兩首歌曲，而是把我對畢業旅行的期待、感受與想法，透過歌詞和音樂呈現出來。我希望《沿途有你》讓大家感受到陪伴的珍貴，也希望《再把這一天留久一點》讓大家重新注意那些平凡卻值得珍惜的瞬間。</p>
+          <p class="mt-2 text-xs leading-6 text-slate-300">每個人聽歌時或許有不同理解：有人想到朋友，有人想到旅行，也有人想到曾經經歷過的某段時光。我不限定大家一定要有哪一種感受，只希望每個人都能在歌曲裡找到屬於自己的回憶。</p>
+        </article>
       </div>
-
-      <div id="tripSongPanelAlong" class="trip-song-panel mt-3 p-4 sm:p-5" role="tabpanel" aria-labelledby="tripSongTabAlong" data-trip-song-panel="along">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><p class="trip-kicker-small">FEATURED · 主推</p><h4 class="mt-1 text-lg font-black text-white">沿途有你</h4><p class="mt-1 max-w-2xl text-sm leading-7 text-slate-300">寫給 905 畢業旅行與青春同行的主題曲。從一起出發到沿途看風景，最珍貴的，是有你們在身旁。</p></div>
-          <button type="button" class="trip-primary-btn shrink-0" data-trip-play-title="沿途有你"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放主推歌曲</button>
-        </div>
-      </div>
-
-      <div id="tripSongPanelKeepDay" class="trip-song-panel mt-3 p-4 sm:p-5" role="tabpanel" aria-labelledby="tripSongTabKeepDay" data-trip-song-panel="keep-day" hidden>
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <div><p class="trip-kicker-small">SONG 02 · 第二首</p><h4 class="mt-1 text-lg font-black text-white">再把這一天留久一點</h4><p class="mt-1 text-xs text-slate-400">柔和鋼琴與弦樂，收藏那些一起走過、還沒說完的話。</p></div>
-          <button type="button" class="trip-primary-btn shrink-0" data-trip-play-title="再把這一天留久一點"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放第二首</button>
-        </div>
-        <div class="trip-lyrics-scroll rounded-2xl border border-white/10 bg-slate-950/35 p-3 sm:p-4" aria-label="再把這一天留久一點完整歌詞">
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Intro｜柔和鋼琴前奏</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Verse 1｜年輕男聲、低音輕柔</p><p class="trip-lyric-text">車窗外的風景　一直向後退
-有人靠著窗　有人還在聊天
-相機裡的照片　拍了一遍又一遍
-好像這樣　就能把時間留住一些
-
-走過陌生的街　看過不同的天
-那些隨口說的話　現在想起特別珍貴
-原本以為只是　普通的一次旅行
-卻沒想到　會這麼捨不得離開</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Pre-Chorus｜慢慢加入大提琴</p><p class="trip-lyric-text">我們總說　下次還有機會
-卻忘了時間　不會為誰停歇
-當熟悉的笑聲　又在耳邊出現
-才發現這幾天　真的好值得紀念</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Chorus｜溫柔深情、旋律簡單好唱</p><p class="trip-lyric-text">能不能再把這一天　留久一點
-讓我們再多笑幾遍
-那些一起走過的路　看過的風景
-都成了不想忘記的畫面
-
-能不能再把這一刻　留在身邊
-別讓故事這麼快就翻篇
-如果明天　我們回到各自的世界
-至少記得　我們曾有過這幾天</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Verse 2｜加入輕柔木吉他</p><p class="trip-lyric-text">還記得誰在車上　唱著那首歌
-還記得誰的笑聲　總是特別大聲
-那些沒有計畫　卻發生的片刻
-現在想起來　比風景還值得
-
-夜晚的燈光　映在每個人的臉
-聊著以後　聊著還沒實現的明天
-那時候誰也沒有想過
-這樣的日子　會過得這麼快</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Pre-Chorus 2｜弦樂逐漸加入</p><p class="trip-lyric-text">或許以後　我們會走得很遠
-也許不再　每天見到彼此的臉
-但那些一起經歷過的瞬間
-我想會一直　留在某個夏天</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Chorus｜情緒加深，保持自然</p><p class="trip-lyric-text">能不能再把這一天　留久一點
-讓我們再多笑幾遍
-那些一起走過的路　看過的風景
-都成了不想忘記的畫面
-
-能不能再把這一刻　留在身邊
-別讓故事這麼快就翻篇
-如果明天　我們回到各自的世界
-至少記得　我們曾有過這幾天</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Bridge｜鋼琴與大提琴，真誠演唱</p><p class="trip-lyric-text">其實還有好多話　沒有說完
-還有好多地方　想和你們一起看
-如果時間真的　能夠慢一點
-我想再看看　現在的每一張笑臉
-
-也許我們　不會永遠走在一起
-但至少這段路　我們沒有缺席
-等到多年以後　再次想起今天
-希望我們　還記得彼此的笑臉</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Final Chorus｜完整弦樂，感情加深但不嘶吼</p><p class="trip-lyric-text">能不能再把這一天　留久一點
-讓這段回憶　再多一些時間
-那些曾經以為　平凡不過的瞬間
-原來都是青春　最珍貴的紀念
-
-就算有一天　我們走向不同終點
-就算見面的機會　慢慢少了一些
-當某首熟悉的歌　再次在耳邊出現
-我會想起　我們一起走過的那幾天</p></div>
-          <div class="trip-lyric-block"><p class="trip-lyric-label">Outro｜鋼琴慢慢淡出</p><p class="trip-lyric-text">車窗外的風景　還在向後退
-這一次　真的要說再見
-
-謝謝這幾天
-也謝謝　一起走過的我們。</p></div>
-        </div>
-      </div>
-      <p id="tripSongPlayerStatus" class="mt-3 min-h-5 text-xs text-slate-400" role="status" aria-live="polite">主推歌曲：沿途有你。</p>
+      <blockquote class="mt-5 rounded-2xl border border-amber-200/15 bg-amber-200/5 px-4 py-4 text-center text-sm font-bold leading-7 text-amber-100 sm:px-6">照片留下畫面，影片記錄過程，而我選擇用歌曲，留下這段時間的心情。<span class="mt-2 block text-xs font-medium text-slate-300">希望多年以後，當我們再次聽見這些旋律，還能想起曾經一起出發、一起歡笑的日子。<br><span class="font-black text-white">905・青春的回聲｜把同行的風景，留成青春的回聲。</span></span></blockquote>
     </section>
 
-    <div class="mt-5 grid gap-5 lg:grid-cols-[.9fr_1.1fr]">
+    
+
+    
+
+    
+
+    <div class="mt-5 grid gap-5">
       <section class="trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripGameTitle">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div><p class="trip-kicker-small">905 MEMORY GAME</p><h3 id="tripGameTitle" class="mt-1 text-xl font-black text-white">翻開旅行明信片</h3><p class="mt-1 text-xs leading-5 text-slate-400">找出相同的景點配對，看看你記得多少趟旅程。</p></div>
@@ -1398,14 +1328,24 @@
         </div>
       </section>
 
-      <section class="trip-panel trip-lyrics rounded-3xl border p-4 sm:p-6" aria-labelledby="tripSongIntroTitle">
-        <p class="trip-kicker-small">OUR TRIP SONG</p>
-        <h3 id="tripSongIntroTitle" class="mt-1 text-xl font-black text-white">這首歌介紹</h3>
-        <div class="trip-lyrics-body mt-4 space-y-4 border-t border-white/10 pt-4 text-sm leading-8 text-slate-200">
-          <p>這是一首寫給 905 畢業旅行與青春同行的歌。從清晨帶著行李出發，到井仔腳的陽光、高雄街道的笑聲，以及壽山與海邊的風景，歌曲記下了我們一起走過的旅程。</p>
-          <p>旗津的海風、義大的摩天輪、哈瑪星的鐵道、愛河的夜色，還有台江與安平留下的足跡，都是旅途中值得珍藏的畫面。晚會裡熟悉的歌聲和不想說再見的心情，也讓這段回憶更加難忘。</p>
-          <p>歌裡唱著感謝與不捨：謝謝彼此陪伴走過這一段，讓平凡的日子有了不一樣的答案。旅程會有結束的時候，未來大家也許走向不同方向，但一起看過的風景、分享過的歡笑，會一直留在心上。願每個人都帶著這份回憶，勇敢走向自己的下一段旅程。</p>
+      <section class="trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripSongIntroTitle">
+        
+        <h3 id="tripSongIntroTitle" class="mt-1 text-xl font-black text-white">兩首歌的介紹</h3>
+        <div class="mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
+          <article class="rounded-2xl border border-amber-200/15 bg-amber-200/5 p-4">
+            <div class="flex items-center gap-2 text-amber-200"><i class="fa-solid fa-route" aria-hidden="true"></i><p class="text-[10px] font-bold tracking-wide">主推歌曲・青春同行</p></div>
+            <h4 class="mt-2 text-base font-black text-white">沿途有你</h4>
+            <p class="mt-2 text-xs leading-6 text-slate-300">寫給 905 畢業旅行的主題曲，記下大家一起出發、分享沿途風景與歡笑的日子。因為有彼此陪伴，平凡路程也成了珍貴回憶。</p>
+            <button type="button" class="trip-primary-btn mt-4" data-trip-play-title="沿途有你"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放主推歌曲</button>
+          </article>
+          <article class="rounded-2xl border border-teal-200/15 bg-teal-200/5 p-4">
+            <div class="flex items-center gap-2 text-teal-200"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i><p class="text-[10px] font-bold tracking-wide">第二首・珍藏相聚</p></div>
+            <h4 class="mt-2 text-base font-black leading-6 text-white">再把這一天留久一點</h4>
+            <p class="mt-2 text-xs leading-6 text-slate-300">以柔和鋼琴與大提琴描繪旅程尾聲的心情，收藏車窗外的景色、旅途中的笑聲，以及相聚時不想太快道別的溫柔時刻。</p>
+            <button type="button" class="trip-primary-btn mt-4" data-trip-play-title="再把這一天留久一點"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放第二首</button>
+          </article>
         </div>
+        <p id="tripSongPlayerStatus" class="mt-3 min-h-5 text-xs text-slate-400" role="status" aria-live="polite">主推歌曲：沿途有你。</p>
       </section>
     </div>
   </section>
@@ -1420,14 +1360,17 @@
       </div>
     </div>
 
-    <!-- 📢 905 畢業旅行廣播：沿途有你 -->
+    <!-- 📢 905 畢業旅行雙歌廣播 -->
     <div class="mb-6 bg-slate-900/90 border border-purple-500/30 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-lg backdrop-blur">
       <span class="shrink-0 flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
         <i class="fa-solid fa-bullhorn"></i> 905 廣播
       </span>
       <div class="marquee-container flex-1 text-xs text-slate-300 font-medium">
         <div class="marquee-content">
+          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
           <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
+          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
+          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
           <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
           <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
           <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
@@ -1439,7 +1382,10 @@
           <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
         </div>
         <div class="marquee-content" aria-hidden="true">
+          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
           <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
+          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
+          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
           <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
           <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
           <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
@@ -3488,32 +3434,10 @@
       updateBest(); resetGame();
     })();
 
-    // ===== 畢旅雙歌企劃：切換曲目介紹／歌詞並連結歌曲庫 =====
+    // ===== 畢旅雙歌企劃：兩首歌同時呈現，依 60/40 配置並連結歌曲庫 =====
     (() => {
-      const tabs = [...document.querySelectorAll('[data-trip-song-tab]')];
-      const panels = [...document.querySelectorAll('[data-trip-song-panel]')];
       const status = document.getElementById('tripSongPlayerStatus');
-      if (!tabs.length || !panels.length) return;
-      function selectTripSong(key) {
-        tabs.forEach(tab => {
-          const active = tab.dataset.tripSongTab === key;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
-        });
-        panels.forEach(panel => { panel.hidden = panel.dataset.tripSongPanel !== key; });
-        if (status) status.textContent = key === 'along' ? '主推歌曲：沿途有你。' : '第二首：再把這一天留久一點。';
-      }
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectTripSong(tab.dataset.tripSongTab));
-        tab.addEventListener('keydown', event => {
-          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-          event.preventDefault();
-          const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
-            : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-          tabs[nextIndex].focus();
-          selectTripSong(tabs[nextIndex].dataset.tripSongTab);
-        });
-      });
+      if (!status) return;
       document.querySelectorAll('[data-trip-play-title]').forEach(button => {
         button.addEventListener('click', () => {
           const title = button.dataset.tripPlayTitle;
@@ -3529,7 +3453,6 @@
           }
         });
       });
-      selectTripSong('along');
     })();
 
     // ===== ⏩ ⏪ 快進 5 秒 / 後退 5 秒 =====
