@@ -561,6 +561,7 @@
     #playlistChips, #genreFilters, #hotBox, #recentRow { padding-bottom: .7rem; }
     #playlistChips button, #genreFilters button, #hotBox button { transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
     #playlistChips button:hover, #genreFilters button:hover, #hotBox button:hover { transform: translateY(-1px); }
+    #featuredPlaylistTracks { border-color: rgba(252,211,77,.38); box-shadow: 0 16px 38px rgba(245,158,11,.08), 0 10px 28px rgba(2,6,23,.22); }
     #vaultBox, #plBanner, #noticeBox, #voteBox, #newSongBanner, #adminPanel {
       border-radius: 1rem;
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.14);
@@ -1755,6 +1756,9 @@
     <!-- 清單切換 -->
     <div id="playlistChips" class="flex items-center gap-2 overflow-x-auto pb-3"></div>
 
+    <!-- 固定預設歌單：選取「畢業旅行雙歌」後顯示明確曲目清單 -->
+    <section id="featuredPlaylistTracks" class="hidden mb-4 overflow-hidden rounded-2xl border border-amber-200/25 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/25 shadow-lg" aria-label="畢業旅行預設雙歌歌單" aria-live="polite"></section>
+
     <!-- 目前開啟的清單 -->
     <div id="plBanner" class="hidden mb-4 flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3">
       <div>
@@ -2361,12 +2365,24 @@
       return arr;
     }
 
+    const TRIP_FEATURED_TRACKS = [
+      { title: '沿途有你', note: '主推歌曲・一起出發的陪伴' },
+      { title: '再把這一天留久一點', note: '第二首・把畢旅回憶留久一點' }
+    ];
+    function normalizePlaylistTitle(value) {
+      return String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[\s\u3000「」『』《》〈〉【】\[\]（）()·・_—–-]/g, '');
+    }
+    function findTripFeaturedSong(trackTitle) {
+      const target = normalizePlaylistTitle(trackTitle);
+      return songs.find(song => {
+        const title = normalizePlaylistTitle(song.title);
+        return title && (title.includes(target) || target.includes(title));
+      }) || null;
+    }
+
     function getBaseList() {
       if (currentPlaylistFilter === "featured:trip") {
-        return songs.filter(s => {
-          const title = String(s.title || '');
-          return title.includes('沿途有你') || title.includes('再把這一天留久一點');
-        });
+        return [...new Map(TRIP_FEATURED_TRACKS.map(track => findTripFeaturedSong(track.title)).filter(Boolean).map(song => [song.id, song])).values()];
       }
       if (typeof currentPlaylistFilter === "string" && (currentPlaylistFilter.startsWith("u:") || currentPlaylistFilter.startsWith("g:"))) {
         const isGuestList = currentPlaylistFilter.startsWith("g:");
@@ -2409,7 +2425,7 @@
       const filter = String(currentPlaylistFilter);
       if (filter === "featured:trip") {
         const ids = Object.fromEntries(getBaseList().map(song => [song.id, true]));
-        return { name: "畢業旅行", ids, readOnly: true };
+        return { name: "畢業旅行雙歌精選", ids, trackCount: TRIP_FEATURED_TRACKS.length, readOnly: true };
       }
       if (filter.startsWith("g:")) return guestPlaylists[filter.slice(2)] || null;
       if (filter.startsWith("u:") && currentUser) return userLists[filter.slice(2)] || null;
@@ -2417,18 +2433,15 @@
     }
 
     function renderPlaylistChips() {
-      const tripSongCount = songs.filter(s => {
-        const title = String(s.title || '');
-        return title.includes('沿途有你') || title.includes('再把這一天留久一點');
-      }).length;
-      const featuredItems = [{ id: "featured:trip", name: "畢業旅行", n: tripSongCount }];
+      const featuredItems = [{ id: "featured:trip", name: "✦ 畢業旅行雙歌", n: TRIP_FEATURED_TRACKS.length, featured: true }];
       const guestItems = Object.entries(guestPlaylists).map(([k, v]) => ({ id: "g:" + k, name: "📱 本機 · " + (v.name || "未命名"), n: Object.keys(v.ids || {}).length }));
       const userItems = currentUser ? Object.entries(userLists).map(([k, v]) => ({ id: "u:" + k, name: "☁️ " + (v.name || "未命名"), n: Object.keys(v.ids || {}).length, canDelete: true })) : [];
       const items = [{ id: "all", name: "所有歌曲", n: songs.length }, ...featuredItems, ...guestItems, ...userItems];
       playlistChips.innerHTML = items.map(p => {
         const active = String(p.id) === String(currentPlaylistFilter);
+        const featureStyle = p.featured ? (active ? 'bg-amber-200 text-slate-950 border-amber-100 shadow-lg shadow-amber-400/20' : 'bg-gradient-to-r from-amber-300/20 to-rose-300/10 text-amber-100 border-amber-300/60 hover:border-amber-200') : (active ? 'bg-slate-100 text-slate-900 border-slate-100' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500');
         return `<div class="inline-flex shrink-0 items-center gap-1">
-          <button type="button" onclick="openPlaylist('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border transition ${active ? 'bg-slate-100 text-slate-900 border-slate-100' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${esc(p.name)} <span class="opacity-60">${p.n}</span></button>
+          <button type="button" onclick="openPlaylist('${p.id}')" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold border transition ${featureStyle}">${esc(p.name)} <span class="ml-1 rounded-full bg-black/10 px-1.5 py-0.5">${p.n} 首</span></button>
           ${p.canDelete ? `<button type="button" data-delete-user-list="${esc(p.id.slice(2))}" class="grid h-8 w-8 place-items-center rounded-lg border border-red-500/20 bg-red-950/30 text-red-300 hover:bg-red-900/60" title="刪除自己的雲端播放清單" aria-label="刪除自己的雲端播放清單"><i class="fa-solid fa-trash-can text-[11px]"></i></button>` : ''}
         </div>`;
       }).join('');
@@ -2438,9 +2451,29 @@
       const activeList = getActivePlaylist();
       plBanner.classList.toggle('hidden', !activeList);
       document.getElementById('playlistAddBtn').classList.toggle('hidden', !activeList || !!activeList.readOnly);
-      if (activeList) plName.textContent = `${activeList.name}（${Object.keys(activeList.ids || {}).length} 首）`;
+      if (activeList) plName.textContent = `${activeList.name}（${activeList.trackCount ?? Object.keys(activeList.ids || {}).length} 首）`;
       else playlistPickerOpen = false;
+      renderFeaturedPlaylistTracks();
       renderPlaylistPicker();
+    }
+
+    function renderFeaturedPlaylistTracks() {
+      const panel = document.getElementById('featuredPlaylistTracks');
+      if (!panel) return;
+      const active = String(currentPlaylistFilter) === 'featured:trip';
+      panel.classList.toggle('hidden', !active);
+      if (!active) return;
+      panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 px-4 py-3">
+        <div><p class="text-sm font-black text-white">畢業旅行・預設雙歌歌單</p><p class="mt-0.5 text-[11px] text-slate-400">這份精選由網站預先整理，兩首歌都會列在歌單內。</p></div>
+        <span class="rounded-full border border-amber-200/25 bg-amber-200/10 px-2.5 py-1 text-[10px] font-bold text-amber-100">905 TRIP · 2 TRACKS</span>
+      </div><div class="divide-y divide-white/5">${TRIP_FEATURED_TRACKS.map((track, index) => {
+        const song = findTripFeaturedSong(track.title);
+        return `<div class="flex flex-wrap items-center gap-3 px-4 py-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-amber-200/20 bg-amber-200/10 text-xs font-black text-amber-100">0${index + 1}</span>
+          <div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-white">${esc(track.title)}</p><p class="mt-0.5 text-[11px] text-slate-400">${esc(track.note)}</p></div>
+          ${song ? `<button type="button" data-featured-song-id="${esc(song.id)}" class="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1.5 text-[11px] font-bold text-emerald-100 hover:bg-emerald-300/20"><i class="fa-solid fa-play mr-1"></i>播放</button>` : `<span class="rounded-full border border-amber-200/20 bg-amber-200/5 px-3 py-1.5 text-[10px] font-semibold text-amber-100/80">已列入歌單・音檔尚未加入曲庫</span>`}
+        </div>`;
+      }).join('')}</div>`;
     }
 
     function renderPlaylistPicker() {
@@ -3332,6 +3365,13 @@
       if (!list.length) return;
       queue = list.map(s => s.id);
       loadSong(queue[0]);
+    });
+
+    document.getElementById('featuredPlaylistTracks').addEventListener('click', e => {
+      const button = e.target.closest('[data-featured-song-id]');
+      if (!button) return;
+      const song = songs.find(item => String(item.id) === button.dataset.featuredSongId);
+      if (song && typeof window.playSongById === 'function') window.playSongById(song.id);
     });
 
     sortModeSel.addEventListener('change', e => {
