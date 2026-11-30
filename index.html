@@ -559,6 +559,9 @@
     .current-milestone { box-shadow: 0 0 0 1px rgba(245,158,11,.15), 0 12px 30px rgba(245,158,11,.12); }
 
     #playlistChips, #genreFilters, #hotBox, #recentRow { padding-bottom: .7rem; }
+    #playlistChips .default-public-playlist { border-color: rgba(251,191,36,.72) !important; color: #fff7cc !important; background: linear-gradient(110deg,rgba(120,53,15,.72),rgba(30,41,59,.94)) !important; box-shadow: 0 0 18px rgba(245,158,11,.18), inset 0 1px rgba(255,255,255,.08); }
+    #playlistChips .default-public-playlist.is-active { color: #1c1917 !important; background: linear-gradient(110deg,#fde68a,#fbbf24) !important; border-color: #fef3c7 !important; }
+    #tripPlaylistCard { border: 1px solid rgba(251,191,36,.34); background: radial-gradient(ellipse at 90% 0%,rgba(251,191,36,.14),transparent 44%),linear-gradient(120deg,rgba(120,53,15,.28),rgba(15,23,42,.92) 55%,rgba(13,148,136,.16)); box-shadow: 0 16px 42px rgba(2,6,23,.28), inset 0 1px rgba(255,255,255,.06); }
     #playlistChips button, #genreFilters button, #hotBox button { transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
     #playlistChips button:hover, #genreFilters button:hover, #hotBox button:hover { transform: translateY(-1px); }
     #vaultBox, #plBanner, #noticeBox, #voteBox, #newSongBanner, #adminPanel {
@@ -1244,6 +1247,23 @@
 
   <!-- 畢業旅行主題限定：旅程回憶、歌詞與配對小遊戲；其他主題不顯示 -->
   <section id="tripExperienceSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="畢業旅行回憶">
+    <section id="tripPlaylistCard" class="mb-5 rounded-3xl p-4 sm:p-5" aria-labelledby="tripPlaylistTitle">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-amber-200/40 bg-amber-200/10 px-2.5 py-1 text-[10px] font-black tracking-wide text-amber-100"><i class="fa-solid fa-star mr-1" aria-hidden="true"></i>我建立的預設・免登入</span>
+            <span class="text-[10px] font-semibold text-teal-200">905 畢旅歌單</span>
+          </div>
+          <h3 id="tripPlaylistTitle" class="mt-2 text-xl font-black text-white">畢業旅行</h3>
+          <p class="mt-1 text-xs leading-6 text-slate-300">兩首寫給 905 畢業旅行的歌已整理好，任何人都能直接開啟聆聽，不必登入。</p>
+          <p id="tripPlaylistTrackCount" class="mt-1 text-[11px] text-amber-100/80" aria-live="polite">載入歌單中…</p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-2">
+          <button id="tripPlaylistOpenBtn" type="button" class="rounded-full border border-amber-200/30 bg-slate-950/60 px-4 py-2.5 text-xs font-bold text-amber-100 transition hover:bg-amber-200/10"><i class="fa-solid fa-list mr-1.5" aria-hidden="true"></i>查看播放清單</button>
+          <button id="tripPlaylistPlayBtn" type="button" class="rounded-full bg-amber-300 px-4 py-2.5 text-xs font-black text-slate-950 transition hover:bg-amber-200"><i class="fa-solid fa-play mr-1.5" aria-hidden="true"></i>播放畢旅歌單</button>
+        </div>
+      </div>
+    </section>
 <section id="tripCreationStorySection" class="rounded-3xl border p-4 text-left not-italic transform-none sm:p-6" aria-labelledby="tripCreationStoryTitle">
       <header class="mx-auto max-w-4xl text-center not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">
         <p class="trip-kicker-small text-center not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">905・青春的回聲</p>
@@ -1581,6 +1601,7 @@
       <div>
         <p class="text-xs text-slate-400">播放清單</p>
         <p id="plName" class="font-bold text-lg"></p>
+        <span id="plOwnerBadge" class="hidden mt-1 inline-flex items-center gap-1 rounded-full border border-amber-300/40 bg-amber-300/10 px-2 py-1 text-[10px] font-bold text-amber-100"><i class="fa-solid fa-star" aria-hidden="true"></i>我建立的預設・公開免登入</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="playlistAddBtn" class="px-3 py-2 rounded-full bg-slate-700 hover:bg-slate-600 text-sm font-medium">
@@ -1941,6 +1962,7 @@
     const DEFAULT_COVER = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500";
     const STORE_KEY = "sg_data_v2";
     const GUEST_PLAYLIST_KEY = "sg_guest_playlists_v1";
+    const DEFAULT_TRAVEL_PLAYLIST_ID = "d:travel";
 
     // ===== 狀態 =====
     let songs = [];
@@ -2183,6 +2205,10 @@
     }
 
     function getBaseList() {
+      if (String(currentPlaylistFilter) === DEFAULT_TRAVEL_PLAYLIST_ID) {
+        const ids = Object.keys(getDefaultTravelPlaylist().ids).map(Number);
+        return ids.map(id => songs.find(song => Number(song.id) === id)).filter(Boolean);
+      }
       if (typeof currentPlaylistFilter === "string" && (currentPlaylistFilter.startsWith("u:") || currentPlaylistFilter.startsWith("g:"))) {
         const isGuestList = currentPlaylistFilter.startsWith("g:");
         const key = currentPlaylistFilter.slice(2);
@@ -2220,21 +2246,38 @@
 
     let playlistPickerOpen = false;
 
+    function getDefaultTravelPlaylist() {
+      const travelSongs = songs.filter(song => /沿途有你|再把這一天留久一點/.test(String(song.title || '')));
+      return {
+        name: '畢業旅行',
+        ids: Object.fromEntries(travelSongs.map(song => [String(song.id), true])),
+        readOnly: true,
+        public: true,
+        ownerLabel: '我建立的預設・免登入'
+      };
+    }
+
     function getActivePlaylist() {
       const filter = String(currentPlaylistFilter);
+      if (filter === DEFAULT_TRAVEL_PLAYLIST_ID) return getDefaultTravelPlaylist();
       if (filter.startsWith("g:")) return guestPlaylists[filter.slice(2)] || null;
       if (filter.startsWith("u:") && currentUser) return userLists[filter.slice(2)] || null;
       return null;
     }
 
     function renderPlaylistChips() {
+      const defaultList = getDefaultTravelPlaylist();
       const guestItems = Object.entries(guestPlaylists).map(([k, v]) => ({ id: "g:" + k, name: "📱 本機 · " + (v.name || "未命名"), n: Object.keys(v.ids || {}).length }));
       const userItems = currentUser ? Object.entries(userLists).map(([k, v]) => ({ id: "u:" + k, name: "☁️ " + (v.name || "未命名"), n: Object.keys(v.ids || {}).length, canDelete: true })) : [];
-      const items = [{ id: "all", name: "所有歌曲", n: songs.length }, ...guestItems, ...userItems];
+      const items = [{ id: DEFAULT_TRAVEL_PLAYLIST_ID, name: "★ 畢業旅行・我建立的預設", n: Object.keys(defaultList.ids).length, featured: true }, { id: "all", name: "所有歌曲", n: songs.length }, ...guestItems, ...userItems];
       playlistChips.innerHTML = items.map(p => {
         const active = String(p.id) === String(currentPlaylistFilter);
+        const buttonStyle = p.featured
+          ? `default-public-playlist ${active ? 'is-active' : ''}`
+          : (active ? 'bg-slate-100 text-slate-900 border-slate-100' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500');
+        const accessibleName = p.featured ? `${p.name}，公開免登入` : p.name;
         return `<div class="inline-flex shrink-0 items-center gap-1">
-          <button type="button" onclick="openPlaylist('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border transition ${active ? 'bg-slate-100 text-slate-900 border-slate-100' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${esc(p.name)} <span class="opacity-60">${p.n}</span></button>
+          <button type="button" onclick="openPlaylist('${p.id}')" aria-label="${esc(accessibleName)}" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${buttonStyle}">${esc(p.name)} <span class="opacity-70">${p.n}</span></button>
           ${p.canDelete ? `<button type="button" data-delete-user-list="${esc(p.id.slice(2))}" class="grid h-8 w-8 place-items-center rounded-lg border border-red-500/20 bg-red-950/30 text-red-300 hover:bg-red-900/60" title="刪除自己的雲端播放清單" aria-label="刪除自己的雲端播放清單"><i class="fa-solid fa-trash-can text-[11px]"></i></button>` : ''}
         </div>`;
       }).join('');
@@ -2243,9 +2286,12 @@
       });
       const activeList = getActivePlaylist();
       plBanner.classList.toggle('hidden', !activeList);
-      document.getElementById('playlistAddBtn').classList.toggle('hidden', !activeList);
+      document.getElementById('playlistAddBtn').classList.toggle('hidden', !activeList || !!activeList.readOnly);
+      document.getElementById('plOwnerBadge').classList.toggle('hidden', !activeList || !activeList.public);
       if (activeList) plName.textContent = `${activeList.name}（${Object.keys(activeList.ids || {}).length} 首）`;
       else playlistPickerOpen = false;
+      const trackCount = document.getElementById('tripPlaylistTrackCount');
+      if (trackCount) trackCount.textContent = `${Object.keys(getDefaultTravelPlaylist().ids).length} 首歌｜網站預設公開清單，無須登入即可查看與播放。`;
       renderPlaylistPicker();
     }
 
@@ -3126,12 +3172,24 @@
 
     window.openPlaylist = function (val) {
       const str = String(val);
-      const isNamedList = str.startsWith("u:") || str.startsWith("g:");
+      const isNamedList = str.startsWith("u:") || str.startsWith("g:") || str === DEFAULT_TRAVEL_PLAYLIST_ID;
       currentPlaylistFilter = str === "all" ? "all" : (isNamedList ? str : Number(str));
-      activeUserList = isNamedList ? str.slice(2) : null;
+      activeUserList = (str.startsWith("u:") || str.startsWith("g:")) ? str.slice(2) : null;
       currentGenreFilter = "all";
       refreshAll();
     };
+
+    document.getElementById('tripPlaylistOpenBtn').addEventListener('click', () => {
+      openPlaylist(DEFAULT_TRAVEL_PLAYLIST_ID);
+      document.getElementById('myListBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('tripPlaylistPlayBtn').addEventListener('click', () => {
+      const ids = Object.keys(getDefaultTravelPlaylist().ids).map(Number);
+      if (!ids.length) return alert('畢業旅行歌單目前沒有可播放的歌曲。');
+      openPlaylist(DEFAULT_TRAVEL_PLAYLIST_ID);
+      queue = ids;
+      loadSong(queue[0]);
+    });
 
     document.getElementById('playAllBtn').addEventListener('click', () => {
       const list = getFilteredSongs();
@@ -4689,6 +4747,7 @@
     });
 
     window.toggleInUserList = function (songId) {
+      if (String(currentPlaylistFilter) === DEFAULT_TRAVEL_PLAYLIST_ID) return alert('這是網站提供的公開預設清單，無法直接修改。');
       if (!activeUserList) return alert('請先開啟一個播放清單');
       if (String(currentPlaylistFilter).startsWith('g:')) {
         const list = guestPlaylists[activeUserList];
