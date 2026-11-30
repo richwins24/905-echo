@@ -821,6 +821,56 @@
     @media (max-width:480px) { .trip-song-tab { padding:.55rem .65rem; }.trip-lyric-block { padding:.75rem; }.trip-lyric-text { font-size:.78rem; } }
     @media (prefers-reduced-motion:reduce) { .trip-song-tab { transition:none; } }
 
+    /* ===== 新系列單曲：我也想休息一下・柔和黃昏主題 ===== */
+    body.theme-rest {
+      --primary-color:#d49b8f; --primary-hover:#bd8078; --primary-border:#d49b8f; --primary-text:#f4c3b4;
+      --primary-gradient:linear-gradient(135deg,rgba(104,72,91,.78),rgba(15,23,42,.95));
+      --bg-radial:radial-gradient(circle at 50% 0%,rgba(212,155,143,.2) 0%,rgba(15,23,42,0) 70%);
+      --aura-color-1:radial-gradient(circle,#e9a77e 0%,#b58aa4 70%,transparent 100%);
+      --aura-color-2:radial-gradient(circle,#9bb7a7 0%,#6d8098 70%,transparent 100%);
+    }
+    #restExperienceSection { display:none; }
+    body.theme-rest #restExperienceSection { display:block; }
+    body.theme-rest .rest-hero {
+      isolation:isolate; overflow:hidden; border-color:rgba(255,255,255,.72); border-radius:2rem;
+      color:#463b49; background:linear-gradient(118deg,#f4e9dc 0%,#ebddd4 54%,#d9d9df 100%);
+      box-shadow:0 26px 70px rgba(2,6,23,.26),inset 0 1px rgba(255,255,255,.8);
+    }
+    body.theme-rest .rest-hero::before { content:'PAUSE'; position:absolute; right:-.08em; bottom:-.32em; z-index:0; color:rgba(75,58,73,.055); font-size:clamp(6rem,16vw,14rem); font-weight:900; letter-spacing:-.08em; line-height:1; pointer-events:none; }
+    .rest-theme-kicker { color:#956d70; font-size:.64rem; font-weight:900; letter-spacing:.22em; }
+    body.theme-rest .rest-hero h2 { color:#45394a !important; letter-spacing:-.04em; }
+    body.theme-rest .rest-hero p:not(.rest-poster-caption) { color:#655762 !important; }
+    body.theme-rest .rest-hero blockquote { border-color:#bd827a !important; color:#76555f !important; }
+    .rest-theme-tag { display:inline-flex; align-items:center; gap:.45rem; border:0; border-radius:0; border-bottom:1px solid rgba(115,86,96,.22); padding:.35rem .25rem; color:#65525d; background:transparent; font-size:.68rem; font-weight:800; }
+    .rest-poster-scene { position:relative; display:grid; width:min(100%,18rem); min-height:18rem; aspect-ratio:1; place-items:center; overflow:hidden; margin-inline:auto; border:1px solid rgba(255,255,255,.76); border-radius:50%; background:radial-gradient(circle at 34% 26%,#fffaf1,#e9d8d0 48%,#c6b6c5 100%); box-shadow:0 22px 50px rgba(94,70,88,.18),inset 0 0 0 12px rgba(255,255,255,.17),inset 0 0 0 13px rgba(255,255,255,.25); }
+    .rest-poster-scene::before { content:''; position:absolute; inset:9%; border:1px dashed rgba(117,87,103,.22); border-radius:50%; }
+    .rest-poster-sun { position:relative; z-index:1; display:grid; width:62%; aspect-ratio:1; place-items:center; transform:none; border:1px solid rgba(255,255,255,.7); border-radius:50%; background:linear-gradient(145deg,#edc9ae,#d59f9e 78%); box-shadow:0 14px 40px rgba(145,92,105,.22),inset 0 2px rgba(255,255,255,.55); }
+    .rest-poster-sun::before,.rest-poster-sun::after { content:''; position:absolute; top:37%; width:7%; height:27%; border-radius:999px; background:#74515f; box-shadow:0 2px 8px rgba(75,52,64,.18); }
+    .rest-poster-sun::before { left:37%; }.rest-poster-sun::after { right:37%; }
+    .rest-poster-horizon { display:none; }
+    .rest-poster-caption { position:absolute; z-index:2; right:.6rem; bottom:2rem; left:.6rem; text-align:center; color:#694e5c; font-size:.62rem; font-weight:900; letter-spacing:.14em; text-shadow:none; }
+    #restExperienceSection > div.mt-4.grid { counter-reset:restStep; margin-top:2rem; gap:0; border-top:1px solid rgba(236,221,213,.2); border-bottom:1px solid rgba(236,221,213,.2); }
+    .rest-theme-card { position:relative; min-width:0; border:0; border-right:1px solid rgba(236,221,213,.17); border-radius:0; padding:1.3rem 1.1rem; background:transparent; counter-increment:restStep; }
+    .rest-theme-card:last-child { border-right:0; }
+    .rest-theme-card::before { content:'0' counter(restStep); display:block; margin-bottom:.65rem; color:#d6a69a; font:700 .62rem ui-monospace,monospace; letter-spacing:.16em; }
+    .rest-theme-card > p:first-child { letter-spacing:.08em; }
+    .rest-theme-card > p:last-child { color:#d7cbd2 !important; }
+    .rest-lyrics-details { overflow:visible; margin-top:2.5rem !important; border:0; border-top:1px solid rgba(236,221,213,.2); border-radius:0; background:transparent; }
+    .rest-lyrics-details > summary { display:flex; min-height:4rem; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; list-style:none; padding:1.2rem .15rem; color:#f6ece6; font-weight:900; }
+    .rest-lyrics-details > summary::-webkit-details-marker { display:none; }
+    .rest-lyrics-details > summary::marker { content:''; }
+    .rest-lyrics-details[open] > summary { border-bottom:1px solid rgba(236,221,213,.16); }
+    .rest-lyrics-details[open] .rest-lyrics-chevron { transform:rotate(180deg); }
+    .rest-lyrics-chevron { color:#f4c3b4; transition:transform .2s ease; }
+    .rest-lyrics-scroll { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2.5rem; max-height:none; overflow:visible; padding:1.2rem .15rem; scrollbar-color:rgba(212,155,143,.45) rgba(15,23,42,.45); }
+    .rest-lyric-block { min-width:0; padding:1.15rem .2rem 1.3rem; border:0; border-bottom:1px solid rgba(236,221,213,.15); border-radius:0; background:transparent; }
+    .rest-lyric-block + .rest-lyric-block { margin-top:0; }
+    .rest-lyric-label { margin-bottom:.65rem; color:#e1b3a6; font-size:.66rem; font-weight:900; letter-spacing:.12em; }
+    .rest-lyric-text { white-space:pre-line; color:#f0e7eb; font-size:.82rem; line-height:2; }
+    #restExperienceSection > p:last-child { margin-top:1.2rem; padding:1rem; border-top:1px solid rgba(236,221,213,.14); color:#e1c7bd !important; font-size:.75rem; letter-spacing:.08em; }
+    @media (max-width:700px) { .rest-poster-scene { width:min(72vw,15rem); min-height:auto; }.rest-poster-caption { bottom:1.5rem; }.rest-theme-card { padding:1.15rem .75rem; } }
+    @media (max-width:540px) { .rest-lyrics-scroll { grid-template-columns:1fr; }.rest-lyric-block { padding:.95rem .15rem 1.1rem; }.rest-lyric-text { font-size:.79rem; }.rest-lyrics-details > summary { align-items:flex-start; flex-direction:column; gap:.45rem; } }
+    @media (prefers-reduced-motion:reduce) { .rest-lyrics-chevron { transition:none; } }
 
     /* 只有畢業旅行主題的全螢幕 KTV 使用新底部播放器；舊主題播放器不變 */
     #travelKtvControlBar { display:none; }
@@ -958,6 +1008,16 @@
                   </div>
                 </div>
                 <i class="fa-solid fa-check text-indigo-300 text-xs check-icon hidden" id="check-song"></i>
+              </div>
+              <div onclick="applyPresetTheme('rest')" id="themeBtn-rest" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full bg-rose-300 shadow-sm shadow-rose-300/50"></span>
+                  <div>
+                    <p class="font-bold text-white text-xs">我也想休息一下</p>
+                    <p class="text-[10px] text-slate-400">溫柔黃昏色・給自己一點時間</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-check text-rose-200 text-xs check-icon hidden" id="check-rest"></i>
               </div>
               <div onclick="applyPresetTheme('travel')" id="themeBtn-travel" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
                 <div class="flex items-center gap-2.5">
@@ -1240,6 +1300,125 @@
         </div>
       </div>
     </details>
+  </section>
+
+  <!-- 新系列限定：〈我也想休息一下〉溫柔停靠主題；不更動既有播放器與其他主題 -->
+  <section id="restExperienceSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="我也想休息一下歌曲主題">
+    <div class="rest-hero relative rounded-[2rem] border px-5 py-6 md:px-10 md:py-9">
+      <div class="relative z-10 grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-6">
+        <div class="md:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-rose-100/20 bg-rose-100/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-rose-50 md:text-xs">
+            <i class="fa-solid fa-cloud-moon text-rose-200" aria-hidden="true"></i>
+            NEW SONG SERIES <span class="opacity-50">/</span> 給自己一點時間
+          </div>
+          <p class="rest-theme-kicker mt-5">A SOFT PLACE TO PAUSE</p>
+          <h2 class="mt-2 text-4xl font-black leading-tight tracking-wide text-white md:text-5xl xl:text-6xl">我也想<br class="hidden sm:block">休息一下</h2>
+          <p class="mt-4 max-w-xl text-sm leading-7 text-rose-50/85 md:text-base">忙著追趕每天的事情時，也別忘了留一點時間給自己。今天可以先停一停，明天再慢慢出發。</p>
+          <blockquote class="mt-5 border-l-2 border-rose-200/70 pl-4 text-sm italic leading-7 text-rose-100 md:text-base">「就算今天沒有做到最好，<br class="sm:hidden">也想給自己一點時間啊。」</blockquote>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rest-theme-tag"><i class="fa-solid fa-mug-hot text-rose-200" aria-hidden="true"></i>不用急著回答</span>
+            <span class="rest-theme-tag"><i class="fa-solid fa-cloud-sun text-amber-200" aria-hidden="true"></i>看看沿途晚霞</span>
+            <span class="rest-theme-tag"><i class="fa-solid fa-seedling text-emerald-200" aria-hidden="true"></i>慢慢長大就好</span>
+          </div>
+        </div>
+        <div class="md:col-span-5" aria-hidden="true">
+          <div class="rest-poster-scene">
+            <div class="rest-poster-sun"></div>
+            <div class="rest-poster-horizon"></div>
+            <p class="rest-poster-caption">今晚，先讓心停靠一下</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative z-10 mt-6 flex flex-col justify-between gap-2 border-t border-white/10 pt-4 text-xs text-rose-50/70 sm:flex-row sm:items-center">
+        <span>溫柔鋼琴・慢慢呼吸・找回自己的步伐</span>
+        <span class="font-bold tracking-[0.2em] text-rose-100/50">REST · BREATHE · BEGIN AGAIN</span>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
+      <article class="rest-theme-card p-4 sm:p-5">
+        <p class="text-xs font-black tracking-wider text-rose-200"><i class="fa-solid fa-heart mr-2" aria-hidden="true"></i>允許自己休息</p>
+        <p class="mt-2 text-xs leading-6 text-slate-200">不用每天都表現得很好，覺得累了，就讓自己停下來一下。</p>
+      </article>
+      <article class="rest-theme-card p-4 sm:p-5">
+        <p class="text-xs font-black tracking-wider text-amber-200"><i class="fa-solid fa-person-walking mr-2" aria-hidden="true"></i>不用和誰比較</p>
+        <p class="mt-2 text-xs leading-6 text-slate-200">慢一點也沒關係，只要還在走自己的路，就已經很不錯。</p>
+      </article>
+      <article class="rest-theme-card p-4 sm:p-5">
+        <p class="text-xs font-black tracking-wider text-emerald-200"><i class="fa-solid fa-sun mr-2" aria-hidden="true"></i>明天再出發</p>
+        <p class="mt-2 text-xs leading-6 text-slate-200">今天先休息一下，等心情準備好了，再慢慢往前走。</p>
+      </article>
+    </div>
+
+    <details class="rest-lyrics-details mt-4" id="restLyricsDetails" open>
+      <summary>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-music text-rose-200" aria-hidden="true"></i>〈我也想休息一下〉完整歌詞</span>
+        <span class="flex items-center gap-2 text-[10px] font-semibold text-slate-400">歌詞誌・慢慢讀<i class="rest-lyrics-chevron fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+      </summary>
+      <div class="rest-lyrics-scroll">
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Intro｜溫柔鋼琴前奏</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Verse 1｜輕柔、平靜</p><p class="rest-lyric-text">每天都有做不完的事情
+時間好像從來不肯暫停
+一邊追著明天 一邊趕著前進
+有時候連自己都快忘記
+
+看著行事曆一天天過去
+還有好多事情等著處理
+明明只是普通的一星期
+卻感覺走了好長一段距離</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Pre-Chorus｜情緒慢慢堆疊</p><p class="rest-lyric-text">我也不是不想再努力
+只是有時真的沒有力氣
+如果能暫時什麼都不想
+是不是也沒有關係</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Chorus｜溫暖、深情，旋律簡單</p><p class="rest-lyric-text">我也想休息一下
+不用急著回答
+不用每一天都表現得很好
+不用假裝什麼都不害怕
+
+我也想停下腳步啊
+看看沿途的晚霞
+就算今天沒有做到最好
+也想給自己一點時間啊</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Verse 2｜帶一點無奈</p><p class="rest-lyric-text">有時候連笑容都覺得累
+卻還是習慣說著無所謂
+把沒說出口的心情收好
+繼續走在人來人往的街
+
+不是每一天都充滿勇氣
+也不是每件事都有道理
+偶爾想躲進安靜的角落
+讓那些煩惱慢慢遠離</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Pre-Chorus 2｜情緒漸漸提升</p><p class="rest-lyric-text">或許我不需要那麼著急
+也不用一直和誰比
+就算比昨天慢了一點
+至少我還在努力</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Chorus｜情感加深</p><p class="rest-lyric-text">我也想休息一下
+不用急著回答
+不用每一天都表現得很好
+不用假裝什麼都不害怕
+
+我也想停下腳步啊
+看看沿途的晚霞
+就算今天沒有做到最好
+也想給自己一點時間啊</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Bridge｜鋼琴伴奏，安靜、真誠</p><p class="rest-lyric-text">如果明天還有好多事情
+那就留給明天再去想起
+現在的我只想安靜一會
+不必急著變成誰期待的自己</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Final Chorus｜溫柔而有希望</p><p class="rest-lyric-text">我也想休息一下
+讓心慢慢放下
+原來不必一直追著時間
+也能找到自己的步伐
+
+等到明天陽光落下
+我會再出發
+就算偶爾感到疲倦害怕
+也沒關係 我會慢慢長大</p></div>
+        <div class="rest-lyric-block"><p class="rest-lyric-label">Outro｜鋼琴淡出</p><p class="rest-lyric-text">今天的我
+就先休息一下</p></div>
+      </div>
+    </details>
+    <p class="mt-3 text-center text-xs leading-6 text-slate-400">今天先照顧好自己，明天再慢慢出發。</p>
   </section>
 
   <!-- 畢業旅行主題限定：旅程回憶、歌詞與配對小遊戲；其他主題不顯示 -->
@@ -2183,6 +2362,12 @@
     }
 
     function getBaseList() {
+      if (currentPlaylistFilter === "featured:trip") {
+        return songs.filter(s => {
+          const title = String(s.title || '');
+          return title.includes('沿途有你') || title.includes('再把這一天留久一點');
+        });
+      }
       if (typeof currentPlaylistFilter === "string" && (currentPlaylistFilter.startsWith("u:") || currentPlaylistFilter.startsWith("g:"))) {
         const isGuestList = currentPlaylistFilter.startsWith("g:");
         const key = currentPlaylistFilter.slice(2);
@@ -2222,15 +2407,24 @@
 
     function getActivePlaylist() {
       const filter = String(currentPlaylistFilter);
+      if (filter === "featured:trip") {
+        const ids = Object.fromEntries(getBaseList().map(song => [song.id, true]));
+        return { name: "畢業旅行", ids, readOnly: true };
+      }
       if (filter.startsWith("g:")) return guestPlaylists[filter.slice(2)] || null;
       if (filter.startsWith("u:") && currentUser) return userLists[filter.slice(2)] || null;
       return null;
     }
 
     function renderPlaylistChips() {
+      const tripSongCount = songs.filter(s => {
+        const title = String(s.title || '');
+        return title.includes('沿途有你') || title.includes('再把這一天留久一點');
+      }).length;
+      const featuredItems = [{ id: "featured:trip", name: "畢業旅行", n: tripSongCount }];
       const guestItems = Object.entries(guestPlaylists).map(([k, v]) => ({ id: "g:" + k, name: "📱 本機 · " + (v.name || "未命名"), n: Object.keys(v.ids || {}).length }));
       const userItems = currentUser ? Object.entries(userLists).map(([k, v]) => ({ id: "u:" + k, name: "☁️ " + (v.name || "未命名"), n: Object.keys(v.ids || {}).length, canDelete: true })) : [];
-      const items = [{ id: "all", name: "所有歌曲", n: songs.length }, ...guestItems, ...userItems];
+      const items = [{ id: "all", name: "所有歌曲", n: songs.length }, ...featuredItems, ...guestItems, ...userItems];
       playlistChips.innerHTML = items.map(p => {
         const active = String(p.id) === String(currentPlaylistFilter);
         return `<div class="inline-flex shrink-0 items-center gap-1">
@@ -2243,7 +2437,7 @@
       });
       const activeList = getActivePlaylist();
       plBanner.classList.toggle('hidden', !activeList);
-      document.getElementById('playlistAddBtn').classList.toggle('hidden', !activeList);
+      document.getElementById('playlistAddBtn').classList.toggle('hidden', !activeList || !!activeList.readOnly);
       if (activeList) plName.textContent = `${activeList.name}（${Object.keys(activeList.ids || {}).length} 首）`;
       else playlistPickerOpen = false;
       renderPlaylistPicker();
@@ -3126,9 +3320,9 @@
 
     window.openPlaylist = function (val) {
       const str = String(val);
-      const isNamedList = str.startsWith("u:") || str.startsWith("g:");
+      const isNamedList = str.startsWith("u:") || str.startsWith("g:") || str.startsWith("featured:");
       currentPlaylistFilter = str === "all" ? "all" : (isNamedList ? str : Number(str));
-      activeUserList = isNamedList ? str.slice(2) : null;
+      activeUserList = (str.startsWith("u:") || str.startsWith("g:")) ? str.slice(2) : null;
       currentGenreFilter = "all";
       refreshAll();
     };
@@ -3225,7 +3419,7 @@
     function applyCustomColor(hex) {
       currentThemeMode = 'custom';
       currentCustomHex = hex;
-      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-travel');
+      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-rest', 'theme-travel');
 
       const { r, g, b } = hexToRgb(hex);
       const hoverHex = '#' + [
@@ -3271,11 +3465,11 @@
         document.documentElement.style.removeProperty(p);
       });
 
-      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-travel');
+      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-rest', 'theme-travel');
       document.body.classList.add('theme-' + theme);
 
       const lbl = document.getElementById('themeNameLabel');
-      const names = { blue: '藍色主題', green: '綠色主題', purple: '經典紫色', song: '心事單曲企劃', travel: '畢業旅行' };
+      const names = { blue: '藍色主題', green: '綠色主題', purple: '經典紫色', song: '心事單曲企劃', rest: '我也想休息一下', travel: '畢業旅行' };
       if (lbl) lbl.textContent = names[theme] || '主題風格';
 
       try {
@@ -3286,7 +3480,7 @@
     }
 
     function updateThemeUISelection() {
-      ['blue', 'green', 'purple', 'song', 'travel'].forEach(t => {
+      ['blue', 'green', 'purple', 'song', 'rest', 'travel'].forEach(t => {
         const check = document.getElementById('check-' + t);
         const btn = document.getElementById('themeBtn-' + t);
         if (check) check.classList.toggle('hidden', currentThemeMode !== t);
