@@ -561,12 +561,17 @@
     #playlistChips, #genreFilters, #hotBox, #recentRow { padding-bottom: .7rem; }
     #playlistChips .default-public-playlist { border-color: rgba(251,191,36,.72) !important; color: #fff7cc !important; background: linear-gradient(110deg,rgba(120,53,15,.72),rgba(30,41,59,.94)) !important; box-shadow: 0 0 18px rgba(245,158,11,.18), inset 0 1px rgba(255,255,255,.08); }
     #playlistChips .default-public-playlist.is-active { color: #1c1917 !important; background: linear-gradient(110deg,#fde68a,#fbbf24) !important; border-color: #fef3c7 !important; }
-    #tripPlaylistCard { position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(253,230,138,.72); background:radial-gradient(ellipse at 90% 0%,rgba(251,191,36,.24),transparent 44%),linear-gradient(120deg,rgba(120,53,15,.44),rgba(15,23,42,.92) 55%,rgba(13,148,136,.22)); box-shadow:0 0 0 2px rgba(251,191,36,.12),0 20px 55px rgba(245,158,11,.2),inset 0 1px rgba(255,255,255,.1); }
-    #tripPlaylistCard::before { content:''; position:absolute; inset:0 auto 0 0; z-index:0; width:4px; border-radius:3rem 0 0 3rem; background:linear-gradient(180deg,#fef3c7,#f59e0b 52%,#2dd4bf); }
+    #tripPlaylistCard { position:relative; isolation:isolate; overflow:hidden; border:2px solid rgba(253,230,138,.95); background:radial-gradient(ellipse at 90% 0%,rgba(251,191,36,.36),transparent 44%),linear-gradient(120deg,rgba(120,53,15,.68),rgba(30,23,18,.96) 52%,rgba(13,148,136,.34)); box-shadow:0 0 0 3px rgba(251,191,36,.2),0 22px 64px rgba(245,158,11,.32),inset 0 1px rgba(255,255,255,.18); }
+    #tripPlaylistCard::before { content:''; position:absolute; inset:0 auto 0 0; z-index:0; width:7px; border-radius:3rem 0 0 3rem; background:linear-gradient(180deg,#fff7cc,#f59e0b 52%,#2dd4bf); box-shadow:0 0 20px rgba(251,191,36,.55); }
     #tripPlaylistCard > div { position:relative; z-index:1; }
-    body.theme-travel #myListBox { padding:.75rem 1rem; border:1px solid rgba(253,230,138,.38); border-left:4px solid #fbbf24; border-radius:1rem; background:linear-gradient(110deg,rgba(120,53,15,.3),rgba(15,23,42,.88)); box-shadow:0 8px 26px rgba(245,158,11,.1); }
-    body.theme-travel #myListBox > span { color:#fde68a !important; font-weight:800; }
-    body.theme-travel #playlistChips { border:1px solid rgba(251,191,36,.3); border-radius:1rem; padding:.65rem; background:rgba(120,53,15,.14); }
+    #tripPlaylistCard .trip-playlist-kicker { display:inline-flex; align-items:center; border:1px solid rgba(254,243,199,.76); border-radius:999px; padding:.3rem .65rem; color:#422006 !important; background:linear-gradient(110deg,#fef3c7,#fbbf24); font-size:.66rem; font-weight:950; letter-spacing:.05em; box-shadow:0 0 18px rgba(251,191,36,.32); }
+    #tripPlaylistCard #tripPlaylistTitle { font-size:1.55rem; text-shadow:0 2px 18px rgba(251,191,36,.25); }
+    #tripPlaylistCard #tripPlaylistTrackCount { display:block; margin-top:.65rem; border:1px solid rgba(253,230,138,.42); border-radius:.8rem; padding:.55rem .75rem; color:#fff7cc !important; background:rgba(2,6,23,.62); font-weight:750; }
+    #tripPlaylistCard #tripPlaylistOpenBtn { border:1px solid rgba(254,243,199,.8); background:rgba(2,6,23,.78); box-shadow:0 0 18px rgba(251,191,36,.14); }
+    body.theme-travel #myListBox { padding:.85rem 1rem; border:2px solid rgba(253,230,138,.72); border-left:8px solid #fbbf24; border-radius:1rem; background:linear-gradient(110deg,rgba(120,53,15,.72),rgba(30,23,18,.96) 58%,rgba(15,23,42,.94)); box-shadow:0 0 0 3px rgba(251,191,36,.16),0 12px 32px rgba(245,158,11,.24); }
+    body.theme-travel #myListBox > span { color:#fff4bf !important; font-size:.9rem; font-weight:900; text-shadow:0 0 14px rgba(251,191,36,.35); }
+    body.theme-travel #playlistChips { border:2px solid rgba(251,191,36,.62); border-radius:1rem; padding:.75rem; background:linear-gradient(110deg,rgba(120,53,15,.48),rgba(30,23,18,.88)); box-shadow:inset 0 1px rgba(255,255,255,.06),0 10px 28px rgba(245,158,11,.12); }
+    body.theme-travel #playlistChips .default-public-playlist { border-width:2px !important; font-size:.82rem !important; padding:.6rem .95rem !important; box-shadow:0 0 22px rgba(245,158,11,.38),inset 0 1px rgba(255,255,255,.14) !important; }
     /* 畢旅專區的原生收合面板：初始收起，摘要可用滑鼠、觸控與鍵盤操作 */
     .trip-disclosure, .trip-game-disclosure { border-color: rgba(253,186,116,.22); background: linear-gradient(145deg,rgba(15,23,42,.9),rgba(30,41,59,.82)); box-shadow: 0 18px 48px rgba(2,6,23,.2); }
     .trip-disclosure-summary, .trip-game-summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; list-style:none; }
@@ -582,6 +587,19 @@
     .trip-disclosure-content, .trip-game-content { padding-top:1.1rem; }
     @media (max-width:480px) { .trip-disclosure-summary, .trip-game-summary { gap:.65rem; }.trip-disclosure-action, .trip-game-action { font-size:.62rem; } }
     @media (prefers-reduced-motion:reduce) { .trip-disclosure-action i, .trip-game-action i { transition:none; } }
+    /* 收合時採精簡卡片樣式；展開後保留完整內容與原有尺寸 */
+    #tripExperienceSection details:not([open]) { padding:.55rem .8rem !important; border-radius:1.2rem; }
+    #tripExperienceSection details:not([open]) > summary { min-height:2.55rem; gap:.55rem; }
+    #tripExperienceSection details:not([open]) > summary p { display:none !important; }
+    #tripExperienceSection details:not([open]) summary h3 { margin-top:0 !important; font-size:.98rem !important; line-height:1.3 !important; }
+    #tripExperienceSection #tripCreationStorySection:not([open]) summary header { margin:0 !important; max-width:none; text-align:left !important; }
+    #tripExperienceSection details:not([open]) .trip-disclosure-action, #tripExperienceSection details:not([open]) .trip-game-action { gap:.35rem; font-size:.58rem; }
+    #tripExperienceSection .trip-game-disclosure:not([open]) .trip-game-mark { width:2rem; height:2rem; border-radius:.7rem; font-size:.8rem; }
+    @media (max-width:480px) {
+      #tripExperienceSection details:not([open]) { padding:.48rem .65rem !important; }
+      #tripExperienceSection details:not([open]) > summary { min-height:2.35rem; }
+      #tripExperienceSection details:not([open]) summary h3 { font-size:.9rem !important; }
+    }
     #playlistChips button, #genreFilters button, #hotBox button { transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
     #playlistChips button:hover, #genreFilters button:hover, #hotBox button:hover { transform: translateY(-1px); }
     #vaultBox, #plBanner, #noticeBox, #voteBox, #newSongBanner, #adminPanel {
@@ -1271,7 +1289,7 @@
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[10px] font-semibold text-teal-200">905 畢旅歌單</span>
+            <span class="trip-playlist-kicker text-[10px] font-semibold text-teal-200">905 畢旅歌單</span>
           </div>
           <h3 id="tripPlaylistTitle" class="mt-2 text-xl font-black text-white">畢業旅行</h3>
           <p class="mt-1 text-xs leading-6 text-slate-300">收錄寫給 905 畢業旅行的歌曲，點選播放清單即可聆聽。</p>
