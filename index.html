@@ -561,7 +561,27 @@
     #playlistChips, #genreFilters, #hotBox, #recentRow { padding-bottom: .7rem; }
     #playlistChips .default-public-playlist { border-color: rgba(251,191,36,.72) !important; color: #fff7cc !important; background: linear-gradient(110deg,rgba(120,53,15,.72),rgba(30,41,59,.94)) !important; box-shadow: 0 0 18px rgba(245,158,11,.18), inset 0 1px rgba(255,255,255,.08); }
     #playlistChips .default-public-playlist.is-active { color: #1c1917 !important; background: linear-gradient(110deg,#fde68a,#fbbf24) !important; border-color: #fef3c7 !important; }
-    #tripPlaylistCard { border: 1px solid rgba(251,191,36,.34); background: radial-gradient(ellipse at 90% 0%,rgba(251,191,36,.14),transparent 44%),linear-gradient(120deg,rgba(120,53,15,.28),rgba(15,23,42,.92) 55%,rgba(13,148,136,.16)); box-shadow: 0 16px 42px rgba(2,6,23,.28), inset 0 1px rgba(255,255,255,.06); }
+    #tripPlaylistCard { position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(253,230,138,.72); background:radial-gradient(ellipse at 90% 0%,rgba(251,191,36,.24),transparent 44%),linear-gradient(120deg,rgba(120,53,15,.44),rgba(15,23,42,.92) 55%,rgba(13,148,136,.22)); box-shadow:0 0 0 2px rgba(251,191,36,.12),0 20px 55px rgba(245,158,11,.2),inset 0 1px rgba(255,255,255,.1); }
+    #tripPlaylistCard::before { content:''; position:absolute; inset:0 auto 0 0; z-index:0; width:4px; border-radius:3rem 0 0 3rem; background:linear-gradient(180deg,#fef3c7,#f59e0b 52%,#2dd4bf); }
+    #tripPlaylistCard > div { position:relative; z-index:1; }
+    body.theme-travel #myListBox { padding:.75rem 1rem; border:1px solid rgba(253,230,138,.38); border-left:4px solid #fbbf24; border-radius:1rem; background:linear-gradient(110deg,rgba(120,53,15,.3),rgba(15,23,42,.88)); box-shadow:0 8px 26px rgba(245,158,11,.1); }
+    body.theme-travel #myListBox > span { color:#fde68a !important; font-weight:800; }
+    body.theme-travel #playlistChips { border:1px solid rgba(251,191,36,.3); border-radius:1rem; padding:.65rem; background:rgba(120,53,15,.14); }
+    /* 畢旅專區的原生收合面板：初始收起，摘要可用滑鼠、觸控與鍵盤操作 */
+    .trip-disclosure, .trip-game-disclosure { border-color: rgba(253,186,116,.22); background: linear-gradient(145deg,rgba(15,23,42,.9),rgba(30,41,59,.82)); box-shadow: 0 18px 48px rgba(2,6,23,.2); }
+    .trip-disclosure-summary, .trip-game-summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; list-style:none; }
+    .trip-disclosure-summary::-webkit-details-marker, .trip-game-summary::-webkit-details-marker { display:none; }
+    .trip-disclosure-summary::marker, .trip-game-summary::marker { content:''; }
+    .trip-disclosure-summary:focus-visible, .trip-game-summary:focus-visible { outline:2px solid #fcd38d; outline-offset:4px; border-radius:1rem; }
+    .trip-disclosure-action, .trip-game-action { display:flex; flex:0 0 auto; align-items:center; gap:.55rem; color:#fcd38d; font-size:.7rem; font-weight:800; }
+    .trip-disclosure-action i, .trip-game-action i { transition:transform .2s ease; }
+    .trip-disclosure[open] .trip-disclosure-action i, .trip-game-disclosure[open] .trip-game-action i { transform:rotate(180deg); }
+    .trip-disclosure-close-label, .trip-game-close-label { display:none; }
+    .trip-disclosure[open] .trip-disclosure-open-label, .trip-game-disclosure[open] .trip-game-open-label { display:none; }
+    .trip-disclosure[open] .trip-disclosure-close-label, .trip-game-disclosure[open] .trip-game-close-label { display:inline; }
+    .trip-disclosure-content, .trip-game-content { padding-top:1.1rem; }
+    @media (max-width:480px) { .trip-disclosure-summary, .trip-game-summary { gap:.65rem; }.trip-disclosure-action, .trip-game-action { font-size:.62rem; } }
+    @media (prefers-reduced-motion:reduce) { .trip-disclosure-action i, .trip-game-action i { transition:none; } }
     #playlistChips button, #genreFilters button, #hotBox button { transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
     #playlistChips button:hover, #genreFilters button:hover, #hotBox button:hover { transform: translateY(-1px); }
     #vaultBox, #plBanner, #noticeBox, #voteBox, #newSongBanner, #adminPanel {
@@ -1263,12 +1283,16 @@
         </div>
       </div>
     </section>
-<section id="tripCreationStorySection" class="rounded-3xl border p-4 text-left not-italic transform-none sm:p-6" aria-labelledby="tripCreationStoryTitle">
-      <header class="mx-auto max-w-4xl text-center not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">
+<details id="tripCreationStorySection" class="trip-disclosure rounded-3xl border p-4 text-left not-italic transform-none sm:p-6" aria-labelledby="tripCreationStoryTitle">
+      <summary class="trip-disclosure-summary">
+        <header class="mx-auto max-w-4xl text-center not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">
         <p class="trip-kicker-small text-center not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">905・青春的回聲</p>
         <h3 id="tripCreationStoryTitle" class="mt-1 text-center text-xl font-black text-white not-italic transform-none sm:text-2xl" style="text-align:center;font-style:normal;transform:none;">畢業旅行雙歌推薦｜我的創作歷程與想法</h3>
         <p class="mt-2 text-center text-sm leading-7 text-slate-300 not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">我用兩首歌記錄畢旅的陪伴、歡笑與不捨，留住屬於 905 的青春回憶。</p>
-      </header>
+        </header>
+        <span class="trip-disclosure-action" aria-hidden="true"><span class="trip-disclosure-open-label">展開創作歷程</span><span class="trip-disclosure-close-label">收合創作歷程</span><i class="fa-solid fa-chevron-down"></i></span>
+      </summary>
+      <div class="trip-disclosure-content">
       <div class="mt-5 grid gap-3 lg:grid-cols-2">
         <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
           <h4 class="font-black text-amber-200">一、創作的起點：一個想留下回憶的想法</h4>
@@ -1279,40 +1303,29 @@
           <p class="mt-2 text-xs leading-6 text-slate-300">寫歌詞時，我先想好每首歌要說的感覺，再把旅行和同學相處的回憶寫進歌裡。</p>
         </article>
       </div>
-      <div class="mt-4 grid items-stretch gap-3 md:grid-cols-[3fr_2fr]">
-        <article class="rounded-2xl border border-amber-200/20 bg-gradient-to-br from-amber-950/55 via-slate-950/70 to-teal-950/30 p-4 sm:p-5">
-          <p class="trip-kicker-small text-amber-200">主打推薦｜主要作品</p>
-          <h4 class="mt-1 text-lg font-black text-white">《沿途有你》</h4>
-          <p class="mt-3 text-xs leading-6 text-slate-300">這是畢旅主題曲，描寫同行、友情與沿途風景。我希望大家聽見時，能想起一起走過的路與分享過的快樂，讓它成為 905 畢旅的代表。</p>
-        </article>
-        <article class="rounded-2xl border border-teal-200/20 bg-gradient-to-br from-teal-950/45 via-slate-950/70 to-indigo-950/45 p-4 sm:p-5">
-          <p class="trip-kicker-small text-teal-200">第二首推薦｜珍惜當下</p>
-          <h4 class="mt-1 text-lg font-black leading-6 text-white">《再把這一天留久一點》</h4>
-          <p class="mt-3 text-xs leading-6 text-slate-300">這首歌聚焦珍惜當下，記下聊天、坐車、看風景等平凡片刻，表達想讓時間慢一點、把相聚的快樂留久一些。</p>
-        </article>
-      </div>
       <div class="mt-4 grid gap-3 lg:grid-cols-2">
         <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
-          <h4 class="font-black text-violet-200">四、歌曲製作：讓文字有自己的旋律</h4>
+          <h4 class="font-black text-violet-200">三、歌曲製作：讓文字有自己的旋律</h4>
           <p class="mt-2 text-xs leading-6 text-slate-300">歌詞寫好後，我用 Suno AI 幫忙做成歌曲，也選擇男聲、鋼琴和弦樂，讓音樂更符合我想表達的心情。</p>
         </article>
         <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
-          <h4 class="font-black text-pink-200">五、作品完成：不只是兩首歌</h4>
-          <p class="mt-2 text-xs leading-6 text-slate-300">我也整理歌詞、製作封面與聆聽 QR Code，設計歌曲介紹版面，將兩首歌完整呈現為一個作品企劃。</p>
+          <h4 class="font-black text-pink-200">四、作品完成：不只是兩首歌</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">我也整理歌詞、製作封面與聆聽 QR Code，設計完整的作品呈現版面，將創作成果整理成一個作品企劃。</p>
         </article>
       </div>
       <div class="mt-4 grid gap-3 lg:grid-cols-2">
         <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
-          <h4 class="font-black text-cyan-200">六、關於時間：為什麼想把這段時光留下來？</h4>
+          <h4 class="font-black text-cyan-200">五、關於時間：為什麼想把這段時光留下來？</h4>
           <p class="mt-2 text-xs leading-6 text-slate-300">時間過得很快，車上聊天、一起看風景、突然的笑聲等平凡片刻，可能多年後最值得回想。我希望用歌曲把它們留下來。</p>
         </article>
         <article class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
-          <h4 class="font-black text-rose-200">七、我真正想表達的事情</h4>
-          <p class="mt-2 text-xs leading-6 text-slate-300">《沿途有你》寫陪伴，《再把這一天留久一點》寫珍惜。希望每位聽眾都能在歌裡找到屬於自己的回憶。</p>
+          <h4 class="font-black text-rose-200">六、我真正想表達的事情</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-300">我想透過創作記錄陪伴、珍惜與相聚的心情，也希望每位聽眾都能在歌裡找到屬於自己的回憶。</p>
         </article>
       </div>
       <blockquote class="mt-5 rounded-2xl border border-amber-200/15 bg-amber-200/5 px-4 py-4 text-center text-sm font-bold leading-7 text-amber-100 sm:px-6">照片留畫面，歌曲留心情。<span class="mt-2 block text-xs font-medium text-slate-300">願多年後再聽見，仍想起一起出發、一起歡笑的日子。<br><span class="font-black text-white">905・青春的回聲｜把同行的風景，留成青春的回聲。</span></span></blockquote>
-    </section>
+      </div>
+    </details>
 
     
 
@@ -1321,11 +1334,15 @@
     
 
     <div class="mt-5 grid gap-5">
-      <section class="trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripGameTitle">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div><p class="trip-kicker-small">905 MEMORY GAME</p><h3 id="tripGameTitle" class="mt-1 text-xl font-black text-white">翻開旅行明信片</h3><p class="mt-1 text-xs leading-5 text-slate-400">找出相同的景點配對，看看你記得多少趟旅程。</p></div>
-          <span class="trip-game-mark" aria-hidden="true"><i class="fa-solid fa-images"></i></span>
-        </div>
+      <details class="trip-game-disclosure trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripGameTitle">
+        <summary class="trip-game-summary">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div><p class="trip-kicker-small">905 MEMORY GAME</p><h3 id="tripGameTitle" class="mt-1 text-xl font-black text-white">翻開旅行明信片</h3><p class="mt-1 text-xs leading-5 text-slate-400">找出相同的景點配對，看看你記得多少趟旅程。</p></div>
+            <span class="trip-game-mark" aria-hidden="true"><i class="fa-solid fa-images"></i></span>
+          </div>
+          <span class="trip-game-action" aria-hidden="true"><span class="trip-game-open-label">翻開明信片</span><span class="trip-game-close-label">收合遊戲</span><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="trip-game-content">
         <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span class="trip-stat">配對 <b id="tripMoves">0</b></span>
           <span class="trip-stat">時間 <b id="tripTimer">0:00</b></span>
@@ -1337,11 +1354,15 @@
           <button id="tripGameResetBtn" type="button" class="trip-secondary-btn">重新洗牌</button>
           <p id="tripGameStatus" class="min-h-5 text-xs text-slate-300" role="status" aria-live="polite">翻開兩張明信片，找出相同的景點。</p>
         </div>
-      </section>
+        </div>
+      </details>
 
-      <section class="trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripSongIntroTitle">
-        
-        <h3 id="tripSongIntroTitle" class="mt-1 text-xl font-black text-white">兩首歌的介紹</h3>
+      <details class="trip-disclosure trip-panel rounded-3xl border p-4 sm:p-6" aria-labelledby="tripSongIntroTitle">
+        <summary class="trip-disclosure-summary">
+          <h3 id="tripSongIntroTitle" class="mt-1 text-xl font-black text-white">兩首歌的介紹</h3>
+          <span class="trip-disclosure-action" aria-hidden="true"><span class="trip-disclosure-open-label">展開歌曲介紹</span><span class="trip-disclosure-close-label">收合歌曲介紹</span><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="trip-disclosure-content">
         <div class="mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
           <article class="rounded-2xl border border-amber-200/15 bg-amber-200/5 p-4">
             <div class="flex items-center gap-2 text-amber-200"><i class="fa-solid fa-route" aria-hidden="true"></i><p class="text-[10px] font-bold tracking-wide">主推歌曲・青春同行</p></div>
@@ -1357,7 +1378,8 @@
           </article>
         </div>
         <p id="tripSongPlayerStatus" class="mt-3 min-h-5 text-xs text-slate-400" role="status" aria-live="polite">主推歌曲：沿途有你。</p>
-      </section>
+        </div>
+      </details>
     </div>
   </section>
 
