@@ -1992,6 +1992,43 @@
               <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8" class="w-28 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500">
             </div>
 
+            <!-- 播放佇列管理：不改動既有播放清單 -->
+            <div class="space-y-2 border-t border-slate-800/80 pt-3" id="queueManager">
+              <div class="flex items-center justify-between gap-2">
+                <label for="queueSongSelect" class="flex items-center gap-1.5 font-semibold text-slate-200"><i class="fa-solid fa-list-ol text-cyan-300"></i> 播放佇列</label>
+                <span id="queueCount" class="text-[10px] text-slate-400">0 首待播</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="queueSongSelect" class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-2 text-xs text-slate-200" aria-label="選擇加入佇列的歌曲"><option value="">選擇歌曲加入…</option></select>
+                <button id="queueAddBtn" type="button" class="shrink-0 rounded-lg bg-cyan-700 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-600">加入</button>
+              </div>
+              <div id="queueList" class="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-slate-800 bg-slate-950/50 p-2" aria-live="polite"></div>
+              <div class="flex items-center justify-between gap-2">
+                <p id="queueStatus" class="text-[10px] text-slate-400">可加入歌曲並調整接下來的播放順序。</p>
+                <div class="flex shrink-0 items-center gap-1">
+                  <button id="queuePlayBtn" type="button" class="rounded-lg bg-purple-700 px-2 py-1 text-[10px] text-white hover:bg-purple-600">播放佇列</button>
+                  <button id="queueClearBtn" type="button" class="rounded-lg border border-slate-700 px-2 py-1 text-[10px] text-slate-300 hover:bg-slate-800">清除待播</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 三頻等化器：預設關閉，僅處理本站音檔 -->
+            <div id="equalizerPanel" class="space-y-2 border-t border-slate-800/80 pt-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="equalizerEnabled" class="flex items-center gap-1.5 font-semibold text-slate-200"><i class="fa-solid fa-wave-square text-fuchsia-300"></i> 三頻等化器</label>
+                <label class="flex items-center gap-1.5 text-[10px] text-slate-400"><input id="equalizerEnabled" type="checkbox" class="accent-purple-500"> 啟用</label>
+              </div>
+              <select id="equalizerPreset" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-2 py-1.5 text-xs text-slate-200" aria-label="等化器預設">
+                <option value="flat">平直（原音）</option><option value="vocal">人聲清晰</option><option value="bass">低音加強</option><option value="treble">高音明亮</option><option value="custom">自訂</option>
+              </select>
+              <div class="space-y-1.5">
+                <label class="flex items-center gap-2 text-[10px] text-slate-400"><span class="w-10">低音</span><input id="eqLow" type="range" min="-12" max="12" step="1" value="0" class="min-w-0 flex-1 accent-purple-500"><output id="eqLowValue" class="w-9 text-right">0 dB</output></label>
+                <label class="flex items-center gap-2 text-[10px] text-slate-400"><span class="w-10">中音</span><input id="eqMid" type="range" min="-12" max="12" step="1" value="0" class="min-w-0 flex-1 accent-purple-500"><output id="eqMidValue" class="w-9 text-right">0 dB</output></label>
+                <label class="flex items-center gap-2 text-[10px] text-slate-400"><span class="w-10">高音</span><input id="eqHigh" type="range" min="-12" max="12" step="1" value="0" class="min-w-0 flex-1 accent-purple-500"><output id="eqHighValue" class="w-9 text-right">0 dB</output></label>
+              </div>
+              <p id="equalizerStatus" class="text-[10px] leading-4 text-slate-500">預設關閉；等化器只適用本站音檔。</p>
+            </div>
+
             <!-- 建立播放清單：雲端同步功能需登入 -->
             <div class="space-y-2 border-t border-slate-800/80 pt-3">
               <label for="newUserListName" class="flex items-center gap-1.5 font-semibold text-slate-200">
@@ -2030,6 +2067,7 @@
     let isAdmin = false;
     let currentId = null;
     let queue = [];
+    let queueCustomized = false;
     let currentGenreFilter = "all";
     let currentPlaylistFilter = "all";
     let sortMode = "manual";
@@ -2062,6 +2100,68 @@
     const sortModeSel = document.getElementById('sortMode');
     const adminToggleBtn = document.getElementById('adminToggleBtn');
     const adminPanel = document.getElementById('adminPanel');
+
+    // ===== 三頻等化器：僅在使用者啟用時建立 Web Audio 音訊路徑 =====
+    const eqEnabledInput = document.getElementById('equalizerEnabled');
+    const eqPresetInput = document.getElementById('equalizerPreset');
+    const eqLowInput = document.getElementById('eqLow');
+    const eqMidInput = document.getElementById('eqMid');
+    const eqHighInput = document.getElementById('eqHigh');
+    let eqAudioContext = null, eqSourceNode = null, eqFilters = null;
+    const EQ_PRESETS = { flat:[0,0,0], vocal:[-2,3,2], bass:[5,1,-1], treble:[-1,1,5] };
+    function canUseEqualizerSafely() {
+      if (!songs.length || !window.location || !window.location.origin) return false;
+      return songs.every(song => {
+        if (!song || !song.src) return true;
+        try { const url = new URL(song.src, window.location.href); return url.protocol === 'blob:' || url.origin === window.location.origin; }
+        catch (_) { return false; }
+      });
+    }
+    function saveEqualizerSettings() {
+      try { localStorage.setItem('sg_eq_settings_v1', JSON.stringify({ preset:eqPresetInput.value, low:+eqLowInput.value, mid:+eqMidInput.value, high:+eqHighInput.value })); } catch (_) {}
+    }
+    function updateEqualizerReadouts() {
+      [['eqLow','eqLowValue'],['eqMid','eqMidValue'],['eqHigh','eqHighValue']].forEach(([inputId,outputId]) => {
+        const value=Number(document.getElementById(inputId).value);
+        document.getElementById(outputId).textContent=`${value>0?'+':''}${value} dB`;
+      });
+    }
+    function applyEqualizerGains() {
+      const values=[+eqLowInput.value,+eqMidInput.value,+eqHighInput.value];
+      updateEqualizerReadouts();
+      if(eqFilters) values.forEach((value,index)=>eqFilters[index].gain.setTargetAtTime(eqEnabledInput.checked?value:0,eqAudioContext.currentTime,0.03));
+      saveEqualizerSettings();
+    }
+    function initEqualizerGraph() {
+      if(eqSourceNode) return true;
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass){document.getElementById('equalizerStatus').textContent='此瀏覽器不支援等化器；一般播放不受影響。';return false;}
+      if(!canUseEqualizerSafely()){document.getElementById('equalizerStatus').textContent='歌曲含外部音源；為避免跨域限制造成無聲，等化器目前無法啟用。';return false;}
+      try {
+        eqAudioContext=new AudioContextClass();
+        eqSourceNode=eqAudioContext.createMediaElementSource(audio);
+        const low=eqAudioContext.createBiquadFilter(); low.type='lowshelf'; low.frequency.value=180;
+        const mid=eqAudioContext.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=1000; mid.Q.value=0.85;
+        const high=eqAudioContext.createBiquadFilter(); high.type='highshelf'; high.frequency.value=6500;
+        eqFilters=[low,mid,high]; eqSourceNode.connect(low); low.connect(mid); mid.connect(high); high.connect(eqAudioContext.destination);
+        applyEqualizerGains(); document.getElementById('equalizerStatus').textContent='等化器已啟用；可選預設或微調三段頻率。'; return true;
+      } catch(error){console.warn('等化器初始化失敗：',error);document.getElementById('equalizerStatus').textContent='等化器無法啟用；一般播放維持原狀。';return false;}
+    }
+    try {
+      const savedEq=JSON.parse(localStorage.getItem('sg_eq_settings_v1')||'{}');
+      if(['flat','vocal','bass','treble','custom'].includes(savedEq.preset)) eqPresetInput.value=savedEq.preset;
+      [['low',eqLowInput],['mid',eqMidInput],['high',eqHighInput]].forEach(([key,input])=>{if(Number.isFinite(Number(savedEq[key]))) input.value=String(Math.max(-12,Math.min(12,Number(savedEq[key]))));});
+    } catch (_) {}
+    updateEqualizerReadouts();
+    eqEnabledInput.addEventListener('change',async()=>{
+      if(!eqEnabledInput.checked){applyEqualizerGains();document.getElementById('equalizerStatus').textContent='等化器已關閉，恢復平直音色。';return;}
+      if(!initEqualizerGraph()){eqEnabledInput.checked=false;return;}
+      try{await eqAudioContext.resume();}catch(_){}
+      document.getElementById('equalizerStatus').textContent='等化器已啟用；可選預設或微調三段頻率。';
+    });
+    eqPresetInput.addEventListener('change',()=>{const values=EQ_PRESETS[eqPresetInput.value];if(values)[eqLowInput,eqMidInput,eqHighInput].forEach((input,index)=>input.value=String(values[index]));applyEqualizerGains();});
+    [eqLowInput,eqMidInput,eqHighInput].forEach(input=>input.addEventListener('input',()=>{eqPresetInput.value='custom';applyEqualizerGains();}));
+    audio.addEventListener('play',()=>{if(eqAudioContext&&eqEnabledInput.checked&&eqAudioContext.state==='suspended')eqAudioContext.resume().catch(()=>{});});
 
     // ===== 會考／畢業倒數：2027年5月15日、2027年6月11日 =====
     const EXAM_DATE = new Date('2027-05-15T00:00:00+08:00');
@@ -2539,6 +2639,8 @@
         if (!ok) return;
       }
       currentId = id;
+      if (!queueCustomized && !queue.includes(id)) { const initialQueue = buildQueue(); queue = initialQueue.includes(id) ? initialQueue : [id]; }
+      updateQueueUI();
       // 心事單曲預設使用專屬字幕特效；若使用者已選擇其他特效則保留手動選擇。
       if (String(s.title || '').includes('沒有人知道') && ['none', 'glow'].includes(activeLyricEffectId)) {
         activeLyricEffectId = 'heart-song';
@@ -2596,6 +2698,8 @@
       }
       const ids = getFilteredSongs().map(s => s.id);
       queue = ids.includes(id) ? ids : [id];
+      queueCustomized = false;
+      updateQueueUI();
       loadSong(id);
     };
 
@@ -2676,17 +2780,20 @@
     }
 
     function playAt(offset) {
-      queue = buildQueue();
+      if (!queueCustomized || !queue.length || !queue.includes(currentId)) queue = buildQueue();
       if (!queue.length) return;
       const idx = queue.indexOf(currentId);
       const n = queue.length;
       const next = idx < 0 ? 0 : (idx + offset + n) % n;
+      updateQueueUI();
       loadSong(queue[next]);
     }
 
     playPauseBtn.addEventListener('click', () => {
       if (currentId === null) {
         queue = getFilteredSongs().map(s => s.id);
+        queueCustomized = false;
+        updateQueueUI();
         if (queue.length) loadSong(queue[0]);
         return;
       }
@@ -2716,7 +2823,7 @@
         audio.play();
         return;
       }
-      queue = buildQueue();
+      if (!queueCustomized || !queue.includes(currentId)) queue = buildQueue();
       const idx = queue.indexOf(currentId);
       if (loopMode === "all" && queue.length) { playAt(1); return; }
       if (idx >= 0 && idx < queue.length - 1) playAt(1);
@@ -2726,6 +2833,47 @@
     function buildQueue() {
       return getFilteredSongs().map(s => s.id);
     }
+
+    function updateQueueUI() {
+      const select=document.getElementById('queueSongSelect'), list=document.getElementById('queueList'), count=document.getElementById('queueCount');
+      if(!select||!list||!count)return;
+      const currentIndex=queue.indexOf(currentId), upcomingIds=queue.slice(currentIndex>=0?currentIndex:0);
+      const available=songs.filter(song=>!queue.some(id=>String(id)===String(song.id)));
+      select.innerHTML='<option value="">選擇歌曲加入…</option>'+available.map(song=>`<option value="${esc(song.id)}">${esc(song.title||'未命名歌曲')}</option>`).join('');
+      count.textContent=`${upcomingIds.length} 首待播`;
+      if(!upcomingIds.length){list.innerHTML='<p class="px-1 py-2 text-[10px] text-slate-500">佇列目前是空的；選一首歌加入。</p>';return;}
+      list.innerHTML=upcomingIds.map((id,offset)=>{
+        const song=songs.find(item=>String(item.id)===String(id)); if(!song)return '';
+        const isCurrent=String(id)===String(currentId), absoluteIndex=queue.indexOf(id);
+        const canMoveUp=!isCurrent&&absoluteIndex>currentIndex+1, canMoveDown=!isCurrent&&absoluteIndex<queue.length-1;
+        return `<div class="flex items-center gap-1 rounded-md px-1.5 py-1 ${isCurrent?'bg-purple-900/30':'bg-slate-900/60'}"><span class="w-5 shrink-0 text-center text-[10px] text-slate-500">${isCurrent?'<i class="fa-solid fa-volume-high text-purple-300"></i>':offset+1}</span><span class="min-w-0 flex-1 truncate text-[10px] ${isCurrent?'font-semibold text-purple-100':'text-slate-300'}">${esc(song.title||'未命名歌曲')}${isCurrent?'（播放中）':''}</span>${isCurrent?'':`<button type="button" data-queue-action="up" data-queue-id="${esc(id)}" aria-label="上移 ${esc(song.title)}" ${canMoveUp?'':'disabled'} class="rounded px-1.5 py-1 text-slate-400 hover:bg-slate-700 hover:text-white disabled:opacity-30" title="上移"><i class="fa-solid fa-chevron-up"></i></button><button type="button" data-queue-action="down" data-queue-id="${esc(id)}" aria-label="下移 ${esc(song.title)}" ${canMoveDown?'':'disabled'} class="rounded px-1.5 py-1 text-slate-400 hover:bg-slate-700 hover:text-white disabled:opacity-30" title="下移"><i class="fa-solid fa-chevron-down"></i></button><button type="button" data-queue-action="remove" data-queue-id="${esc(id)}" aria-label="移除 ${esc(song.title)}" class="rounded px-1.5 py-1 text-slate-400 hover:bg-red-900/60 hover:text-red-200" title="移除"><i class="fa-solid fa-xmark"></i></button>`}</div>`;
+      }).join('');
+    }
+    document.getElementById('queueAddBtn').addEventListener('click',()=>{
+      const select=document.getElementById('queueSongSelect'), id=select.value; if(!id)return;
+      const song=songs.find(item=>String(item.id)===id); if(!song||queue.some(old=>String(old)===id))return;
+      queue.push(song.id); queueCustomized=true;
+      document.getElementById('queueStatus').textContent=`已將「${song.title}」加入待播佇列。`; updateQueueUI();
+    });
+    document.getElementById('queueList').addEventListener('click',event=>{
+      const button=event.target.closest('[data-queue-action]'); if(!button||button.disabled)return;
+      const index=queue.findIndex(id=>String(id)===button.dataset.queueId), currentIndex=queue.findIndex(id=>String(id)===String(currentId));
+      if(index<0||index<=currentIndex)return;
+      if(button.dataset.queueAction==='remove')queue.splice(index,1);
+      else if(button.dataset.queueAction==='up'&&index>currentIndex+1)[queue[index-1],queue[index]]=[queue[index],queue[index-1]];
+      else if(button.dataset.queueAction==='down'&&index<queue.length-1)[queue[index+1],queue[index]]=[queue[index],queue[index+1]];
+      else return;
+      queueCustomized=true; document.getElementById('queueStatus').textContent='播放順序已更新。'; updateQueueUI();
+    });
+    document.getElementById('queuePlayBtn').addEventListener('click',()=>{
+      if(!queue.length)return;
+      const currentIndex=queue.indexOf(currentId), startIndex=currentIndex>=0?currentIndex:0;
+      queueCustomized=true; loadSong(queue[startIndex]);
+    });
+    document.getElementById('queueClearBtn').addEventListener('click',()=>{
+      queue=currentId===null?[]:[currentId]; queueCustomized=true;
+      document.getElementById('queueStatus').textContent='已清除待播歌曲；目前播放曲目會繼續。'; updateQueueUI();
+    });
 
     function playPrev() { playAt(-1); }
     function playNext() { playAt(1); }
@@ -3265,6 +3413,8 @@
       if (!ids.length) return alert('畢業旅行歌單目前沒有可播放的歌曲。');
       openPlaylist(DEFAULT_TRAVEL_PLAYLIST_ID);
       queue = ids;
+      queueCustomized = false;
+      updateQueueUI();
       loadSong(queue[0]);
     });
 
@@ -3272,6 +3422,8 @@
       const list = getFilteredSongs();
       if (!list.length) return;
       queue = list.map(s => s.id);
+      queueCustomized = false;
+      updateQueueUI();
       loadSong(queue[0]);
     });
 
@@ -3680,6 +3832,8 @@
       try { last = JSON.parse(localStorage.getItem('sg_last') || 'null'); } catch (e) {}
       if (!last || !songs.some(s => s.id === last.id)) return;
       queue = buildQueue();
+      queueCustomized = false;
+      updateQueueUI();
       loadSong(last.id, last.t || 0);
     };
 
@@ -5337,6 +5491,7 @@
         });
         const remoteIds = list.map(s => s.id);
         songs = songs.filter(s => remoteIds.includes(s.id));
+        updateQueueUI();
         autoUnlockVault();
       } catch (e) { console.warn('無法讀取 songs.json', e); }
     }
@@ -5372,6 +5527,7 @@
       genres = [...new Set(songs.map(s => s.genre))];
       nextId = songs.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
       refreshAll();
+      updateQueueUI();
 
       // 頁面進入時預設播放「沿途有你」；若瀏覽器阻擋自動播放，仍先載入歌曲資訊。
       const defaultSong = songs.find(s => String(s.title || '').includes('沿途有你'));
