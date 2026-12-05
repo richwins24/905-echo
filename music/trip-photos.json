@@ -9,24 +9,24 @@
     "file": "第2張.jpg",
     "caption": "畢業旅行第二張",
     "orientation": "landscape",
-    "rotation": 0
+    "rotation": 180
   },
   {
     "file": "第3張.jpg",
     "caption": "畢業旅行第三張",
     "orientation": "landscape",
-    "rotation": 0
+    "rotation": 180
   },
   {
     "file": "第4張.jpg",
     "caption": "畢業旅行第四張",
     "orientation": "landscape",
-    "rotation": 0
+    "rotation": 180
   },
   {
     "file": "第5張.jpg",
     "caption": "畢業旅行第五張",
     "orientation": "landscape",
-    "rotation": 0
+    "rotation": 180
   }
 ]
