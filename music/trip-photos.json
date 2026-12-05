@@ -1,8 +1,20 @@
 [
   {
     "file": "第一張.jpg",
-    "caption": "畢業旅行",
+    "caption": "畢業旅行第一張",
     "orientation": "landscape",
     "rotation": 180
+  },
+  {
+    "file": "第2張.jpg",
+    "caption": "畢業旅行第二張",
+    "orientation": "auto",
+    "rotation": 270
+  },
+  {
+    "file": "第3張.jpg",
+    "caption": "畢業旅行第三張",
+    "orientation": "auto",
+    "rotation": 270
   }
 ]
