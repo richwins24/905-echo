@@ -926,6 +926,14 @@
     @media (prefers-reduced-motion:reduce) { .member-badge-card { transition:none; } }
     @media (max-width: 640px) { .leaderboard-row { gap:.45rem; padding:.55rem; } .leaderboard-metrics { font-size:.54rem; } }
 
+
+
+    /* ===== 畢業旅行照片輪播（照片放在 music/trip-photos/） ===== */
+    #tripGalleryImage { display: block; width: 100%; max-height: min(62vh, 620px); aspect-ratio: 16 / 10; object-fit: contain; background: #020617; }
+    #tripGalleryPanel[hidden], #tripGalleryContent[hidden], #tripGalleryStatus[hidden] { display: none !important; }
+    #tripGalleryImage.is-broken { display: none; }
+    @media (max-width: 640px) { #tripGalleryImage { aspect-ratio: 4 / 3; max-height: 52vh; } }
+
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-database-compat.js"></script>
@@ -1618,6 +1626,39 @@
       </section>
 
     </div>
+
+    <!-- 畢業旅行照片輪播：清單讀取 music/trip-photos.json，照片放 music/trip-photos/ -->
+    <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
+          <p class="mt-1 text-xs text-slate-400">打開後可手動切換照片，或開始每 5 秒輪播。</p>
+        </div>
+        <button id="tripGalleryToggleBtn" type="button" aria-expanded="false" aria-controls="tripGalleryPanel" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60">
+          <i class="fa-solid fa-images mr-1"></i><span>開啟照片</span>
+        </button>
+      </div>
+      <div id="tripGalleryPanel" class="hidden mt-4" hidden>
+        <p id="tripGalleryStatus" class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 text-center text-sm text-slate-300" role="status">正在讀取照片清單…</p>
+        <div id="tripGalleryContent" class="hidden" hidden>
+          <div class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+            <img id="tripGalleryImage" src="" alt="畢業旅行照片" class="w-full" loading="lazy">
+            <button id="tripGalleryPrevBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="tripGalleryNextBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <p id="tripGalleryCaption" class="truncate text-sm font-medium text-white"></p>
+              <p id="tripGalleryCount" class="text-xs text-slate-400"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="tripGalleryPlayBtn" type="button" class="rounded-lg bg-pink-700 px-3 py-2 text-sm font-semibold text-white hover:bg-pink-600"><i class="fa-solid fa-play mr-1"></i>開始輪播</button>
+              <button id="tripGalleryCloseBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">關閉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 管理面板 -->
     <section id="adminPanel" class="hidden mb-8 bg-slate-900 border border-amber-500/40 rounded-2xl p-5">
@@ -5385,6 +5426,105 @@
         });
       }
     });
+  
+
+    // ===== 畢業旅行照片輪播 =====
+    (() => {
+      const listUrl = 'music/trip-photos.json';
+      const imageBase = 'music/trip-photos/';
+      const toggleBtn = document.getElementById('tripGalleryToggleBtn');
+      const panel = document.getElementById('tripGalleryPanel');
+      const status = document.getElementById('tripGalleryStatus');
+      const content = document.getElementById('tripGalleryContent');
+      const image = document.getElementById('tripGalleryImage');
+      const caption = document.getElementById('tripGalleryCaption');
+      const count = document.getElementById('tripGalleryCount');
+      const playBtn = document.getElementById('tripGalleryPlayBtn');
+      const photos = [];
+      let current = 0;
+      let timer = null;
+
+      function setPanelOpen(open) {
+        panel.hidden = !open;
+        panel.classList.toggle('hidden', !open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.querySelector('span').textContent = open ? '收起照片' : '開啟照片';
+        toggleBtn.querySelector('i').className = `fa-solid ${open ? 'fa-chevron-up' : 'fa-images'} mr-1`;
+        if (!open) stopSlideshow();
+        else if (photos.length) showPhoto(current);
+      }
+
+      function stopSlideshow() {
+        if (timer !== null) window.clearInterval(timer);
+        timer = null;
+        playBtn.innerHTML = '<i class="fa-solid fa-play mr-1"></i>開始輪播';
+      }
+
+      function showPhoto(index) {
+        if (!photos.length) return;
+        current = (index + photos.length) % photos.length;
+        const item = photos[current];
+        image.classList.remove('is-broken');
+        image.alt = item.caption || `畢業旅行照片 ${current + 1}`;
+        image.src = imageBase + encodeURIComponent(item.file);
+        caption.textContent = item.caption || '畢業旅行回憶';
+        count.textContent = `${current + 1} / ${photos.length}`;
+      }
+
+      image.addEventListener('error', () => {
+        image.classList.add('is-broken');
+        caption.textContent = '照片讀取失敗，請確認檔案名稱及 music/trip-photos/ 資料夾。';
+      });
+      image.addEventListener('load', () => image.classList.remove('is-broken'));
+
+      toggleBtn.addEventListener('click', () => setPanelOpen(panel.hidden));
+      document.getElementById('tripGalleryPrevBtn').addEventListener('click', () => showPhoto(current - 1));
+      document.getElementById('tripGalleryNextBtn').addEventListener('click', () => showPhoto(current + 1));
+      document.getElementById('tripGalleryCloseBtn').addEventListener('click', () => setPanelOpen(false));
+      playBtn.addEventListener('click', () => {
+        if (timer !== null) {
+          stopSlideshow();
+          return;
+        }
+        if (photos.length < 2) return;
+        playBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>暫停輪播';
+        timer = window.setInterval(() => showPhoto(current + 1), 5000);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopSlideshow();
+      });
+
+      fetch(listUrl, { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then(data => {
+          if (!Array.isArray(data)) throw new Error('照片清單格式應為陣列');
+          data.forEach(item => {
+            const file = typeof item === 'string' ? item : item && item.file;
+            const captionText = typeof item === 'string' ? '' : (item && item.caption) || '';
+            if (typeof file !== 'string' || !file.trim() || file.includes('/') || file.includes('\\') || file.includes('..')) return;
+            if (!/\.(jpe?g|png|webp|gif)$/i.test(file)) return;
+            photos.push({ file: file.trim(), caption: String(captionText).slice(0, 160) });
+          });
+          if (!photos.length) {
+            status.textContent = '目前還沒有照片。請將照片放入 music/trip-photos/，並在 music/trip-photos.json 登記檔名。';
+            return;
+          }
+          status.hidden = true;
+          content.hidden = false;
+          content.classList.remove('hidden');
+          playBtn.disabled = photos.length < 2;
+          if (photos.length < 2) playBtn.title = '至少放入兩張照片才能輪播';
+          showPhoto(0);
+        })
+        .catch(error => {
+          console.warn('畢旅照片清單載入失敗：', error);
+          status.textContent = '無法讀取 music/trip-photos.json。請確認該檔案已放入網站的 music 資料夾，且格式為 JSON。';
+        });
+    })();
+
   </script>
 </body>
 </html>
