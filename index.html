@@ -930,10 +930,14 @@
 
     /* ===== 畢業旅行照片輪播（照片放在 music/trip-photos/） ===== */
     #tripGalleryStage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: min(62vh, 620px); min-height: 220px; overflow: hidden; background: #020617; }
+    #tripGalleryStage.is-portrait { height: min(72vh, 760px); min-height: 280px; }
     #tripGalleryImage { display: block; flex: none; max-width: none; max-height: none; object-fit: contain; transform-origin: center center; background: #020617; }
     #tripGalleryPanel[hidden], #tripGalleryContent[hidden], #tripGalleryStatus[hidden] { display: none !important; }
     #tripGalleryImage.is-broken { display: none; }
-    @media (max-width: 640px) { #tripGalleryStage { height: 52vh; min-height: 200px; } }
+    @media (max-width: 640px) {
+      #tripGalleryStage { height: 52vh; min-height: 200px; }
+      #tripGalleryStage.is-portrait { height: 72vh; min-height: 240px; }
+    }
 
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
@@ -1633,7 +1637,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">JSON 的 orientation 先校正橫／直向，rotation 再額外旋轉（0、90、180、270 度）；打開後可手動切換，或開始每 5 秒輪播。</p>
+          <p class="mt-1 text-xs text-slate-400">直向照片會以置中的手機直式尺寸顯示；JSON 可設定方向與旋轉角度。打開後可手動切換，或開始每 5 秒輪播。</p>
         </div>
         <button id="tripGalleryToggleBtn" type="button" aria-expanded="false" aria-controls="tripGalleryPanel" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60">
           <i class="fa-solid fa-images mr-1"></i><span>開啟照片</span>
@@ -5475,10 +5479,12 @@
         }
         angle = (angle + item.rotation) % 360;
         const quarterTurn = Math.abs(angle) % 180 === 90;
-        const availableWidth = Math.max(1, stage.clientWidth - 32);
-        const availableHeight = Math.max(1, stage.clientHeight - 32);
         const fittedWidth = quarterTurn ? image.naturalHeight : image.naturalWidth;
         const fittedHeight = quarterTurn ? image.naturalWidth : image.naturalHeight;
+        const isPortrait = fittedHeight > fittedWidth;
+        stage.classList.toggle('is-portrait', isPortrait);
+        const availableWidth = Math.max(1, Math.min(stage.clientWidth - 32, isPortrait ? 420 : stage.clientWidth - 32));
+        const availableHeight = Math.max(1, stage.clientHeight - 32);
         const scale = Math.min(availableWidth / fittedWidth, availableHeight / fittedHeight);
         image.style.width = `${image.naturalWidth * scale}px`;
         image.style.height = `${image.naturalHeight * scale}px`;
