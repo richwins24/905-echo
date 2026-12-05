@@ -1649,7 +1649,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">直向照片會以手機直式尺寸顯示。載入時會顯示進度，全部照片載入完成後才開放觀看；輪播每 3 秒換一張。</p>
+          <p class="mt-1 text-xs text-slate-400">直向照片會以手機直式尺寸顯示。先顯示首張照片，其餘照片於背景分批載入；輪播每 3 秒換一張。</p>
         </div>
         <button id="tripGalleryToggleBtn" type="button" aria-expanded="false" aria-controls="tripGalleryPanel" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60">
           <i class="fa-solid fa-images mr-1"></i><span>開啟照片</span>
@@ -1668,7 +1668,7 @@
         <p id="tripGalleryStatus" class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 text-center text-sm text-slate-300" role="status">正在讀取照片清單…</p>
         <div id="tripGalleryContent" class="hidden" hidden>
           <div id="tripGalleryStage" class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-            <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="lazy" tabindex="0" role="button" aria-label="點擊全螢幕觀看照片">
+            <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="eager" decoding="async" fetchpriority="high" tabindex="0" role="button" aria-label="點擊全螢幕觀看照片">
             <button id="tripGalleryFullscreenBtn" type="button" aria-label="全螢幕觀看照片" title="全螢幕觀看照片" aria-pressed="false" class="absolute right-3 top-3 z-10 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-expand"></i></button>
             <button id="tripGalleryPrevBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
             <button id="tripGalleryNextBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
@@ -5582,6 +5582,7 @@
         const item = photos[current];
         image.classList.remove('is-broken', 'is-transitioning');
         image.alt = item.caption || `畢業旅行照片 ${current + 1}`;
+        image.dataset.photoFile = item.file;
         image.src = imageBase + encodeURIComponent(item.file);
         // 重新觸發短暫淡入／柔焦效果；保留既有圖片方向校正的 transform。
         void image.offsetWidth;
@@ -5596,10 +5597,14 @@
       image.addEventListener('error', () => {
         image.classList.add('is-broken');
         caption.textContent = '照片讀取失敗，請確認檔案名稱及 music/trip-photos/ 資料夾。';
+        markPhotoLoaded(image.dataset.photoFile, false);
+        startBackgroundPreload();
       });
       image.addEventListener('load', () => {
         image.classList.remove('is-broken');
         fitPhotoImage();
+        markPhotoLoaded(image.dataset.photoFile, true);
+        startBackgroundPreload();
       });
       window.addEventListener('resize', fitPhotoImage);
 
@@ -5650,6 +5655,51 @@
         progressBar.style.width = `${percent}%`;
       }
 
+      let completedPhotos = 0;
+      let failedPhotos = 0;
+      let backgroundPreloadStarted = false;
+      const settledPhotoFiles = new Set();
+      function markPhotoLoaded(file, ok) {
+        if (!file || settledPhotoFiles.has(file)) return;
+        settledPhotoFiles.add(file);
+        completedPhotos++;
+        if (!ok) failedPhotos++;
+        const totalFiles = new Set(photos.map(photo => photo.file)).size;
+        setLoadProgress(completedPhotos, totalFiles);
+        if (completedPhotos === totalFiles) {
+          loadingText.textContent = failedPhotos
+            ? `照片載入完成：${Math.round(completedPhotos / totalFiles * 100)}%（${totalFiles - failedPhotos}/${totalFiles} 張成功）`
+            : '照片載入完成：100%';
+          loadingCount.textContent = failedPhotos
+            ? `${failedPhotos} 張讀取失敗；其他照片仍可觀看`
+            : '所有照片已載入，可繼續瀏覽';
+        }
+      }
+      function startBackgroundPreload() {
+        if (backgroundPreloadStarted || photos.length < 2) return;
+        backgroundPreloadStarted = true;
+        const pending = photos.slice(1);
+        let cursor = 0;
+        const worker = async () => {
+          while (cursor < pending.length) {
+            const photo = pending[cursor++];
+            if (settledPhotoFiles.has(photo.file)) continue;
+            await new Promise(resolve => {
+              const preload = new Image();
+              preload.decoding = 'async';
+              const finish = ok => { markPhotoLoaded(photo.file, ok); resolve(); };
+              preload.onload = () => finish(true);
+              preload.onerror = () => finish(false);
+              preload.src = imageBase + encodeURIComponent(photo.file);
+            });
+          }
+        };
+        // 預載限制為兩張併發，避免一次大量下載反而拖慢首張顯示。
+        Promise.all(Array.from({ length: Math.min(2, pending.length) }, worker)).catch(error => {
+          console.warn('背景預載畢旅照片失敗：', error);
+        });
+      }
+
       fetch(listUrl, { cache: 'no-store' })
         .then(response => {
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -5671,38 +5721,21 @@
             const rotationValue = rawRotation === undefined || rawRotation === null || rawRotation === '' ? 0 : Number(rawRotation);
             const rotation = [0, 90, 180, 270].includes(rotationValue) ? rotationValue : 0;
             if (typeof file !== 'string' || !file.trim() || file.includes('/') || file.includes('\\') || file.includes('..')) return;
-            if (!/\.(jpe?g|png|webp|gif)$/i.test(file)) return;
+            if (!/\.(avif|jpe?g|png|webp|gif)$/i.test(file)) return;
             photos.push({ file: file.trim(), caption: String(captionText).slice(0, 160), orientation, rotation });
           });
           if (!photos.length) throw new Error('照片清單目前沒有有效照片');
 
-          let completed = 0;
-          let failed = 0;
+          completedPhotos = 0;
+          failedPhotos = 0;
+          backgroundPreloadStarted = false;
+          settledPhotoFiles.clear();
           setLoadProgress(0, photos.length);
-          const results = await Promise.all(photos.map(photo => new Promise(resolve => {
-            const preload = new Image();
-            const finish = ok => {
-              if (!ok) failed++;
-              completed++;
-              setLoadProgress(completed, photos.length);
-              resolve(ok);
-            };
-            preload.onload = () => finish(true);
-            preload.onerror = () => finish(false);
-            preload.src = imageBase + encodeURIComponent(photo.file);
-          })));
-
-          if (failed || results.some(ok => !ok)) {
-            loadingText.textContent = `照片載入完成：${Math.round(completed / photos.length * 100)}%（${photos.length - failed}/${photos.length} 張成功）`;
-            loadingCount.textContent = '有照片載入失敗，請檢查檔名與檔案路徑；修正後重新整理。';
-            status.textContent = '尚未顯示照片：請先確認清單內的每個照片檔案都已上傳且檔名正確。';
-            return;
-          }
-
-          loadingText.textContent = '照片全部載入完成：100%';
-          loadingCount.textContent = '已準備好，可以開啟照片';
           playBtn.disabled = photos.length < 2;
           if (photos.length < 2) playBtn.title = '至少放入兩張照片才能輪播';
+          // 清單一讀取完成便開放相簿，先載入首張；其餘照片由首張載入事件觸發背景分批預載。
+          loadingText.textContent = '相簿已就緒，正在載入首張照片…';
+          loadingCount.textContent = `共 ${photos.length} 張・背景載入中`;
           status.hidden = true;
           content.hidden = false;
           content.classList.remove('hidden');
