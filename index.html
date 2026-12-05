@@ -928,12 +928,24 @@
 
 
 
-    /* ===== 畢業旅行照片輪播（照片放在 music/trip-photos/） ===== */
+    /* ===== 畢業旅行照片輪播：柔和切換與全螢幕檢視 ===== */
     #tripGalleryStage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: min(62vh, 620px); min-height: 220px; overflow: hidden; background: #020617; }
     #tripGalleryStage.is-portrait { height: min(72vh, 760px); min-height: 280px; }
-    #tripGalleryImage { display: block; flex: none; max-width: none; max-height: none; object-fit: contain; transform-origin: center center; background: #020617; }
+    #tripGalleryImage { display: block; flex: none; max-width: none; max-height: none; object-fit: contain; transform-origin: center center; background: #020617; cursor: zoom-in; }
+    #tripGalleryImage.is-transitioning { animation: tripPhotoReveal .48s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes tripPhotoReveal { from { opacity: .35; filter: blur(3px) brightness(.82); } to { opacity: 1; filter: blur(0) brightness(1); } }
     #tripGalleryPanel[hidden], #tripGalleryContent[hidden], #tripGalleryStatus[hidden] { display: none !important; }
     #tripGalleryImage.is-broken { display: none; }
+    #tripGalleryStage.is-fullscreen, #tripGalleryStage.is-fullscreen.is-portrait { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; background: #020617; }
+    #tripGalleryStage.is-fullscreen #tripGalleryFullscreenBtn { display: none; }
+    #tripPhotoViewer { position: fixed; inset: 0; z-index: 150; display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); color: #f8fafc; background: rgba(2, 6, 23, .98); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+    #tripPhotoViewer[hidden] { display: none !important; }
+    #tripPhotoViewer.is-open { opacity: 1; visibility: visible; }
+    #tripPhotoViewerToolbar, #tripPhotoViewerFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 0 0 auto; }
+    #tripPhotoViewerToolbar { min-height: 42px; }
+    #tripPhotoViewerStageWrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    #tripPhotoViewerCaption { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) { #tripGalleryImage.is-transitioning { animation: none; } #tripPhotoViewer { transition: none; } }
     @media (max-width: 640px) {
       #tripGalleryStage { height: 52vh; min-height: 200px; }
       #tripGalleryStage.is-portrait { height: 72vh; min-height: 240px; }
@@ -1656,7 +1668,8 @@
         <p id="tripGalleryStatus" class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 text-center text-sm text-slate-300" role="status">正在讀取照片清單…</p>
         <div id="tripGalleryContent" class="hidden" hidden>
           <div id="tripGalleryStage" class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-            <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="lazy">
+            <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="lazy" tabindex="0" role="button" aria-label="點擊全螢幕觀看照片">
+            <button id="tripGalleryFullscreenBtn" type="button" aria-label="全螢幕觀看照片" title="全螢幕觀看照片" aria-pressed="false" class="absolute right-3 top-3 z-10 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-expand"></i></button>
             <button id="tripGalleryPrevBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
             <button id="tripGalleryNextBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
@@ -5455,6 +5468,8 @@
       const status = document.getElementById('tripGalleryStatus');
       const content = document.getElementById('tripGalleryContent');
       const image = document.getElementById('tripGalleryImage');
+      const stage = document.getElementById('tripGalleryStage');
+      const fullscreenBtn = document.getElementById('tripGalleryFullscreenBtn');
       const caption = document.getElementById('tripGalleryCaption');
       const count = document.getElementById('tripGalleryCount');
       const playBtn = document.getElementById('tripGalleryPlayBtn');
@@ -5462,6 +5477,30 @@
       let current = 0;
       let timer = null;
       let intervalMs = 3000;
+
+      // 全螢幕檢視沿用原照片舞台與目前索引，不另造播放狀態。
+      const stageHomeParent = stage.parentNode;
+      const stageHomeNextSibling = stage.nextSibling;
+      const viewer = document.createElement('div');
+      viewer.id = 'tripPhotoViewer';
+      viewer.hidden = true;
+      viewer.setAttribute('role', 'dialog');
+      viewer.setAttribute('aria-modal', 'true');
+      viewer.setAttribute('aria-label', '畢業旅行照片全螢幕檢視');
+      viewer.innerHTML = `
+        <div id="tripPhotoViewerToolbar">
+          <span id="tripPhotoViewerCount" class="shrink-0 text-sm text-slate-300"></span>
+          <button id="tripPhotoViewerCloseBtn" type="button" aria-label="關閉全螢幕照片" title="關閉（Esc）" class="rounded-full border border-slate-600 bg-slate-900/80 px-3 py-2 text-sm text-white hover:bg-slate-700"><i class="fa-solid fa-xmark mr-1"></i>關閉</button>
+        </div>
+        <div id="tripPhotoViewerStageWrap"></div>
+        <div id="tripPhotoViewerFooter"><p id="tripPhotoViewerCaption" class="text-sm text-slate-200"></p><span class="shrink-0 text-xs text-slate-400">← → 切換・Esc 關閉</span></div>`;
+      document.body.appendChild(viewer);
+      const viewerStageWrap = document.getElementById('tripPhotoViewerStageWrap');
+      const viewerCaption = document.getElementById('tripPhotoViewerCaption');
+      const viewerCount = document.getElementById('tripPhotoViewerCount');
+      const viewerCloseBtn = document.getElementById('tripPhotoViewerCloseBtn');
+      let viewerOpen = false;
+      let previousBodyOverflow = '';
 
       function setPanelOpen(open) {
         panel.hidden = !open;
@@ -5481,7 +5520,6 @@
 
       function fitPhotoImage() {
         if (!image.naturalWidth || !image.naturalHeight) return;
-        const stage = document.getElementById('tripGalleryStage');
         const item = photos[current];
         if (!stage || !item) return;
         // orientation 只負責自動校正橫／直向；rotation 是校正後額外套用的角度。
@@ -5497,7 +5535,8 @@
         const fittedHeight = quarterTurn ? image.naturalWidth : image.naturalHeight;
         const isPortrait = fittedHeight > fittedWidth;
         stage.classList.toggle('is-portrait', isPortrait);
-        const availableWidth = Math.max(1, Math.min(stage.clientWidth - 32, isPortrait ? 420 : stage.clientWidth - 32));
+        const stageWidth = Math.max(1, stage.clientWidth - 32);
+        const availableWidth = Math.max(1, stage.classList.contains('is-fullscreen') ? stageWidth : Math.min(stageWidth, isPortrait ? 420 : stageWidth));
         const availableHeight = Math.max(1, stage.clientHeight - 32);
         const scale = Math.min(availableWidth / fittedWidth, availableHeight / fittedHeight);
         image.style.width = `${image.naturalWidth * scale}px`;
@@ -5505,15 +5544,52 @@
         image.style.transform = `rotate(${angle}deg)`;
       }
 
+      function setPhotoViewerOpen(open) {
+        if (viewerOpen === open) return;
+        viewerOpen = open;
+        if (open) {
+          stopSlideshow();
+          previousBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          viewer.hidden = false;
+          viewerStageWrap.appendChild(stage);
+          stage.classList.add('is-fullscreen');
+          fullscreenBtn.setAttribute('aria-pressed', 'true');
+          requestAnimationFrame(() => {
+            viewer.classList.add('is-open');
+            fitPhotoImage();
+            viewerCloseBtn.focus();
+          });
+        } else {
+          viewer.classList.remove('is-open');
+          stage.classList.remove('is-fullscreen');
+          if (stageHomeNextSibling && stageHomeNextSibling.parentNode === stageHomeParent) {
+            stageHomeParent.insertBefore(stage, stageHomeNextSibling);
+          } else {
+            stageHomeParent.appendChild(stage);
+          }
+          viewer.hidden = true;
+          document.body.style.overflow = previousBodyOverflow;
+          fullscreenBtn.setAttribute('aria-pressed', 'false');
+          requestAnimationFrame(fitPhotoImage);
+          fullscreenBtn.focus();
+        }
+      }
+
       function showPhoto(index) {
         if (!photos.length) return;
         current = (index + photos.length) % photos.length;
         const item = photos[current];
-        image.classList.remove('is-broken');
+        image.classList.remove('is-broken', 'is-transitioning');
         image.alt = item.caption || `畢業旅行照片 ${current + 1}`;
         image.src = imageBase + encodeURIComponent(item.file);
+        // 重新觸發短暫淡入／柔焦效果；保留既有圖片方向校正的 transform。
+        void image.offsetWidth;
+        image.classList.add('is-transitioning');
         caption.textContent = item.caption || '畢業旅行回憶';
         count.textContent = `${current + 1} / ${photos.length}`;
+        viewerCaption.textContent = caption.textContent;
+        viewerCount.textContent = count.textContent;
         requestAnimationFrame(fitPhotoImage);
       }
 
@@ -5531,6 +5607,28 @@
       document.getElementById('tripGalleryPrevBtn').addEventListener('click', () => showPhoto(current - 1));
       document.getElementById('tripGalleryNextBtn').addEventListener('click', () => showPhoto(current + 1));
       document.getElementById('tripGalleryCloseBtn').addEventListener('click', () => setPanelOpen(false));
+      fullscreenBtn.addEventListener('click', () => setPhotoViewerOpen(true));
+      image.addEventListener('click', () => setPhotoViewerOpen(true));
+      image.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          setPhotoViewerOpen(true);
+        }
+      });
+      viewerCloseBtn.addEventListener('click', () => setPhotoViewerOpen(false));
+      document.addEventListener('keydown', event => {
+        if (!viewerOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          setPhotoViewerOpen(false);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showPhoto(current - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showPhoto(current + 1);
+        }
+      });
       playBtn.addEventListener('click', () => {
         if (timer !== null) {
           stopSlideshow();
