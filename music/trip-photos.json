@@ -8,13 +8,13 @@
   {
     "file": "第2張.jpg",
     "caption": "畢業旅行第二張",
-    "orientation": "auto",
+    "orientation": "landscape",
     "rotation": 270
   },
   {
     "file": "第3張.jpg",
     "caption": "畢業旅行第三張",
-    "orientation": "auto",
+    "orientation": "landscape",
     "rotation": 270
   }
 ]
