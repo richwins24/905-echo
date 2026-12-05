@@ -1633,11 +1633,11 @@
     </div>
 
     <!-- 畢業旅行照片輪播：清單讀取 music/trip-photos.json，照片放 music/trip-photos/ -->
-    <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
+    <section id="tripGallery" class="hidden mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5" hidden>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">直向照片會以置中的手機直式尺寸顯示；JSON 可設定方向與旋轉角度。打開後可手動切換，或開始每 5 秒輪播。</p>
+          <p class="mt-1 text-xs text-slate-400">直向照片會以手機直式尺寸顯示；照片全部載入且 JSON 設為 published 後才會公開。輪播間隔為 3 秒。</p>
         </div>
         <button id="tripGalleryToggleBtn" type="button" aria-expanded="false" aria-controls="tripGalleryPanel" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60">
           <i class="fa-solid fa-images mr-1"></i><span>開啟照片</span>
@@ -5437,6 +5437,7 @@
     (() => {
       const listUrl = 'music/trip-photos.json';
       const imageBase = 'music/trip-photos/';
+      const gallery = document.getElementById('tripGallery');
       const toggleBtn = document.getElementById('tripGalleryToggleBtn');
       const panel = document.getElementById('tripGalleryPanel');
       const status = document.getElementById('tripGalleryStatus');
@@ -5448,6 +5449,7 @@
       const photos = [];
       let current = 0;
       let timer = null;
+      let intervalMs = 3000;
 
       function setPanelOpen(open) {
         panel.hidden = !open;
@@ -5524,7 +5526,7 @@
         }
         if (photos.length < 2) return;
         playBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>暫停輪播';
-        timer = window.setInterval(() => showPhoto(current + 1), 5000);
+        timer = window.setInterval(() => showPhoto(current + 1), intervalMs);
       });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopSlideshow();
@@ -5535,9 +5537,16 @@
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           return response.json();
         })
-        .then(data => {
-          if (!Array.isArray(data)) throw new Error('照片清單格式應為陣列');
-          data.forEach(item => {
+        .then(async data => {
+          const isLegacyArray = Array.isArray(data);
+          const photoList = isLegacyArray ? data : data && data.photos;
+          const published = isLegacyArray ? true : !!(data && data.published === true);
+          if (!Array.isArray(photoList)) throw new Error('照片清單格式錯誤；請使用 photos 陣列');
+          if (!isLegacyArray && data.intervalMs != null) {
+            const requestedInterval = Number(data.intervalMs);
+            if (Number.isFinite(requestedInterval)) intervalMs = Math.max(1000, Math.min(10000, requestedInterval));
+          }
+          photoList.forEach(item => {
             const file = typeof item === 'string' ? item : item && item.file;
             const captionText = typeof item === 'string' ? '' : (item && item.caption) || '';
             const orientationValue = typeof item === 'object' && item ? item.orientation : '';
@@ -5549,20 +5558,27 @@
             if (!/\.(jpe?g|png|webp|gif)$/i.test(file)) return;
             photos.push({ file: file.trim(), caption: String(captionText).slice(0, 160), orientation, rotation });
           });
-          if (!photos.length) {
-            status.textContent = '目前還沒有照片。請將照片放入 music/trip-photos/，並在 music/trip-photos.json 登記檔名。';
-            return;
-          }
+          if (!photos.length) throw new Error('照片清單目前沒有有效照片');
+          // JSON 可先保持 published:false；設為 true 後，仍要等每張圖片成功預載才公開相簿。
+          if (!published) return;
+          await Promise.all(photos.map(photo => new Promise((resolve, reject) => {
+            const preload = new Image();
+            preload.onload = resolve;
+            preload.onerror = () => reject(new Error(`照片載入失敗：${photo.file}`));
+            preload.src = imageBase + encodeURIComponent(photo.file);
+          })));
           status.hidden = true;
           content.hidden = false;
           content.classList.remove('hidden');
           playBtn.disabled = photos.length < 2;
           if (photos.length < 2) playBtn.title = '至少放入兩張照片才能輪播';
+          gallery.hidden = false;
+          gallery.classList.remove('hidden');
           showPhoto(0);
         })
         .catch(error => {
-          console.warn('畢旅照片清單載入失敗：', error);
-          status.textContent = '無法讀取 music/trip-photos.json。請確認該檔案已放入網站的 music 資料夾，且格式為 JSON。';
+          // 不顯示未完整載入的相簿；其餘網站功能照常使用。
+          console.warn('畢旅照片尚未公開或未完整載入：', error);
         });
     })();
 
