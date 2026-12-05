@@ -823,6 +823,8 @@
       --aura-color-1: radial-gradient(circle, #f0a85c 0%, #2dd4bf 70%, transparent 100%);
       --aura-color-2: radial-gradient(circle, #fb7185 0%, #fbbf24 70%, transparent 100%);
     }
+    #tripGalleryShell { display: none; }
+    body.theme-travel #tripGalleryShell { display: block; }
     #tripExperienceSection { display: none; }
     body.theme-travel #tripExperienceSection { display: block; }
     body.theme-travel .trip-hero {
@@ -1073,10 +1075,10 @@
           <i class="fa-solid fa-lock"></i> 管理
         </button>
       </div>
-    </div>
-  </header>
+  </div>
+</header>
 
-  <div class="max-w-7xl mx-auto px-4 pt-5">
+  <div id="tripGalleryShell" class="max-w-7xl mx-auto px-4 pt-5">
     <!-- 畢業旅行照片輪播：清單讀取 music/trip-photos.json，照片放 music/trip-photos/ -->
     <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1129,195 +1131,7 @@
       </div>
     </div>
 
-    <!-- 📢 905 畢業旅行雙歌廣播 -->
-    <div class="mb-6 bg-slate-900/90 border border-purple-500/30 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-lg backdrop-blur">
-      <span class="shrink-0 flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
-        <i class="fa-solid fa-bullhorn"></i> 905 廣播
-      </span>
-      <div class="marquee-container flex-1 text-xs text-slate-300 font-medium">
-        <div class="marquee-content">
-          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
-          <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
-          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
-          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
-          <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
-          <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
-          <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
-          <span>🌊 走過壽山、看過美麗的海，最好的風景是有你們在</span>
-          <span>💛 有你們在，旅程就變得不一樣；歡笑我都記在心上</span>
-          <span>🌬️ 旗津海風吹過臉龐，義大摩天輪慢慢轉向遠方</span>
-          <span>🚂 哈瑪星鐵道留下腳印，愛河夜晚有溫暖的風景</span>
-          <span>🎤 晚會燈光照亮笑臉，大家唱著熟悉的歌、不想說再見</span>
-          <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
-          <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
-          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
-          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
-          <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
-          <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
-          <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
-          <span>🌊 走過壽山、看過美麗的海，最好的風景是有你們在</span>
-          <span>💛 有你們在，旅程就變得不一樣；歡笑我都記在心上</span>
-          <span>🌬️ 旗津海風吹過臉龐，義大摩天輪慢慢轉向遠方</span>
-          <span>🚂 哈瑪星鐵道留下腳印，愛河夜晚有溫暖的風景</span>
-          <span>🎤 晚會燈光照亮笑臉，大家唱著熟悉的歌、不想說再見</span>
-          <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- 頂部雙區塊：【左】大型醒目畢業倒數看板 + 【右】9年級上學期青春里程碑（自動鎖定焦點） -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-      
-      <!-- 【左】大型畢業倒數看板 -->
-      <section id="gradHeroBanner" class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-950/70 via-slate-900/90 to-indigo-950/70 border border-purple-500/40 p-6 flex flex-col justify-between shadow-2xl cursor-pointer" title="點擊切換 畢業倒數 / 認識天數">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
-              <i class="fa-solid fa-graduation-cap text-amber-300"></i> <span id="bannerTitleTag">會考日：2027年5月15日</span>
-            </span>
-            <span class="text-[10px] text-slate-400">(點擊切換會考／畢業／相識天數)</span>
-          </div>
-          <h2 id="bannerMainHeading" class="text-xl md:text-2xl font-black text-white tracking-wide">
-            905 · 會考倒數計時
-          </h2>
-          <p id="bannerSubHeading" class="hidden">
-            距離國中教育會考還有一段旅程，穩穩前進、一起加油。
-          </p>
-        </div>
-
-        <!-- 倒數數字卡片 -->
-        <div id="countdownBoxes" class="flex items-center justify-between gap-1.5 md:gap-2 my-5">
-          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
-            <span id="cDays" class="text-xl md:text-3xl font-extrabold text-white block">0</span>
-            <span class="text-[9px] md:text-[10px] text-purple-300 font-semibold uppercase">天</span>
-          </div>
-          <span class="text-lg font-bold text-purple-400/80">:</span>
-          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
-            <span id="cHours" class="text-xl md:text-3xl font-extrabold text-white block">0</span>
-            <span class="text-[9px] md:text-[10px] text-purple-300 font-semibold uppercase">時</span>
-          </div>
-          <span class="text-lg font-bold text-purple-400/80">:</span>
-          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
-            <span id="cMinutes" class="text-xl md:text-3xl font-extrabold text-white block">0</span>
-            <span class="text-[9px] md:text-[10px] text-purple-300 font-semibold uppercase">分</span>
-          </div>
-          <span class="text-lg font-bold text-purple-400/80">:</span>
-          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
-            <span id="cSeconds" class="text-xl md:text-3xl font-extrabold text-amber-300 block">0</span>
-            <span class="text-[9px] md:text-[10px] text-amber-300 font-semibold uppercase">秒</span>
-          </div>
-        </div>
-
-        <!-- 相伴天數模式 -->
-        <div id="togetherBox" class="hidden text-center bg-slate-900/90 border border-purple-500/30 rounded-2xl py-4 my-5 shadow-lg">
-          <span id="tDays" class="text-3xl md:text-4xl font-black text-amber-300 block">0</span>
-          <span class="text-xs text-purple-300 font-semibold">905 班一起走過的第幾天</span>
-        </div>
-
-        <p class="text-[11px] text-slate-400 flex items-center justify-between">
-          <span>照南國中 905 專屬紀念</span>
-          <span class="text-purple-300">永遠的 905 ✨</span>
-        </p>
-      </section>
-
-      <!-- 【右】9年級第一學期青春里程碑大時間軸（依據行事曆） -->
-      <section class="lg:col-span-7 bg-slate-900/90 border border-purple-500/30 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-purple-600/30 text-purple-400 flex items-center justify-center font-bold text-sm border border-purple-500/40">
-              <i class="fa-solid fa-route"></i>
-            </span>
-            <div>
-              <h3 class="font-bold text-base text-white">9年級 · 青春里程碑行事曆</h3>
-              <p id="nextMilestoneCountdown" class="text-xs text-amber-200" aria-live="polite">正在計算下一個任務…</p>
-            </div>
-          </div>
-          <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">一路倒數至會考 🎯</span>
-        </div>
-
-        <!-- 橫向滾動時間節點 -->
-        <div id="timelineTrack" class="flex items-center gap-4 overflow-x-auto pb-3 pt-2 scroll-smooth">
-          
-          <!-- 節點 1: 畢冊拍照 -->
-          <div id="m-1" data-start="2026-10-01" data-end="2026-10-02" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-purple-400 mb-1">10/1 ~ 10/2</div>
-            <div class="text-xs font-bold text-white truncate">📷 畢冊拍照日</div>
-            <div class="text-[10px] text-slate-400 mt-1">團體照與沙龍照</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已達成</span>
-          </div>
-
-          <!-- 節點 2: 第一次段考 -->
-          <div id="m-2" data-start="2026-10-13" data-end="2026-10-14" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-purple-400 mb-1">10/13 ~ 10/14</div>
-            <div class="text-xs font-bold text-white truncate">📝 第一次段考</div>
-            <div class="text-[10px] text-slate-400 mt-1">國三初試啼聲</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已達成</span>
-          </div>
-
-          <!-- 節點 3: 1-3冊模考 -->
-          <div id="m-3" data-start="2026-10-29" data-end="2026-10-30" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-purple-400 mb-1">10/29 ~ 10/30</div>
-            <div class="text-xs font-bold text-white truncate">📊 1-3冊模擬考</div>
-            <div class="text-[10px] text-slate-400 mt-1">第一階段實力檢核</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已達成</span>
-          </div>
-
-          <!-- 節點 4: 校慶運動會 -->
-          <div id="m-4" data-start="2026-11-04" data-end="2026-11-06" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-amber-300 mb-1">11/4 ~ 11/6</div>
-            <div class="text-xs font-bold text-white truncate">🏃 57週年運動會</div>
-            <div class="text-[10px] text-slate-300 mt-1">留下熱血與團隊合作的回憶</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已結束</span>
-          </div>
-
-          <!-- 節點 5: 第二次段考 -->
-          <div id="m-5" data-start="2026-11-25" data-end="2026-11-26" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-purple-400 mb-1">11/25 ~ 11/26</div>
-            <div class="text-xs font-bold text-white truncate">📝 第二次段考</div>
-            <div class="text-[10px] text-slate-400 mt-1">學期期中關鍵考</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
-          </div>
-
-          <!-- 節點 6: 畢業旅行 -->
-          <div id="m-6" data-start="2026-12-02" data-end="2026-12-05" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-pink-300 mb-1">12/2 ~ 12/5</div>
-            <div class="text-xs font-bold text-white truncate">🚌 九年級畢旅</div>
-            <div class="text-[10px] text-slate-300 mt-1">3天2夜狂歡回憶</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-pink-500/30 text-pink-300 border border-pink-500/40">最期待 🎉</span>
-          </div>
-
-          <!-- 節點 7: 竹苗區模考 -->
-          <div id="m-7" data-start="2026-12-23" data-end="2026-12-24" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-purple-400 mb-1">12/23 ~ 12/24</div>
-            <div class="text-xs font-bold text-white truncate">🎯 1-4冊模考</div>
-            <div class="text-[10px] text-slate-400 mt-1">竹苗區大會考考場</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
-          </div>
-
-          <!-- 節點 8: 期末段考與結業 -->
-          <div id="m-8" data-start="2027-01-19" data-end="2027-01-20" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-purple-400 mb-1">1/19 ~ 1/20</div>
-            <div class="text-xs font-bold text-white truncate">🎉 第三次段考</div>
-            <div class="text-[10px] text-slate-400 mt-1">結業式、放寒假！</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
-          </div>
-
-          <!-- 節點 9: 國中教育會考 -->
-          <div id="m-9" data-start="2027-05-15" data-end="2027-05-15" class="timeline-node shrink-0 w-40 bg-gradient-to-br from-amber-950/70 to-slate-800 border border-amber-500/40 rounded-2xl p-3 relative group transition">
-            <div class="text-[10px] font-bold text-amber-300 mb-1">2027/5/15</div>
-            <div class="text-xs font-bold text-white truncate">🎓 國中教育會考</div>
-            <div class="text-[10px] text-slate-300 mt-1">重要里程碑，從容迎戰</div>
-            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
-          </div>
-
-        </div>
-        <p class="text-[11px] text-slate-500 mt-2 text-right">← 左右滑動查看九年級里程碑，已為你定位下一個任務 →</p>
-      </section>
-
-    </div>
   </div>
 
 
@@ -1688,6 +1502,198 @@
       </details>
     </div>
   </section>
+
+  <div class="max-w-7xl mx-auto px-4 pt-5">
+    <!-- 📢 905 畢業旅行雙歌廣播 -->
+    <div class="mb-6 bg-slate-900/90 border border-purple-500/30 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-lg backdrop-blur">
+      <span class="shrink-0 flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
+        <i class="fa-solid fa-bullhorn"></i> 905 廣播
+      </span>
+      <div class="marquee-container flex-1 text-xs text-slate-300 font-medium">
+        <div class="marquee-content">
+          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
+          <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
+          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
+          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
+          <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
+          <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
+          <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
+          <span>🌊 走過壽山、看過美麗的海，最好的風景是有你們在</span>
+          <span>💛 有你們在，旅程就變得不一樣；歡笑我都記在心上</span>
+          <span>🌬️ 旗津海風吹過臉龐，義大摩天輪慢慢轉向遠方</span>
+          <span>🚂 哈瑪星鐵道留下腳印，愛河夜晚有溫暖的風景</span>
+          <span>🎤 晚會燈光照亮笑臉，大家唱著熟悉的歌、不想說再見</span>
+          <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
+          <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
+          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
+          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
+          <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
+          <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
+          <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
+          <span>🌊 走過壽山、看過美麗的海，最好的風景是有你們在</span>
+          <span>💛 有你們在，旅程就變得不一樣；歡笑我都記在心上</span>
+          <span>🌬️ 旗津海風吹過臉龐，義大摩天輪慢慢轉向遠方</span>
+          <span>🚂 哈瑪星鐵道留下腳印，愛河夜晚有溫暖的風景</span>
+          <span>🎤 晚會燈光照亮笑臉，大家唱著熟悉的歌、不想說再見</span>
+          <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頂部雙區塊：【左】大型醒目畢業倒數看板 + 【右】9年級上學期青春里程碑（自動鎖定焦點） -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+      
+      <!-- 【左】大型畢業倒數看板 -->
+      <section id="gradHeroBanner" class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-950/70 via-slate-900/90 to-indigo-950/70 border border-purple-500/40 p-6 flex flex-col justify-between shadow-2xl cursor-pointer" title="點擊切換 畢業倒數 / 認識天數">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+              <i class="fa-solid fa-graduation-cap text-amber-300"></i> <span id="bannerTitleTag">會考日：2027年5月15日</span>
+            </span>
+            <span class="text-[10px] text-slate-400">(點擊切換會考／畢業／相識天數)</span>
+          </div>
+          <h2 id="bannerMainHeading" class="text-xl md:text-2xl font-black text-white tracking-wide">
+            905 · 會考倒數計時
+          </h2>
+          <p id="bannerSubHeading" class="hidden">
+            距離國中教育會考還有一段旅程，穩穩前進、一起加油。
+          </p>
+        </div>
+
+        <!-- 倒數數字卡片 -->
+        <div id="countdownBoxes" class="flex items-center justify-between gap-1.5 md:gap-2 my-5">
+          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
+            <span id="cDays" class="text-xl md:text-3xl font-extrabold text-white block">0</span>
+            <span class="text-[9px] md:text-[10px] text-purple-300 font-semibold uppercase">天</span>
+          </div>
+          <span class="text-lg font-bold text-purple-400/80">:</span>
+          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
+            <span id="cHours" class="text-xl md:text-3xl font-extrabold text-white block">0</span>
+            <span class="text-[9px] md:text-[10px] text-purple-300 font-semibold uppercase">時</span>
+          </div>
+          <span class="text-lg font-bold text-purple-400/80">:</span>
+          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
+            <span id="cMinutes" class="text-xl md:text-3xl font-extrabold text-white block">0</span>
+            <span class="text-[9px] md:text-[10px] text-purple-300 font-semibold uppercase">分</span>
+          </div>
+          <span class="text-lg font-bold text-purple-400/80">:</span>
+          <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl px-2 py-2 text-center flex-1 shadow-lg">
+            <span id="cSeconds" class="text-xl md:text-3xl font-extrabold text-amber-300 block">0</span>
+            <span class="text-[9px] md:text-[10px] text-amber-300 font-semibold uppercase">秒</span>
+          </div>
+        </div>
+
+        <!-- 相伴天數模式 -->
+        <div id="togetherBox" class="hidden text-center bg-slate-900/90 border border-purple-500/30 rounded-2xl py-4 my-5 shadow-lg">
+          <span id="tDays" class="text-3xl md:text-4xl font-black text-amber-300 block">0</span>
+          <span class="text-xs text-purple-300 font-semibold">905 班一起走過的第幾天</span>
+        </div>
+
+        <p class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>照南國中 905 專屬紀念</span>
+          <span class="text-purple-300">永遠的 905 ✨</span>
+        </p>
+      </section>
+
+      <!-- 【右】9年級第一學期青春里程碑大時間軸（依據行事曆） -->
+      <section class="lg:col-span-7 bg-slate-900/90 border border-purple-500/30 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-purple-600/30 text-purple-400 flex items-center justify-center font-bold text-sm border border-purple-500/40">
+              <i class="fa-solid fa-route"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-base text-white">9年級 · 青春里程碑行事曆</h3>
+              <p id="nextMilestoneCountdown" class="text-xs text-amber-200" aria-live="polite">正在計算下一個任務…</p>
+            </div>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">一路倒數至會考 🎯</span>
+        </div>
+
+        <!-- 橫向滾動時間節點 -->
+        <div id="timelineTrack" class="flex items-center gap-4 overflow-x-auto pb-3 pt-2 scroll-smooth">
+          
+          <!-- 節點 1: 畢冊拍照 -->
+          <div id="m-1" data-start="2026-10-01" data-end="2026-10-02" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-purple-400 mb-1">10/1 ~ 10/2</div>
+            <div class="text-xs font-bold text-white truncate">📷 畢冊拍照日</div>
+            <div class="text-[10px] text-slate-400 mt-1">團體照與沙龍照</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已達成</span>
+          </div>
+
+          <!-- 節點 2: 第一次段考 -->
+          <div id="m-2" data-start="2026-10-13" data-end="2026-10-14" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-purple-400 mb-1">10/13 ~ 10/14</div>
+            <div class="text-xs font-bold text-white truncate">📝 第一次段考</div>
+            <div class="text-[10px] text-slate-400 mt-1">國三初試啼聲</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已達成</span>
+          </div>
+
+          <!-- 節點 3: 1-3冊模考 -->
+          <div id="m-3" data-start="2026-10-29" data-end="2026-10-30" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-purple-400 mb-1">10/29 ~ 10/30</div>
+            <div class="text-xs font-bold text-white truncate">📊 1-3冊模擬考</div>
+            <div class="text-[10px] text-slate-400 mt-1">第一階段實力檢核</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已達成</span>
+          </div>
+
+          <!-- 節點 4: 校慶運動會 -->
+          <div id="m-4" data-start="2026-11-04" data-end="2026-11-06" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-amber-300 mb-1">11/4 ~ 11/6</div>
+            <div class="text-xs font-bold text-white truncate">🏃 57週年運動會</div>
+            <div class="text-[10px] text-slate-300 mt-1">留下熱血與團隊合作的回憶</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/30">已結束</span>
+          </div>
+
+          <!-- 節點 5: 第二次段考 -->
+          <div id="m-5" data-start="2026-11-25" data-end="2026-11-26" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-purple-400 mb-1">11/25 ~ 11/26</div>
+            <div class="text-xs font-bold text-white truncate">📝 第二次段考</div>
+            <div class="text-[10px] text-slate-400 mt-1">學期期中關鍵考</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
+          </div>
+
+          <!-- 節點 6: 畢業旅行 -->
+          <div id="m-6" data-start="2026-12-02" data-end="2026-12-05" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-pink-300 mb-1">12/2 ~ 12/5</div>
+            <div class="text-xs font-bold text-white truncate">🚌 九年級畢旅</div>
+            <div class="text-[10px] text-slate-300 mt-1">3天2夜狂歡回憶</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-pink-500/30 text-pink-300 border border-pink-500/40">最期待 🎉</span>
+          </div>
+
+          <!-- 節點 7: 竹苗區模考 -->
+          <div id="m-7" data-start="2026-12-23" data-end="2026-12-24" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-purple-400 mb-1">12/23 ~ 12/24</div>
+            <div class="text-xs font-bold text-white truncate">🎯 1-4冊模考</div>
+            <div class="text-[10px] text-slate-400 mt-1">竹苗區大會考考場</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
+          </div>
+
+          <!-- 節點 8: 期末段考與結業 -->
+          <div id="m-8" data-start="2027-01-19" data-end="2027-01-20" class="timeline-node shrink-0 w-36 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-purple-400 mb-1">1/19 ~ 1/20</div>
+            <div class="text-xs font-bold text-white truncate">🎉 第三次段考</div>
+            <div class="text-[10px] text-slate-400 mt-1">結業式、放寒假！</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
+          </div>
+
+          <!-- 節點 9: 國中教育會考 -->
+          <div id="m-9" data-start="2027-05-15" data-end="2027-05-15" class="timeline-node shrink-0 w-40 bg-gradient-to-br from-amber-950/70 to-slate-800 border border-amber-500/40 rounded-2xl p-3 relative group transition">
+            <div class="text-[10px] font-bold text-amber-300 mb-1">2027/5/15</div>
+            <div class="text-xs font-bold text-white truncate">🎓 國中教育會考</div>
+            <div class="text-[10px] text-slate-300 mt-1">重要里程碑，從容迎戰</div>
+            <span class="tag-status mt-2 inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-700 text-slate-300">倒數中</span>
+          </div>
+
+        </div>
+        <p class="text-[11px] text-slate-500 mt-2 text-right">← 左右滑動查看九年級里程碑，已為你定位下一個任務 →</p>
+      </section>
+
+    </div>
+  </div>
 
   <main class="max-w-7xl mx-auto px-4 py-6">
 
