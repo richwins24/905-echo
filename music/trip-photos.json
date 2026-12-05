@@ -2,6 +2,7 @@
   {
     "file": "第一張.jpg",
     "caption": "畢業旅行",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "rotation": 180
   }
 ]
