@@ -1633,7 +1633,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">照片方向可在 JSON 設定為 landscape（橫向）或 portrait（直向）；打開後可手動切換，或開始每 5 秒輪播。</p>
+          <p class="mt-1 text-xs text-slate-400">JSON 可設定方向 landscape/portrait，並用 rotation 設定旋轉角度（0、90、180、270 度）；打開後可手動切換，或開始每 5 秒輪播。</p>
         </div>
         <button id="tripGalleryToggleBtn" type="button" aria-expanded="false" aria-controls="tripGalleryPanel" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60">
           <i class="fa-solid fa-images mr-1"></i><span>開啟照片</span>
@@ -5535,7 +5535,7 @@
             const captionText = typeof item === 'string' ? '' : (item && item.caption) || '';
             const orientationValue = typeof item === 'object' && item ? item.orientation : '';
             const orientation = orientationValue === 'landscape' || orientationValue === 'portrait' ? orientationValue : 'auto';
-            const rawRotate = typeof item === 'object' && item ? item.rotate : undefined;
+            const rawRotate = typeof item === 'object' && item ? (item.rotation ?? item.rotate) : undefined;
             const rotateValue = rawRotate === undefined || rawRotate === null || rawRotate === '' ? null : Number(rawRotate);
             const rotate = [0, 90, 180, 270].includes(rotateValue) ? rotateValue : null;
             if (typeof file !== 'string' || !file.trim() || file.includes('/') || file.includes('\\') || file.includes('..')) return;
