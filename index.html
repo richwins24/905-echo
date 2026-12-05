@@ -929,10 +929,11 @@
 
 
     /* ===== 畢業旅行照片輪播（照片放在 music/trip-photos/） ===== */
-    #tripGalleryImage { display: block; width: 100%; max-height: min(62vh, 620px); aspect-ratio: 16 / 10; object-fit: contain; background: #020617; }
+    #tripGalleryStage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: min(62vh, 620px); min-height: 220px; overflow: hidden; background: #020617; }
+    #tripGalleryImage { display: block; flex: none; max-width: none; max-height: none; object-fit: contain; transform-origin: center center; background: #020617; }
     #tripGalleryPanel[hidden], #tripGalleryContent[hidden], #tripGalleryStatus[hidden] { display: none !important; }
     #tripGalleryImage.is-broken { display: none; }
-    @media (max-width: 640px) { #tripGalleryImage { aspect-ratio: 4 / 3; max-height: 52vh; } }
+    @media (max-width: 640px) { #tripGalleryStage { height: 52vh; min-height: 200px; } }
 
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
@@ -1632,7 +1633,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">打開後可手動切換照片，或開始每 5 秒輪播。</p>
+          <p class="mt-1 text-xs text-slate-400">照片方向可在 JSON 設定為 landscape（橫向）或 portrait（直向）；打開後可手動切換，或開始每 5 秒輪播。</p>
         </div>
         <button id="tripGalleryToggleBtn" type="button" aria-expanded="false" aria-controls="tripGalleryPanel" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60">
           <i class="fa-solid fa-images mr-1"></i><span>開啟照片</span>
@@ -1641,8 +1642,8 @@
       <div id="tripGalleryPanel" class="hidden mt-4" hidden>
         <p id="tripGalleryStatus" class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 text-center text-sm text-slate-300" role="status">正在讀取照片清單…</p>
         <div id="tripGalleryContent" class="hidden" hidden>
-          <div class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-            <img id="tripGalleryImage" src="" alt="畢業旅行照片" class="w-full" loading="lazy">
+          <div id="tripGalleryStage" class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+            <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="lazy">
             <button id="tripGalleryPrevBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
             <button id="tripGalleryNextBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
@@ -5460,6 +5461,29 @@
         playBtn.innerHTML = '<i class="fa-solid fa-play mr-1"></i>開始輪播';
       }
 
+      function fitPhotoImage() {
+        if (!image.naturalWidth || !image.naturalHeight) return;
+        const stage = document.getElementById('tripGalleryStage');
+        const item = photos[current];
+        if (!stage || !item) return;
+        let angle = item.rotate;
+        if (angle === null && item.orientation !== 'auto') {
+          const sourceIsLandscape = image.naturalWidth >= image.naturalHeight;
+          const wantsLandscape = item.orientation === 'landscape';
+          angle = sourceIsLandscape === wantsLandscape ? 0 : 90;
+        }
+        if (angle === null) angle = 0;
+        const quarterTurn = Math.abs(angle) % 180 === 90;
+        const availableWidth = Math.max(1, stage.clientWidth - 32);
+        const availableHeight = Math.max(1, stage.clientHeight - 32);
+        const fittedWidth = quarterTurn ? image.naturalHeight : image.naturalWidth;
+        const fittedHeight = quarterTurn ? image.naturalWidth : image.naturalHeight;
+        const scale = Math.min(availableWidth / fittedWidth, availableHeight / fittedHeight);
+        image.style.width = `${image.naturalWidth * scale}px`;
+        image.style.height = `${image.naturalHeight * scale}px`;
+        image.style.transform = `rotate(${angle}deg)`;
+      }
+
       function showPhoto(index) {
         if (!photos.length) return;
         current = (index + photos.length) % photos.length;
@@ -5469,13 +5493,18 @@
         image.src = imageBase + encodeURIComponent(item.file);
         caption.textContent = item.caption || '畢業旅行回憶';
         count.textContent = `${current + 1} / ${photos.length}`;
+        requestAnimationFrame(fitPhotoImage);
       }
 
       image.addEventListener('error', () => {
         image.classList.add('is-broken');
         caption.textContent = '照片讀取失敗，請確認檔案名稱及 music/trip-photos/ 資料夾。';
       });
-      image.addEventListener('load', () => image.classList.remove('is-broken'));
+      image.addEventListener('load', () => {
+        image.classList.remove('is-broken');
+        fitPhotoImage();
+      });
+      window.addEventListener('resize', fitPhotoImage);
 
       toggleBtn.addEventListener('click', () => setPanelOpen(panel.hidden));
       document.getElementById('tripGalleryPrevBtn').addEventListener('click', () => showPhoto(current - 1));
@@ -5504,9 +5533,14 @@
           data.forEach(item => {
             const file = typeof item === 'string' ? item : item && item.file;
             const captionText = typeof item === 'string' ? '' : (item && item.caption) || '';
+            const orientationValue = typeof item === 'object' && item ? item.orientation : '';
+            const orientation = orientationValue === 'landscape' || orientationValue === 'portrait' ? orientationValue : 'auto';
+            const rawRotate = typeof item === 'object' && item ? item.rotate : undefined;
+            const rotateValue = rawRotate === undefined || rawRotate === null || rawRotate === '' ? null : Number(rawRotate);
+            const rotate = [0, 90, 180, 270].includes(rotateValue) ? rotateValue : null;
             if (typeof file !== 'string' || !file.trim() || file.includes('/') || file.includes('\\') || file.includes('..')) return;
             if (!/\.(jpe?g|png|webp|gif)$/i.test(file)) return;
-            photos.push({ file: file.trim(), caption: String(captionText).slice(0, 160) });
+            photos.push({ file: file.trim(), caption: String(captionText).slice(0, 160), orientation, rotate });
           });
           if (!photos.length) {
             status.textContent = '目前還沒有照片。請將照片放入 music/trip-photos/，並在 music/trip-photos.json 登記檔名。';
