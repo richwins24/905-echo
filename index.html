@@ -5863,7 +5863,11 @@
         }
         const mode = selectedSyncMode();
         if (mode === 'off') deactivateSyncMode();
-        else activateSyncMode(mode);
+        else {
+          activateSyncMode(mode);
+          // 勾選任一同步模式時，歌曲若未播放便啟動；已在播放則保持原狀。
+          startSongForGallery();
+        }
       }
 
       syncSlideshowToggle.addEventListener('change', handleSyncToggleChange);
