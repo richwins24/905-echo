@@ -1288,7 +1288,11 @@
       <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
+            <h2 class="text-lg font-black text-pink-100 md:text-xl"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片 × 歌曲同步回憶</h2>
+            <div class="mt-3 rounded-xl border border-pink-300/40 bg-gradient-to-r from-pink-950/80 via-indigo-950/70 to-slate-950/80 px-4 py-3 shadow-lg shadow-pink-950/30" role="note" aria-label="照片歌曲同步主打功能">
+              <p class="flex items-center gap-2 text-sm font-black text-pink-100 md:text-base"><i class="fa-solid fa-circle-play text-pink-300"></i>主打功能｜點開照片回憶，歌曲立即播放並同步輪播</p>
+              <p class="mt-1 text-xs leading-5 text-slate-200 md:text-sm">開啟後照片會跟著歌曲輪播；也可切換成「歌詞＋照片分屏」，一邊聽歌、一邊重溫畢旅回憶。</p>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label for="tripGalleryLoadMode" class="sr-only">照片載入模式</label>
@@ -1298,8 +1302,8 @@
             </select>
             <label for="tripGallerySyncSlideshow" class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySyncSlideshow" type="checkbox" disabled class="accent-pink-500">歌曲同步全螢幕輪播</label>
             <label for="tripGallerySyncSplit" class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySyncSplit" type="checkbox" disabled class="accent-purple-400">歌詞＋照片分屏</label>
-            <span id="tripGallerySongSyncStatus" class="basis-full text-right text-[11px] text-amber-200" role="status" aria-live="polite">歌曲同步為選用功能，照片載入完成後可自行啟用</span>
-            <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60 disabled:cursor-not-allowed disabled:opacity-60">
+            <span id="tripGallerySongSyncStatus" class="basis-full text-right text-xs font-semibold text-amber-200" role="status" aria-live="polite">照片載入完成後，點「開啟同步回憶」即可播放歌曲並同步照片</span>
+            <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-xl border border-pink-300/60 bg-gradient-to-r from-pink-700 to-indigo-700 px-5 py-3 text-sm font-black text-white shadow-lg shadow-pink-950/40 hover:from-pink-600 hover:to-indigo-600 disabled:cursor-not-allowed disabled:opacity-60 md:text-base">
               <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
             </button>
           </div>
@@ -5610,14 +5614,41 @@
         requestAnimationFrame(fitPhotoImage);
       }
 
+      function startSongForGallery() {
+        if (!audio.paused) return;
+        songSyncStatus.textContent = '正在啟動歌曲播放；照片會隨歌曲自動同步…';
+        if (currentId === null) {
+          // 沿用現有播放器佇列，沒有目前歌曲時播放清單中的第一首。
+          playPauseBtn.click();
+          return;
+        }
+        const playRequest = audio.play();
+        if (playRequest && typeof playRequest.then === 'function') {
+          playRequest.then(() => setPlayingUI(true)).catch(() => {
+            setPlayingUI(false);
+            songSyncStatus.textContent = '瀏覽器未允許自動播放；請按播放器的播放鍵，歌曲就會與照片同步。';
+          });
+        }
+      }
+
       function setPanelOpen(open) {
         panel.hidden = !open;
         panel.classList.toggle('hidden', !open);
         toggleBtn.setAttribute('aria-expanded', String(open));
-        toggleBtn.querySelector('span').textContent = open ? '收起照片' : '開啟照片';
+        toggleBtn.querySelector('span').textContent = open ? '收起照片' : '開啟同步回憶';
         toggleBtn.querySelector('i').className = `fa-solid ${open ? 'fa-chevron-up' : 'fa-images'} mr-1`;
         if (!open) stopSlideshow();
-        else if (photos.length) showPhoto(current);
+        else if (photos.length) {
+          showPhoto(current);
+          // 每次開啟主功能都預設啟用歌曲同步；使用者仍可切換同步版型。
+          if (selectedSyncMode() === 'off') {
+            syncSlideshowToggle.checked = true;
+            syncSplitToggle.checked = false;
+          }
+          if (allPhotosLoaded()) activateSyncMode(selectedSyncMode());
+          else songSyncStatus.textContent = '歌曲會立即播放；照片全部載入後將自動開始同步輪播。';
+          startSongForGallery();
+        }
       }
 
       function stopSlideshow() {
@@ -5940,13 +5971,13 @@
         syncSlideshowToggle.disabled = !allSucceeded;
         syncSplitToggle.disabled = !allSucceeded;
         if (!loadFinished) {
-          songSyncStatus.textContent = `照片載入中（${readyCount} / ${totalCount}）；完成後可自行選擇是否開啟歌曲同步`;
+          songSyncStatus.textContent = `照片載入中（${readyCount} / ${totalCount}）；載入完成後點「開啟同步回憶」，歌曲會立即播放並同步照片`;
         } else if (!allSucceeded) {
           songSyncStatus.textContent = `歌曲同步目前不可用：${failedFiles.length} 張照片未能載入，請檢查照片檔案`;
         } else if (selectedSyncMode() === 'off') {
-          songSyncStatus.textContent = `全部 ${totalCount} 張照片已載入；歌曲同步為選用功能，目前關閉`;
+          songSyncStatus.textContent = `全部 ${totalCount} 張照片已就緒；點「開啟同步回憶」即可自動播放歌曲並同步輪播`;
         } else {
-          songSyncStatus.textContent = `全部 ${totalCount} 張照片已載入；已選擇「${syncModeLabel()}」，歌曲播放時套用`;
+          songSyncStatus.textContent = `全部 ${totalCount} 張照片已載入；開啟照片回憶時會播放歌曲並套用「${syncModeLabel()}」`;
         }
         const canOpen = loadMode === 'progressive' ? readyCount > 0 : allSucceeded;
         toggleBtn.disabled = !canOpen;
@@ -5957,8 +5988,8 @@
           toggleBtn.title = '等待第一張預覽載入';
         } else if (canOpen) {
           toggleBtn.querySelector('i').className = 'fa-solid fa-images mr-1';
-          toggleBtn.querySelector('span').textContent = loadMode === 'progressive' && !loadFinished ? `開啟已載入照片（${readyCount}/${totalCount}）` : '開啟照片';
-          toggleBtn.title = loadMode === 'progressive' ? '開啟目前已載入的照片，其他照片會繼續載入' : '所有照片預覽皆已載入';
+          toggleBtn.querySelector('span').textContent = loadMode === 'progressive' && !loadFinished ? `開啟同步回憶（${readyCount}/${totalCount}）` : '開啟同步回憶';
+          toggleBtn.title = loadMode === 'progressive' ? '開啟後歌曲立即播放；目前已載入的照片同步顯示，其餘照片載入完成後自動加入' : '開啟後歌曲立即播放並與照片同步';
         } else if (loadFinished) {
           toggleBtn.querySelector('i').className = 'fa-solid fa-triangle-exclamation mr-1';
           toggleBtn.querySelector('span').textContent = '照片載入失敗';
@@ -6087,7 +6118,7 @@
           console.warn('畢旅照片清單載入失敗：', error);
           syncSlideshowToggle.disabled = true;
           syncSplitToggle.disabled = true;
-          songSyncStatus.textContent = '歌曲同步未開放：照片清單載入失敗';
+          songSyncStatus.textContent = '照片清單載入失敗，歌曲同步暫時無法使用';
           toggleBtn.disabled = true;
           toggleBtn.setAttribute('aria-busy', 'false');
           toggleBtn.title = '照片清單載入失敗';
