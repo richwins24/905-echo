@@ -7,43 +7,85 @@
   },
   {
     "file": "第2張.webp",
-    "caption": "畢業旅行第二張",
+    "caption": "畢業旅行第2張",
     "orientation": "landscape",
     "rotation": 180
   },
   {
     "file": "第3張.webp",
-    "caption": "畢業旅行第三張",
+    "caption": "畢業旅行第3張",
     "orientation": "landscape",
     "rotation": 180
   },
   {
     "file": "第4張.webp",
-    "caption": "畢業旅行第四張",
+    "caption": "畢業旅行第4張",
     "orientation": "landscape",
     "rotation": 180
   },
   {
     "file": "第5張.webp",
-    "caption": "畢業旅行第五張",
+    "caption": "畢業旅行第5張",
     "orientation": "landscape",
     "rotation": 180
   },
   {
     "file": "第6張.webp",
-    "caption": "畢業旅行第六張",
+    "caption": "畢業旅行第6張",
     "orientation": "landscape",
     "rotation": 0
   },
   {
     "file": "第7張.webp",
-    "caption": "畢業旅行第七張",
+    "caption": "畢業旅行第7張",
     "orientation": "landscape",
     "rotation": 0
   },
   {
     "file": "第8張.webp",
-    "caption": "畢業旅行第八張",
+    "caption": "畢業旅行第8張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第9張.webp",
+    "caption": "畢業旅行第9張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第10張.webp",
+    "caption": "畢業旅行第10張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第11張.webp",
+    "caption": "畢業旅行第11張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第12張.webp",
+    "caption": "畢業旅行第12張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第13張.webp",
+    "caption": "畢業旅行第13張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第14張.webp",
+    "caption": "畢業旅行第14張",
+    "orientation": "landscape",
+    "rotation": 0
+  },
+  {
+    "file": "第15張.webp",
+    "caption": "畢業旅行第15張",
     "orientation": "landscape",
     "rotation": 0
   }
