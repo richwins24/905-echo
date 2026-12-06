@@ -57,7 +57,7 @@
     "file": "第10張.webp",
     "caption": "畢業旅行第10張",
     "orientation": "landscape",
-    "rotation": 0
+    "rotation": 90
   },
   {
     "file": "第11張.webp",
@@ -69,7 +69,7 @@
     "file": "第12張.webp",
     "caption": "畢業旅行第12張",
     "orientation": "landscape",
-    "rotation": 0
+    "rotation": 90
   },
   {
     "file": "第13張.webp",
