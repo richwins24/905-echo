@@ -934,8 +934,8 @@
     #tripGalleryStage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: min(62vh, 620px); min-height: 220px; overflow: hidden; background: #020617; }
     #tripGalleryStage.is-portrait { height: min(72vh, 760px); min-height: 280px; }
     #tripGalleryImage { display: block; flex: none; max-width: none; max-height: none; object-fit: contain; transform-origin: center center; transform: rotate(var(--photo-angle, 0deg)); background: #020617; cursor: zoom-in; }
-    #tripGalleryImage.is-transitioning { animation: tripPhotoReveal .62s cubic-bezier(.22,1,.36,1) both; }
-    @keyframes tripPhotoReveal { from { opacity: 0; filter: blur(8px) brightness(.78); transform: scale(.94) rotate(var(--photo-angle, 0deg)); } 65% { opacity: 1; filter: blur(0) brightness(1.04); } to { opacity: 1; filter: blur(0) brightness(1); transform: scale(1) rotate(var(--photo-angle, 0deg)); } }
+    #tripGalleryImage.is-transitioning { animation: tripPhotoReveal .32s ease-out both; }
+    @keyframes tripPhotoReveal { from { opacity: 0; transform: scale(.97) rotate(var(--photo-angle, 0deg)); } to { opacity: 1; transform: scale(1) rotate(var(--photo-angle, 0deg)); } }
     #tripGalleryPanel[hidden], #tripGalleryContent[hidden], #tripGalleryStatus[hidden] { display: none !important; }
     #tripGalleryImage.is-broken { display: none; }
     #tripGalleryStage.is-fullscreen, #tripGalleryStage.is-fullscreen.is-portrait { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; background: #020617; }
@@ -1084,11 +1084,18 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">直向照片會以手機直式尺寸顯示。載入時顯示進度，全部照片載入成功後才開放觀看；輪播每 3 秒換一張。</p>
+          <p class="mt-1 text-xs text-slate-400">小圖預載、全螢幕載入原圖；可選逐張開放或全部載完再看。</p>
         </div>
-        <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="全部照片載入完成後即可開啟" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60 disabled:cursor-not-allowed disabled:opacity-60">
-          <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="tripGalleryLoadMode" class="sr-only">照片載入模式</label>
+          <select id="tripGalleryLoadMode" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-xs text-slate-200" aria-label="照片載入模式">
+            <option value="progressive">逐張載好即可看</option>
+            <option value="all">全部載完再看</option>
+          </select>
+          <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60 disabled:cursor-not-allowed disabled:opacity-60">
+            <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
+          </button>
+        </div>
       </div>
       <div id="tripGalleryLoading" class="mt-3 rounded-xl border border-slate-700 bg-slate-950/60 p-3" role="status" aria-live="polite">
         <div class="flex items-center justify-between gap-3 text-xs">
@@ -5484,9 +5491,19 @@
       const count = document.getElementById('tripGalleryCount');
       const playBtn = document.getElementById('tripGalleryPlayBtn');
       const photos = [];
+      const readyPhotoIndexes = [];
+      const thumbnailImages = new Map();
+      const imageAssetPromises = new Map();
+      const loadModeSelect = document.getElementById('tripGalleryLoadMode');
+      let loadMode = loadModeSelect.value;
       let current = 0;
       let timer = null;
       let intervalMs = 3000;
+      let completedCount = 0;
+      let totalCount = 0;
+      let loadFinished = false;
+      let failedFiles = [];
+      let fallbackFiles = [];
 
       // 全螢幕檢視沿用原照片舞台與目前索引，不另造播放狀態。
       const stageHomeParent = stage.parentNode;
@@ -5500,6 +5517,7 @@
       viewer.innerHTML = `
         <div id="tripPhotoViewerToolbar">
           <span id="tripPhotoViewerCount" class="shrink-0 text-sm text-slate-300"></span>
+          <span id="tripPhotoViewerLoadStatus" class="min-w-0 flex-1 text-center text-xs text-amber-200" role="status" aria-live="polite"></span>
           <button id="tripPhotoViewerCloseBtn" type="button" aria-label="關閉全螢幕照片" title="關閉（Esc）" class="rounded-full border border-slate-600 bg-slate-900/80 px-3 py-2 text-sm text-white hover:bg-slate-700"><i class="fa-solid fa-xmark mr-1"></i>關閉</button>
         </div>
         <div id="tripPhotoViewerStageWrap"></div>
@@ -5508,6 +5526,7 @@
       const viewerStageWrap = document.getElementById('tripPhotoViewerStageWrap');
       const viewerCaption = document.getElementById('tripPhotoViewerCaption');
       const viewerCount = document.getElementById('tripPhotoViewerCount');
+      const viewerLoadStatus = document.getElementById('tripPhotoViewerLoadStatus');
       const viewerCloseBtn = document.getElementById('tripPhotoViewerCloseBtn');
       let viewerOpen = false;
       let previousBodyOverflow = '';
@@ -5554,8 +5573,36 @@
         image.style.setProperty('--photo-angle', `${angle}deg`);
       }
 
+      function loadImageAsset(file) {
+        if (imageAssetPromises.has(file)) return imageAssetPromises.get(file);
+        const promise = new Promise((resolve, reject) => {
+          const preload = new Image();
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            if (ok) resolve(preload);
+            else reject(new Error(`照片載入失敗：${file}`));
+          };
+          preload.decoding = 'async';
+          try { preload.fetchPriority = 'high'; } catch (_) {}
+          preload.onload = async () => {
+            if (typeof preload.decode === 'function') {
+              try { await preload.decode(); } catch (_) {}
+            }
+            finish(true);
+          };
+          preload.onerror = () => finish(false);
+          preload.src = imageBase + encodeURIComponent(file);
+          if (preload.complete && preload.naturalWidth) queueMicrotask(() => finish(true));
+        });
+        imageAssetPromises.set(file, promise);
+        return promise;
+      }
+
       function setPhotoViewerOpen(open) {
         if (viewerOpen === open) return;
+        if (open && (!photos[current] || !photos[current].ready)) return;
         viewerOpen = open;
         if (open) {
           stopSlideshow();
@@ -5565,11 +5612,13 @@
           viewerStageWrap.appendChild(stage);
           stage.classList.add('is-fullscreen');
           fullscreenBtn.setAttribute('aria-pressed', 'true');
+          viewerLoadStatus.textContent = '原圖載入中…';
           requestAnimationFrame(() => {
             viewer.classList.add('is-open');
             fitPhotoImage();
             viewerCloseBtn.focus();
           });
+          loadFullResolution(current);
         } else {
           viewer.classList.remove('is-open');
           stage.classList.remove('is-fullscreen');
@@ -5586,22 +5635,52 @@
         }
       }
 
-      function showPhoto(index) {
-        if (!photos.length) return;
-        current = (index + photos.length) % photos.length;
+      function loadFullResolution(index) {
+        const item = photos[index];
+        if (!item || !viewerOpen) return;
+        viewerLoadStatus.textContent = '原圖載入中…';
+        loadImageAsset(item.file).then(fullImage => {
+          if (!viewerOpen || current !== index) return;
+          image.src = fullImage.src;
+          image.dataset.photoFile = item.file;
+          viewerLoadStatus.textContent = '';
+          requestAnimationFrame(fitPhotoImage);
+        }).catch(() => {
+          if (viewerOpen && current === index) viewerLoadStatus.textContent = '原圖載入失敗，目前顯示預覽圖';
+        });
+      }
+
+      function updatePhotoCounter() {
+        const position = readyPhotoIndexes.indexOf(current) + 1;
+        const readyCount = readyPhotoIndexes.length;
+        const text = loadMode === 'progressive'
+          ? `${position} / ${readyCount} 張可看・已載入 ${readyCount} / ${totalCount}`
+          : `${position} / ${totalCount}`;
+        count.textContent = text;
+        viewerCount.textContent = text;
+        viewerCaption.textContent = caption.textContent;
+      }
+
+      function showPhoto(index, direction = 1) {
+        if (!readyPhotoIndexes.length || !photos.length) return;
+        let candidate = ((index % photos.length) + photos.length) % photos.length;
+        for (let tries = 0; tries < photos.length && !photos[candidate].ready; tries++) {
+          candidate = (candidate + direction + photos.length) % photos.length;
+        }
+        if (!photos[candidate] || !photos[candidate].ready) return;
+        current = candidate;
         const item = photos[current];
+        const preview = thumbnailImages.get(current);
+        if (!preview) return;
         image.classList.remove('is-broken', 'is-transitioning');
         image.alt = item.caption || `畢業旅行照片 ${current + 1}`;
         image.dataset.photoFile = item.file;
-        image.src = imageBase + encodeURIComponent(item.file);
-        // 重新觸發短暫淡入／柔焦效果；保留既有圖片方向校正的 transform。
-        void image.offsetWidth;
-        image.classList.add('is-transitioning');
+        image.src = preview.src;
+        requestAnimationFrame(() => image.classList.add('is-transitioning'));
         caption.textContent = item.caption || '畢業旅行回憶';
-        count.textContent = `${current + 1} / ${photos.length}`;
-        viewerCaption.textContent = caption.textContent;
-        viewerCount.textContent = count.textContent;
+        updatePhotoCounter();
         requestAnimationFrame(fitPhotoImage);
+        if (viewerOpen) loadFullResolution(current);
       }
 
       image.addEventListener('error', () => {
@@ -5618,8 +5697,8 @@
         if (toggleBtn.disabled) return;
         setPanelOpen(panel.hidden);
       });
-      document.getElementById('tripGalleryPrevBtn').addEventListener('click', () => showPhoto(current - 1));
-      document.getElementById('tripGalleryNextBtn').addEventListener('click', () => showPhoto(current + 1));
+      document.getElementById('tripGalleryPrevBtn').addEventListener('click', () => showPhoto(current - 1, -1));
+      document.getElementById('tripGalleryNextBtn').addEventListener('click', () => showPhoto(current + 1, 1));
       document.getElementById('tripGalleryCloseBtn').addEventListener('click', () => setPanelOpen(false));
       fullscreenBtn.addEventListener('click', () => setPhotoViewerOpen(true));
       image.addEventListener('click', () => setPhotoViewerOpen(true));
@@ -5637,10 +5716,10 @@
           setPhotoViewerOpen(false);
         } else if (event.key === 'ArrowLeft') {
           event.preventDefault();
-          showPhoto(current - 1);
+          showPhoto(current - 1, -1);
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
-          showPhoto(current + 1);
+          showPhoto(current + 1, 1);
         }
       });
       playBtn.addEventListener('click', () => {
@@ -5650,7 +5729,7 @@
         }
         if (photos.length < 2) return;
         playBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>暫停輪播';
-        timer = window.setInterval(() => showPhoto(current + 1), intervalMs);
+        timer = window.setInterval(() => showPhoto(current + 1, 1), intervalMs);
       });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopSlideshow();
@@ -5658,11 +5737,70 @@
 
       function setLoadProgress(done, total) {
         const percent = total ? Math.round(done / total * 100) : 0;
-        loadingText.textContent = `照片載入中：${percent}%`;
-        loadingCount.textContent = `${done} / ${total} 張`;
+        loadingText.textContent = loadFinished
+          ? (failedFiles.length ? `預覽載入完成：${percent}%（${failedFiles.length} 張失敗）` : `預覽載入完成：${percent}%`)
+          : `照片載入中：${percent}%`;
+        const readyCount = readyPhotoIndexes.length;
+        let detail = `${done} / ${total} 張・已可看 ${readyCount} 張`;
+        if (fallbackFiles.length) detail += `・${fallbackFiles.length} 張使用原圖預覽`;
+        if (loadFinished && failedFiles.length) detail += `・失敗：${failedFiles.slice(0, 2).join('、')}${failedFiles.length > 2 ? '…' : ''}`;
+        loadingCount.textContent = detail;
         progressTrack.setAttribute('aria-valuenow', String(percent));
         progressBar.style.width = `${percent}%`;
       }
+
+      function updateLoadAvailability() {
+        const readyCount = readyPhotoIndexes.length;
+        const allSucceeded = loadFinished && failedFiles.length === 0;
+        const canOpen = loadMode === 'progressive' ? readyCount > 0 : allSucceeded;
+        toggleBtn.disabled = !canOpen;
+        toggleBtn.setAttribute('aria-busy', String(!loadFinished));
+        if (!loadFinished && readyCount === 0) {
+          toggleBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin mr-1';
+          toggleBtn.querySelector('span').textContent = '照片載入中…';
+          toggleBtn.title = '等待第一張預覽載入';
+        } else if (canOpen) {
+          toggleBtn.querySelector('i').className = 'fa-solid fa-images mr-1';
+          toggleBtn.querySelector('span').textContent = loadMode === 'progressive' && !loadFinished ? `開啟已載入照片（${readyCount}/${totalCount}）` : '開啟照片';
+          toggleBtn.title = loadMode === 'progressive' ? '開啟目前已載入的照片，其他照片會繼續載入' : '所有照片預覽皆已載入';
+        } else if (loadFinished) {
+          toggleBtn.querySelector('i').className = 'fa-solid fa-triangle-exclamation mr-1';
+          toggleBtn.querySelector('span').textContent = '照片載入失敗';
+          toggleBtn.title = '請確認照片預覽與原圖檔案';
+        } else {
+          toggleBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin mr-1';
+          toggleBtn.querySelector('span').textContent = '照片載入中…';
+          toggleBtn.title = '全部照片載入完成後即可開啟';
+        }
+        if (!panel.hidden) {
+          toggleBtn.querySelector('i').className = 'fa-solid fa-chevron-up mr-1';
+          toggleBtn.querySelector('span').textContent = '收起照片';
+          toggleBtn.title = '收起照片相簿';
+        }
+
+        const canDisplay = readyCount > 0 && (loadMode === 'progressive' || allSucceeded);
+        content.hidden = !canDisplay;
+        content.classList.toggle('hidden', !canDisplay);
+        status.hidden = canDisplay;
+        if (canDisplay) {
+          if (!photos[current] || !photos[current].ready) showPhoto(readyPhotoIndexes[0], 1);
+          else updatePhotoCounter();
+        } else if (loadFinished && failedFiles.length) {
+          const examples = failedFiles.slice(0, 4).join('、');
+          status.textContent = `有 ${failedFiles.length} 張預覽無法載入，請確認 music/trip-photos/ 內的 -thumb.webp 小圖與原圖檔名。${examples}`;
+        } else {
+          status.textContent = loadMode === 'all'
+            ? `全部 ${totalCount} 張小圖載入完成前不會開放照片；目前 ${readyCount} 張已準備好。`
+            : '第一張小圖載入後即可開始瀏覽，其餘照片會繼續載入。';
+        }
+        setLoadProgress(completedCount, totalCount);
+      }
+
+      loadModeSelect.addEventListener('change', () => {
+        loadMode = loadModeSelect.value === 'all' ? 'all' : 'progressive';
+        updateLoadAvailability();
+        if (loadMode === 'all' && !loadFinished && !panel.hidden) setPanelOpen(false);
+      });
 
       fetch(listUrl, { cache: 'no-store' })
         .then(response => {
@@ -5684,78 +5822,72 @@
             const rawRotation = typeof item === 'object' && item ? (item.rotation ?? item.rotate) : undefined;
             const rotationValue = rawRotation === undefined || rawRotation === null || rawRotation === '' ? 0 : Number(rawRotation);
             const rotation = [0, 90, 180, 270].includes(rotationValue) ? rotationValue : 0;
+            const suppliedThumbnail = typeof item === 'object' && item && typeof item.thumbnail === 'string' ? item.thumbnail.trim() : '';
+            const thumbnail = suppliedThumbnail || file.replace(/(\.[^.]+)$/i, '-thumb$1');
             if (typeof file !== 'string' || !file.trim() || file.includes('/') || file.includes('\\') || file.includes('..')) return;
             if (!/\.(avif|jpe?g|png|webp|gif)$/i.test(file)) return;
-            photos.push({ file: file.trim(), caption: String(captionText).slice(0, 160), orientation, rotation });
+            if (!thumbnail || thumbnail.includes('/') || thumbnail.includes('\\') || thumbnail.includes('..') || !/\.(avif|jpe?g|png|webp|gif)$/i.test(thumbnail)) return;
+            photos.push({ file: file.trim(), thumbnailFile: thumbnail, caption: String(captionText).slice(0, 160), orientation, rotation, ready: false });
           });
           if (!photos.length) throw new Error('照片清單目前沒有有效照片');
 
-          // 重複列出的相同檔案只下載一次；最多六張併發，完成後才開放相簿。
-          const imageFiles = [...new Set(photos.map(photo => photo.file))];
-          const total = imageFiles.length;
-          const failedFiles = [];
-          let completed = 0;
-          let cursor = 0;
-          const concurrency = Math.min(8, total);
-          setLoadProgress(0, total);
+          totalCount = photos.length;
+          completedCount = 0;
+          failedFiles = [];
+          fallbackFiles = [];
+          loadFinished = false;
+          setLoadProgress(0, totalCount);
           toggleBtn.disabled = true;
           toggleBtn.setAttribute('aria-busy', 'true');
-          toggleBtn.title = '全部照片載入完成後即可開啟';
-          toggleBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin mr-1';
-          toggleBtn.querySelector('span').textContent = '照片載入中…';
-          loadingText.textContent = '正在高速載入全部照片…';
-          loadingCount.textContent = `0 / ${total} 張・載入完成後開放觀看`;
           status.hidden = false;
-          status.textContent = '正在載入全部照片，照片載入完成前不會顯示相簿。';
+          status.textContent = '正在載入照片小圖；全螢幕檢視時才載入原圖。';
           content.hidden = true;
           content.classList.add('hidden');
           playBtn.disabled = photos.length < 2;
           if (photos.length < 2) playBtn.title = '至少放入兩張照片才能輪播';
 
+          let cursor = 0;
+          const concurrency = Math.min(8, totalCount);
           const worker = async () => {
-            while (cursor < total) {
-              const file = imageFiles[cursor++];
-              const loaded = await new Promise(resolve => {
-                const preload = new Image();
-                preload.decoding = 'async';
-                try { preload.fetchPriority = 'high'; } catch (_) {}
-                preload.onload = () => resolve(true);
-                preload.onerror = () => resolve(false);
-                preload.src = imageBase + encodeURIComponent(file);
-              });
-              completed++;
-              if (!loaded) failedFiles.push(file);
-              setLoadProgress(completed, total);
-              loadingCount.textContent = `${completed} / ${total} 張・載入完成後開放觀看`;
+            while (cursor < totalCount) {
+              const index = cursor++;
+              const item = photos[index];
+              let previewImage;
+              try {
+                previewImage = await loadImageAsset(item.thumbnailFile);
+              } catch (thumbError) {
+                if (item.thumbnailFile === item.file) {
+                  failedFiles.push(item.file);
+                  completedCount++;
+                  updateLoadAvailability();
+                  continue;
+                }
+                // 若尚未放入小圖，退回原圖以維持相簿可用；放入 -thumb.webp 後即可省下預載流量。
+                try {
+                  previewImage = await loadImageAsset(item.file);
+                  item.thumbnailFile = item.file;
+                  fallbackFiles.push(item.file);
+                } catch (originalError) {
+                  failedFiles.push(item.thumbnailFile);
+                  completedCount++;
+                  updateLoadAvailability();
+                  continue;
+                }
+              }
+              item.ready = true;
+              thumbnailImages.set(index, previewImage);
+              readyPhotoIndexes.push(index);
+              readyPhotoIndexes.sort((a, b) => a - b);
+              completedCount++;
+              updateLoadAvailability();
             }
           };
-
           return Promise.all(Array.from({ length: concurrency }, () => worker())).then(() => {
-            if (failedFiles.length) {
-              toggleBtn.disabled = true;
-              toggleBtn.setAttribute('aria-busy', 'false');
-              toggleBtn.title = '請確認照片檔案與路徑後重新整理';
-              toggleBtn.querySelector('i').className = 'fa-solid fa-triangle-exclamation mr-1';
-              toggleBtn.querySelector('span').textContent = '照片載入失敗';
-              loadingText.textContent = `載入完成，但 ${failedFiles.length} 張照片找不到`;
-              loadingCount.textContent = '請確認檔名大小寫與 music/trip-photos/ 路徑';
-              const examples = failedFiles.slice(0, 5).join('、');
-              status.textContent = `有 ${failedFiles.length} 張照片無法載入，因此尚未開放相簿。請確認 music/trip-photos/ 內有相同檔名的檔案（注意大小寫）：${examples}${failedFiles.length > 5 ? '…' : ''}`;
-              status.hidden = false;
-              return;
+            loadFinished = true;
+            updateLoadAvailability();
+            if (fallbackFiles.length) {
+              loadingCount.textContent += '・建議上傳同名 -thumb.webp 小圖以加快載入';
             }
-
-            toggleBtn.disabled = false;
-            toggleBtn.setAttribute('aria-busy', 'false');
-            toggleBtn.title = '開啟畢旅照片';
-            toggleBtn.querySelector('i').className = 'fa-solid fa-images mr-1';
-            toggleBtn.querySelector('span').textContent = '開啟照片';
-            loadingText.textContent = '全部照片載入完成：100%';
-            loadingCount.textContent = '已準備好，可以開啟照片';
-            status.hidden = true;
-            content.hidden = false;
-            content.classList.remove('hidden');
-            showPhoto(0);
           });
         })
         .catch(error => {
