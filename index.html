@@ -1088,72 +1088,7 @@
   </div>
 </header>
 
-  <div id="tripGalleryShell" class="max-w-7xl mx-auto px-4 pt-5">
-    <!-- 畢業旅行照片輪播：清單讀取 music/trip-photos.json，照片放 music/trip-photos/ -->
-    <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
-          <p class="mt-1 text-xs text-slate-400">小圖預載、全螢幕載入原圖；可選逐張開放或全部載完再看。</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="tripGalleryLoadMode" class="sr-only">照片載入模式</label>
-          <select id="tripGalleryLoadMode" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-xs text-slate-200" aria-label="照片載入模式">
-            <option value="progressive">逐張載好即可看</option>
-            <option value="all">全部載完再看</option>
-          </select>
-          <label for="tripGallerySongSync" class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySongSync" type="checkbox" checked disabled class="accent-pink-500">歌曲同步全螢幕輪播</label>
-          <label for="tripGallerySplitSync" class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySplitSync" type="checkbox" checked class="accent-purple-400">歌詞＋照片分屏</label>
-          <span id="tripGallerySongSyncStatus" class="basis-full text-right text-[11px] text-amber-200" role="status" aria-live="polite">歌曲同步等待全部照片載入</span>
-          <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60 disabled:cursor-not-allowed disabled:opacity-60">
-            <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
-          </button>
-        </div>
-      </div>
-      <div id="tripGalleryLoading" class="mt-3 rounded-xl border border-slate-700 bg-slate-950/60 p-3" role="status" aria-live="polite">
-        <div class="flex items-center justify-between gap-3 text-xs">
-          <span id="tripGalleryLoadingText" class="font-semibold text-pink-200">照片載入中：0%</span>
-          <span id="tripGalleryLoadingCount" class="text-slate-400">等待照片清單…</span>
-        </div>
-        <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-800" role="progressbar" aria-label="畢旅照片載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="tripGalleryProgressBar" class="h-full w-0 rounded-full bg-pink-500 transition-all duration-300"></div>
-        </div>
-      </div>
-      <div id="tripGalleryPanel" class="hidden mt-4" hidden>
-        <p id="tripGalleryStatus" class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 text-center text-sm text-slate-300" role="status">正在讀取照片清單…</p>
-        <div id="tripGalleryContent" class="hidden" hidden>
-          <div id="tripGalleryStage" class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-            <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="eager" decoding="async" fetchpriority="high" tabindex="0" role="button" aria-label="點擊全螢幕觀看照片">
-            <button id="tripGalleryFullscreenBtn" type="button" aria-label="全螢幕觀看照片" title="全螢幕觀看照片" aria-pressed="false" class="absolute right-3 top-3 z-10 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-expand"></i></button>
-            <button id="tripGalleryPrevBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
-            <button id="tripGalleryNextBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
-          </div>
-          <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <p id="tripGalleryCaption" class="truncate text-sm font-medium text-white"></p>
-              <p id="tripGalleryCount" class="text-xs text-slate-400"></p>
-              <p id="tripGalleryNavNotice" class="mt-1 min-h-4 text-xs font-semibold text-amber-300" role="status" aria-live="polite"></p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="tripGalleryPlayBtn" type="button" class="rounded-lg bg-pink-700 px-3 py-2 text-sm font-semibold text-white hover:bg-pink-600"><i class="fa-solid fa-play mr-1"></i>開始輪播</button>
-              <button id="tripGalleryCloseBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">關閉</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-
-    
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="text-[11px] px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-          <i class="fa-regular fa-calendar-check text-purple-400"></i> 115 學年度 9年級上
-        </span>
-      </div>
-    </div>
-
-
-  </div>
 
 
     <!-- 登入狀態與登入前後差異、個人資料設定 -->
@@ -1424,6 +1359,78 @@
         </div>
       </div>
     </section>
+
+    <div id="tripGalleryShell" class="mb-5">
+      <!-- 畢業旅行照片輪播：清單讀取 music/trip-photos.json，照片放 music/trip-photos/ -->
+      <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-pink-200"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片回憶</h2>
+            <p class="mt-1 text-xs text-slate-400">小圖預載、全螢幕載入原圖；可選逐張開放或全部載完再看。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="tripGalleryLoadMode" class="sr-only">照片載入模式</label>
+            <select id="tripGalleryLoadMode" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-xs text-slate-200" aria-label="照片載入模式">
+              <option value="progressive">逐張載好即可看</option>
+              <option value="all">全部載完再看</option>
+            </select>
+            <label for="tripGallerySyncMode" class="text-xs text-slate-200">歌曲同步顯示（選用）</label>
+            <select id="tripGallerySyncMode" disabled class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-xs text-slate-200" aria-label="歌曲同步顯示方式">
+              <option value="off" selected>關閉歌曲同步</option>
+              <option value="slideshow">全螢幕照片輪播</option>
+              <option value="split">歌詞＋照片分屏</option>
+            </select>
+            <span id="tripGallerySongSyncStatus" class="basis-full text-right text-[11px] text-amber-200" role="status" aria-live="polite">歌曲同步為選用功能，照片載入完成後可自行啟用</span>
+            <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60 disabled:cursor-not-allowed disabled:opacity-60">
+              <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
+            </button>
+          </div>
+        </div>
+        <div id="tripGalleryLoading" class="mt-3 rounded-xl border border-slate-700 bg-slate-950/60 p-3" role="status" aria-live="polite">
+          <div class="flex items-center justify-between gap-3 text-xs">
+            <span id="tripGalleryLoadingText" class="font-semibold text-pink-200">照片載入中：0%</span>
+            <span id="tripGalleryLoadingCount" class="text-slate-400">等待照片清單…</span>
+          </div>
+          <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-800" role="progressbar" aria-label="畢旅照片載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="tripGalleryProgressBar" class="h-full w-0 rounded-full bg-pink-500 transition-all duration-300"></div>
+          </div>
+        </div>
+        <div id="tripGalleryPanel" class="hidden mt-4" hidden>
+          <p id="tripGalleryStatus" class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 text-center text-sm text-slate-300" role="status">正在讀取照片清單…</p>
+          <div id="tripGalleryContent" class="hidden" hidden>
+            <div id="tripGalleryStage" class="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+              <img id="tripGalleryImage" src="" alt="畢業旅行照片" loading="eager" decoding="async" fetchpriority="high" tabindex="0" role="button" aria-label="點擊全螢幕觀看照片">
+              <button id="tripGalleryFullscreenBtn" type="button" aria-label="全螢幕觀看照片" title="全螢幕觀看照片" aria-pressed="false" class="absolute right-3 top-3 z-10 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-expand"></i></button>
+              <button id="tripGalleryPrevBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
+              <button id="tripGalleryNextBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/75 px-3 py-2 text-white shadow-lg hover:bg-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <p id="tripGalleryCaption" class="truncate text-sm font-medium text-white"></p>
+                <p id="tripGalleryCount" class="text-xs text-slate-400"></p>
+                <p id="tripGalleryNavNotice" class="mt-1 min-h-4 text-xs font-semibold text-amber-300" role="status" aria-live="polite"></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="tripGalleryPlayBtn" type="button" class="rounded-lg bg-pink-700 px-3 py-2 text-sm font-semibold text-white hover:bg-pink-600"><i class="fa-solid fa-play mr-1"></i>開始輪播</button>
+                <button id="tripGalleryCloseBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">關閉</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[11px] px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+            <i class="fa-regular fa-calendar-check text-purple-400"></i> 115 學年度 9年級上
+          </span>
+        </div>
+      </div>
+
+
+    </div>
+
 <details id="tripCreationStorySection" class="trip-disclosure rounded-3xl border p-4 text-left not-italic transform-none sm:p-6" aria-labelledby="tripCreationStoryTitle">
       <summary class="trip-disclosure-summary">
         <header class="mx-auto max-w-4xl text-center not-italic transform-none" style="text-align:center;font-style:normal;transform:none;">
@@ -5531,8 +5538,7 @@
       const thumbnailImages = new Map();
       const imageAssetPromises = new Map();
       const loadModeSelect = document.getElementById('tripGalleryLoadMode');
-      const songSyncToggle = document.getElementById('tripGallerySongSync');
-      const splitSyncToggle = document.getElementById('tripGallerySplitSync');
+      const syncModeSelect = document.getElementById('tripGallerySyncMode');
       const songSyncStatus = document.getElementById('tripGallerySongSyncStatus');
       let loadMode = loadModeSelect.value;
       let current = 0;
@@ -5588,10 +5594,16 @@
         return totalCount > 0 && loadFinished && failedFiles.length === 0;
       }
 
+      function syncModeLabel(mode = syncModeSelect.value) {
+        return mode === 'split' ? '歌詞＋照片分屏' : '歌曲同步全螢幕輪播';
+      }
+
       function updateViewerLayout() {
-        const showLyrics = viewerOpen && syncViewer && splitSyncToggle.checked;
+        const mode = syncModeSelect.value;
+        const showLyrics = viewerOpen && syncViewer && mode === 'split';
         viewer.classList.toggle('is-split', showLyrics);
         viewerLyricsPanel.hidden = !showLyrics;
+        if (viewerOpen && syncViewer) viewerLoadStatus.textContent = `${syncModeLabel(mode)}（預覽畫質）`;
         if (showLyrics) renderPhotoSyncLyrics();
         requestAnimationFrame(fitPhotoImage);
       }
@@ -5669,7 +5681,7 @@
         if (viewerOpen === open) return;
         if (open && (!photos[current] || !photos[current].ready)) return;
         if (open && fromSongSync && !allPhotosLoaded()) return;
-        const followSong = allPhotosLoaded() && (fromSongSync || (songSyncToggle.checked && !audio.paused));
+        const followSong = allPhotosLoaded() && syncModeSelect.value !== 'off' && (fromSongSync || !audio.paused);
         viewerOpen = open;
         if (open) {
           syncViewer = followSong;
@@ -5681,7 +5693,7 @@
           viewerStageWrap.appendChild(stage);
           stage.classList.add('is-fullscreen');
           fullscreenBtn.setAttribute('aria-pressed', 'true');
-          viewerLoadStatus.textContent = syncViewer ? '歌曲同步全螢幕輪播（預覽畫質）' : '原圖載入中…';
+          viewerLoadStatus.textContent = syncViewer ? `${syncModeLabel()}（預覽畫質）` : '原圖載入中…';
           requestAnimationFrame(() => {
             viewer.classList.add('is-open');
             fitPhotoImage();
@@ -5757,7 +5769,7 @@
         updatePhotoCounter();
         requestAnimationFrame(fitPhotoImage);
         if (viewerOpen && !syncViewer) loadFullResolution(current);
-        else if (viewerOpen && syncViewer) viewerLoadStatus.textContent = '歌曲同步全螢幕輪播（預覽畫質）';
+        else if (viewerOpen && syncViewer) viewerLoadStatus.textContent = `${syncModeLabel()}（預覽畫質）`;
       }
 
       function startSlideshow() {
@@ -5767,23 +5779,21 @@
       }
 
       function syncPlaybackToPhotos() {
-        if (!songSyncToggle.checked || !allPhotosLoaded() || audio.paused || !readyPhotoIndexes.length) return;
+        if (syncModeSelect.value === 'off' || !allPhotosLoaded() || audio.paused || !readyPhotoIndexes.length) return;
         if (!photos[current] || !photos[current].ready) showPhoto(readyPhotoIndexes[0], 1);
         if (!viewerOpen) setPhotoViewerOpen(true, true);
         else if (viewerOpen && !syncViewer) {
           syncViewer = true;
-          syncOpenedViewer = true;
+          syncOpenedViewer = false;
           showPhoto(current);
-          viewerLoadStatus.textContent = '歌曲同步全螢幕輪播（預覽畫質）';
           updateViewerLayout();
-        }
+        } else if (viewerOpen && syncViewer) updateViewerLayout();
         if (viewerOpen && syncViewer) startSlideshow();
       }
 
-      songSyncToggle.addEventListener('change', () => {
-        if (songSyncToggle.checked) {
-          syncPlaybackToPhotos();
-        } else {
+      syncModeSelect.addEventListener('change', () => {
+        const mode = syncModeSelect.value;
+        if (mode === 'off') {
           const closeSyncViewer = syncOpenedViewer;
           stopSlideshow();
           if (closeSyncViewer && viewerOpen) setPhotoViewerOpen(false);
@@ -5793,12 +5803,21 @@
             updateViewerLayout();
             loadFullResolution(current);
           }
+          songSyncStatus.textContent = '歌曲同步已關閉；播放歌曲不會自動切換照片畫面。';
+          return;
         }
-        if (allPhotosLoaded()) songSyncStatus.textContent = songSyncToggle.checked
-          ? `全部 ${totalCount} 張照片已載入，歌曲同步已啟用`
-          : `全部 ${totalCount} 張照片已載入，可啟用歌曲同步`;
+        if (audio.paused && viewerOpen) {
+          if (!syncViewer) {
+            syncViewer = true;
+            syncOpenedViewer = false;
+            showPhoto(current);
+          }
+          updateViewerLayout();
+        } else if (!audio.paused) syncPlaybackToPhotos();
+        songSyncStatus.textContent = audio.paused
+          ? `已選擇「${syncModeLabel(mode)}」；歌曲播放時套用`
+          : `${syncModeLabel(mode)}已啟用，會隨歌曲同步`;
       });
-      splitSyncToggle.addEventListener('change', updateViewerLayout);
       viewerLyricsBox.addEventListener('click', event => {
         const line = event.target.closest('.trip-sync-lyric-line');
         if (!line) return;
@@ -5807,10 +5826,10 @@
       });
       audio.addEventListener('playing', syncPlaybackToPhotos);
       audio.addEventListener('pause', () => {
-        if (songSyncToggle.checked) stopSlideshow();
+        if (syncViewer) stopSlideshow();
       });
       audio.addEventListener('ended', () => {
-        if (songSyncToggle.checked) stopSlideshow();
+        if (syncViewer) stopSlideshow();
       });
 
       function nextPhoto() {
@@ -5854,7 +5873,7 @@
         }
       });
       viewerCloseBtn.addEventListener('click', () => {
-        if (songSyncToggle.checked) stopSlideshow();
+        if (syncViewer) stopSlideshow();
         setPhotoViewerOpen(false);
       });
       document.addEventListener('keydown', event => {
@@ -5900,15 +5919,15 @@
       function updateLoadAvailability() {
         const readyCount = readyPhotoIndexes.length;
         const allSucceeded = totalCount > 0 && loadFinished && failedFiles.length === 0;
-        songSyncToggle.disabled = !allSucceeded;
+        syncModeSelect.disabled = !allSucceeded;
         if (!loadFinished) {
-          songSyncStatus.textContent = `歌曲同步待命：等待全部照片載入（${readyCount} / ${totalCount}）`;
+          songSyncStatus.textContent = `照片載入中（${readyCount} / ${totalCount}）；完成後可自行選擇是否開啟歌曲同步`;
         } else if (!allSucceeded) {
-          songSyncStatus.textContent = `歌曲同步未開放：${failedFiles.length} 張照片未能載入，請檢查照片檔案`;
+          songSyncStatus.textContent = `歌曲同步目前不可用：${failedFiles.length} 張照片未能載入，請檢查照片檔案`;
+        } else if (syncModeSelect.value === 'off') {
+          songSyncStatus.textContent = `全部 ${totalCount} 張照片已載入；歌曲同步為選用功能，目前關閉`;
         } else {
-          songSyncStatus.textContent = songSyncToggle.checked
-            ? `全部 ${totalCount} 張照片已載入，歌曲同步已啟用`
-            : `全部 ${totalCount} 張照片已載入，可啟用歌曲同步`;
+          songSyncStatus.textContent = `全部 ${totalCount} 張照片已載入；已選擇「${syncModeLabel()}」，歌曲播放時套用`;
         }
         const canOpen = loadMode === 'progressive' ? readyCount > 0 : allSucceeded;
         toggleBtn.disabled = !canOpen;
@@ -6052,7 +6071,7 @@
         })
         .catch(error => {
           console.warn('畢旅照片清單載入失敗：', error);
-          songSyncToggle.disabled = true;
+          syncModeSelect.disabled = true;
           songSyncStatus.textContent = '歌曲同步未開放：照片清單載入失敗';
           toggleBtn.disabled = true;
           toggleBtn.setAttribute('aria-busy', 'false');
