@@ -1092,6 +1092,7 @@
             <option value="progressive">逐張載好即可看</option>
             <option value="all">全部載完再看</option>
           </select>
+          <label class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySongSync" type="checkbox" class="accent-pink-500">歌曲同步全螢幕輪播</label>
           <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-lg border border-pink-400/30 bg-pink-950/40 px-4 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-900/60 disabled:cursor-not-allowed disabled:opacity-60">
             <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
           </button>
@@ -5496,6 +5497,7 @@
       const thumbnailImages = new Map();
       const imageAssetPromises = new Map();
       const loadModeSelect = document.getElementById('tripGalleryLoadMode');
+      const songSyncToggle = document.getElementById('tripGallerySongSync');
       let loadMode = loadModeSelect.value;
       let current = 0;
       let timer = null;
@@ -5520,7 +5522,6 @@
           <span id="tripPhotoViewerCount" class="shrink-0 text-sm text-slate-300"></span>
           <span id="tripPhotoViewerLoadStatus" class="min-w-0 flex-1 text-center text-xs text-amber-200" role="status" aria-live="polite"></span>
           <span id="tripPhotoViewerNotice" class="shrink-0 text-xs font-semibold text-amber-300" role="status" aria-live="polite"></span>
-          <label class="flex shrink-0 items-center gap-1.5 text-xs text-slate-200"><input id="tripPhotoHighQualityToggle" type="checkbox" checked class="accent-pink-500">高畫質原圖</label>
           <button id="tripPhotoViewerCloseBtn" type="button" aria-label="關閉全螢幕照片" title="關閉（Esc）" class="rounded-full border border-slate-600 bg-slate-900/80 px-3 py-2 text-sm text-white hover:bg-slate-700"><i class="fa-solid fa-xmark mr-1"></i>關閉</button>
         </div>
         <div id="tripPhotoViewerStageWrap"></div>
@@ -5531,10 +5532,11 @@
       const viewerCount = document.getElementById('tripPhotoViewerCount');
       const viewerLoadStatus = document.getElementById('tripPhotoViewerLoadStatus');
       const viewerNotice = document.getElementById('tripPhotoViewerNotice');
-      const highQualityToggle = document.getElementById('tripPhotoHighQualityToggle');
       const viewerCloseBtn = document.getElementById('tripPhotoViewerCloseBtn');
       const galleryNotice = document.getElementById('tripGalleryNavNotice');
       let viewerOpen = false;
+      let syncViewer = false;
+      let syncOpenedViewer = false;
       let previousBodyOverflow = '';
       let galleryNoticeTimer = null;
 
@@ -5607,26 +5609,31 @@
         return promise;
       }
 
-      function setPhotoViewerOpen(open) {
+      function setPhotoViewerOpen(open, fromSongSync = false) {
         if (viewerOpen === open) return;
         if (open && (!photos[current] || !photos[current].ready)) return;
+        const followSong = fromSongSync || (songSyncToggle.checked && !audio.paused);
         viewerOpen = open;
         if (open) {
-          stopSlideshow();
+          syncViewer = followSong;
+          if (fromSongSync) syncOpenedViewer = true;
+          if (!followSong) stopSlideshow();
           previousBodyOverflow = document.body.style.overflow;
           document.body.style.overflow = 'hidden';
           viewer.hidden = false;
           viewerStageWrap.appendChild(stage);
           stage.classList.add('is-fullscreen');
           fullscreenBtn.setAttribute('aria-pressed', 'true');
-          viewerLoadStatus.textContent = highQualityToggle.checked ? '原圖載入中…' : '目前使用預覽畫質';
+          viewerLoadStatus.textContent = syncViewer ? '歌曲同步全螢幕輪播（預覽畫質）' : '原圖載入中…';
           requestAnimationFrame(() => {
             viewer.classList.add('is-open');
             fitPhotoImage();
             viewerCloseBtn.focus();
           });
-          if (highQualityToggle.checked) loadFullResolution(current);
+          if (syncViewer) startSlideshow();
+          else loadFullResolution(current);
         } else {
+          if (syncViewer) stopSlideshow();
           viewer.classList.remove('is-open');
           stage.classList.remove('is-fullscreen');
           if (stageHomeNextSibling && stageHomeNextSibling.parentNode === stageHomeParent) {
@@ -5637,6 +5644,8 @@
           viewer.hidden = true;
           document.body.style.overflow = previousBodyOverflow;
           fullscreenBtn.setAttribute('aria-pressed', 'false');
+          syncViewer = false;
+          syncOpenedViewer = false;
           requestAnimationFrame(fitPhotoImage);
           fullscreenBtn.focus();
         }
@@ -5644,10 +5653,10 @@
 
       function loadFullResolution(index) {
         const item = photos[index];
-        if (!item || !viewerOpen || !highQualityToggle.checked) return;
+        if (!item || !viewerOpen || syncViewer) return;
         viewerLoadStatus.textContent = '原圖載入中…';
         loadImageAsset(item.file).then(fullImage => {
-          if (!viewerOpen || current !== index || !highQualityToggle.checked) return;
+          if (!viewerOpen || current !== index || syncViewer) return;
           image.src = fullImage.src;
           image.dataset.photoFile = item.file;
           viewerLoadStatus.textContent = '';
@@ -5687,19 +5696,40 @@
         caption.textContent = item.caption || '畢業旅行回憶';
         updatePhotoCounter();
         requestAnimationFrame(fitPhotoImage);
-        if (viewerOpen) loadFullResolution(current);
+        if (viewerOpen && !syncViewer) loadFullResolution(current);
+        else if (viewerOpen && syncViewer) viewerLoadStatus.textContent = '歌曲同步全螢幕輪播（預覽畫質）';
       }
 
-      highQualityToggle.addEventListener('change', () => {
-        if (!viewerOpen) return;
-        if (highQualityToggle.checked) {
-          loadFullResolution(current);
+      function startSlideshow() {
+        if (timer !== null || readyPhotoIndexes.length < 2) return;
+        playBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>暫停輪播';
+        timer = window.setInterval(() => showPhoto(current + 1, 1), intervalMs);
+      }
+
+      function syncPlaybackToPhotos() {
+        if (!songSyncToggle.checked || audio.paused || !readyPhotoIndexes.length) return;
+        const readyToShow = loadMode === 'progressive' || (loadFinished && failedFiles.length === 0);
+        if (!readyToShow) return;
+        if (!photos[current] || !photos[current].ready) showPhoto(readyPhotoIndexes[0], 1);
+        if (!viewerOpen) setPhotoViewerOpen(true, true);
+        if (viewerOpen && syncViewer) startSlideshow();
+      }
+
+      songSyncToggle.addEventListener('change', () => {
+        if (songSyncToggle.checked) {
+          syncPlaybackToPhotos();
         } else {
-          const preview = thumbnailImages.get(current);
-          if (preview) image.src = preview.src;
-          viewerLoadStatus.textContent = '目前使用預覽畫質';
-          requestAnimationFrame(fitPhotoImage);
+          const closeSyncViewer = syncOpenedViewer;
+          stopSlideshow();
+          if (closeSyncViewer && viewerOpen) setPhotoViewerOpen(false);
         }
+      });
+      audio.addEventListener('playing', syncPlaybackToPhotos);
+      audio.addEventListener('pause', () => {
+        if (songSyncToggle.checked) stopSlideshow();
+      });
+      audio.addEventListener('ended', () => {
+        if (songSyncToggle.checked) stopSlideshow();
       });
 
       function nextPhoto() {
@@ -5742,7 +5772,10 @@
           setPhotoViewerOpen(true);
         }
       });
-      viewerCloseBtn.addEventListener('click', () => setPhotoViewerOpen(false));
+      viewerCloseBtn.addEventListener('click', () => {
+        if (songSyncToggle.checked) stopSlideshow();
+        setPhotoViewerOpen(false);
+      });
       document.addEventListener('keydown', event => {
         if (!viewerOpen) return;
         if (event.key === 'Escape') {
@@ -5828,11 +5861,13 @@
             : '第一張小圖載入後即可開始瀏覽，其餘照片會繼續載入。';
         }
         setLoadProgress(completedCount, totalCount);
+        syncPlaybackToPhotos();
       }
 
       loadModeSelect.addEventListener('change', () => {
         loadMode = loadModeSelect.value === 'all' ? 'all' : 'progressive';
         updateLoadAvailability();
+        if (loadMode === 'all' && !(loadFinished && failedFiles.length === 0) && syncViewer) setPhotoViewerOpen(false);
         if (loadMode === 'all' && !loadFinished && !panel.hidden) setPanelOpen(false);
       });
 
