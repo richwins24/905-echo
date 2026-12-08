@@ -3363,8 +3363,8 @@
     }
     audio.addEventListener('playing', countPlaybackStart);
     audio.addEventListener('play', () => openLyricsPanel(true));
-    // 一般歌詞模式預設展開；歌曲載入後可直接看詞，不必再點歌詞按鈕。
-    openLyricsPanel(true);
+    // 一般歌詞模式預設收合，使用者可按「歌詞」按鈕開啟或收合。
+    openLyricsPanel(false);
     audio.addEventListener('ended', () => openLyricsPanel(false));
     if (!document.getElementById('lyricsBox').innerHTML.trim()) {
       document.getElementById('lyricsBox').innerHTML = '<p class="text-slate-500 text-sm pt-12">播放歌曲後顯示歌詞</p>';
