@@ -1290,8 +1290,8 @@
           <div>
             <h2 class="text-lg font-black text-pink-100 md:text-xl"><i class="fa-solid fa-camera-retro mr-2"></i>畢業旅行照片 × 歌曲同步回憶</h2>
             <div class="mt-3 rounded-xl border border-pink-300/40 bg-gradient-to-r from-pink-950/80 via-indigo-950/70 to-slate-950/80 px-4 py-3 shadow-lg shadow-pink-950/30" role="note" aria-label="照片歌曲同步主打功能">
-              <p class="flex items-center gap-2 text-sm font-black text-pink-100 md:text-base"><i class="fa-solid fa-circle-play text-pink-300"></i>主打功能｜點開照片回憶，歌曲立即播放並同步輪播</p>
-              <p class="mt-1 text-xs leading-5 text-slate-200 md:text-sm">開啟後照片會跟著歌曲輪播；也可切換成「歌詞＋照片分屏」，一邊聽歌、一邊重溫畢旅回憶。</p>
+              <p class="flex items-center gap-2 text-sm font-black text-pink-100 md:text-base"><i class="fa-solid fa-circle-play text-pink-300"></i>主打功能｜從 KTV 選擇照片同步模式，歌曲與畢旅回憶同步播放</p>
+              <p class="mt-1 text-xs leading-5 text-slate-200 md:text-sm">點播放器的「KTV」即可選擇 KTV 模式、歌詞＋照片分屏，或歌曲同步全螢幕輪播。</p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1300,9 +1300,11 @@
               <option value="progressive">逐張載好即可看</option>
               <option value="all">全部載完再看</option>
             </select>
-            <label for="tripGallerySyncSlideshow" class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySyncSlideshow" type="checkbox" disabled class="accent-pink-500">歌曲同步全螢幕輪播</label>
-            <label for="tripGallerySyncSplit" class="flex items-center gap-1.5 text-xs text-slate-200"><input id="tripGallerySyncSplit" type="checkbox" disabled class="accent-purple-400">歌詞＋照片分屏</label>
-            <span id="tripGallerySongSyncStatus" class="basis-full text-right text-xs font-semibold text-amber-200" role="status" aria-live="polite">照片載入完成後，點「開啟同步回憶」即可播放歌曲並同步照片</span>
+            <span id="tripGallerySongSyncStatus" class="sr-only" role="status" aria-live="polite">同步模式可從播放器 KTV 選單選擇</span>
+            <div class="hidden" aria-hidden="true">
+              <input id="tripGallerySyncSlideshow" type="checkbox" disabled>
+              <input id="tripGallerySyncSplit" type="checkbox" disabled>
+            </div>
             <button id="tripGalleryToggleBtn" type="button" disabled aria-busy="true" aria-expanded="false" aria-controls="tripGalleryPanel" title="等待照片預覽載入" class="rounded-xl border border-pink-300/60 bg-gradient-to-r from-pink-700 to-indigo-700 px-5 py-3 text-sm font-black text-white shadow-lg shadow-pink-950/40 hover:from-pink-600 hover:to-indigo-600 disabled:cursor-not-allowed disabled:opacity-60 md:text-base">
               <i class="fa-solid fa-spinner fa-spin mr-1"></i><span>照片載入中…</span>
             </button>
@@ -1911,6 +1913,27 @@
     </div>
   </div>
 
+  <!-- KTV 播放畫面模式選擇 -->
+  <div id="ktvModePicker" class="hidden fixed inset-0 z-[140] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="ktvModePickerTitle">
+    <section class="w-full max-w-lg rounded-3xl border border-purple-300/30 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 p-5 shadow-2xl shadow-purple-950/60 md:p-7">
+      <div class="mb-5 flex items-start justify-between gap-3">
+        <div><p class="text-[10px] font-bold tracking-[.22em] text-pink-200">905 MUSIC EXPERIENCE</p><h2 id="ktvModePickerTitle" class="mt-1 text-xl font-black text-white md:text-2xl">選擇播放畫面</h2><p class="mt-2 text-xs leading-5 text-slate-300">照片同步模式會播放目前歌曲；若歌曲已在播放，會維持播放狀態。</p></div>
+        <button id="ktvModePickerClose" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-600 text-slate-300 hover:bg-slate-800" aria-label="關閉模式選單"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3">
+        <button type="button" data-ktv-mode="ktv" class="flex w-full items-center gap-4 rounded-2xl border border-purple-300/30 bg-purple-900/30 p-4 text-left transition hover:border-purple-200/70 hover:bg-purple-800/40">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-purple-500/20 text-xl text-purple-200"><i class="fa-solid fa-expand"></i></span><span><b class="block text-base font-black text-white">KTV 模式</b><small class="mt-1 block text-xs text-slate-300">全螢幕同步歌詞與播放器控制</small></span><i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+        </button>
+        <button type="button" data-ktv-mode="split" class="flex w-full items-center gap-4 rounded-2xl border border-pink-300/30 bg-pink-950/30 p-4 text-left transition hover:border-pink-200/70 hover:bg-pink-900/40">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pink-500/20 text-xl text-pink-200"><i class="fa-solid fa-table-columns"></i></span><span><b class="block text-base font-black text-white">歌詞＋照片分屏</b><small class="mt-1 block text-xs text-slate-300">歌曲播放時同步顯示歌詞與畢旅照片</small></span><i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+        </button>
+        <button type="button" data-ktv-mode="slideshow" class="flex w-full items-center gap-4 rounded-2xl border border-amber-300/30 bg-amber-950/25 p-4 text-left transition hover:border-amber-200/70 hover:bg-amber-900/35">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber-400/15 text-xl text-amber-200"><i class="fa-solid fa-images"></i></span><span><b class="block text-base font-black text-white">歌曲同步全螢幕輪播</b><small class="mt-1 block text-xs text-slate-300">歌曲播放時，畢旅照片全螢幕自動輪播</small></span><i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
   <!-- Apple Music 動態流動光暈全螢幕 KTV 沉浸模式 Modal（升級完整播放器控制列） -->
   <div id="ktvModal" class="hidden fixed inset-0 z-[100] flex flex-col justify-between p-4 md:p-8 transition-all duration-500">
     <div class="aura-blob aura-1"></div>
@@ -2037,8 +2060,8 @@
       </div>
       <div class="extra-controls relative flex items-center gap-2 md:gap-3 w-full md:w-1/4 justify-end text-xs whitespace-nowrap py-1">
         <!-- 全螢幕 KTV 按鈕 -->
-        <button id="ktvOpenBtn" class="text-xs text-purple-200 hover:text-white font-semibold transition flex items-center gap-1.5 bg-gradient-to-r from-purple-900/80 to-pink-900/80 hover:from-purple-800 hover:to-pink-800 px-3 py-1.5 rounded-lg border border-purple-500/50 shadow-md" title="登入後開啟全螢幕 KTV 沉浸模式 (按 F)">
-          <i class="fa-solid fa-expand text-pink-400"></i> <span class="hidden sm:inline">全螢幕</span> KTV
+        <button id="ktvOpenBtn" class="text-xs text-purple-200 hover:text-white font-semibold transition flex items-center gap-1.5 bg-gradient-to-r from-purple-900/80 to-pink-900/80 hover:from-purple-800 hover:to-pink-800 px-3 py-1.5 rounded-lg border border-purple-500/50 shadow-md" title="選擇 KTV 或歌曲同步照片模式 (按 F)">
+          <i class="fa-solid fa-expand text-pink-400"></i> <span class="hidden sm:inline">播放模式</span> KTV
         </button>
 
         <!-- 歌詞切換按鈕 -->
@@ -3051,7 +3074,26 @@
       }
     }
 
-    ktvOpenBtn.addEventListener('click', () => toggleKtvMode(true));
+    const ktvModePicker = document.getElementById('ktvModePicker');
+    const ktvModePickerClose = document.getElementById('ktvModePickerClose');
+    function setKtvModePickerOpen(open) {
+      ktvModePicker.classList.toggle('hidden', !open);
+      if (open) ktvModePicker.querySelector('[data-ktv-mode="ktv"]').focus();
+    }
+    ktvOpenBtn.addEventListener('click', () => setKtvModePickerOpen(true));
+    ktvModePickerClose.addEventListener('click', () => setKtvModePickerOpen(false));
+    ktvModePicker.addEventListener('click', event => {
+      if (event.target === ktvModePicker) setKtvModePickerOpen(false);
+      const option = event.target.closest('[data-ktv-mode]');
+      if (!option) return;
+      const mode = option.dataset.ktvMode;
+      setKtvModePickerOpen(false);
+      if (mode === 'ktv') toggleKtvMode(true);
+      else window.dispatchEvent(new CustomEvent('trip-gallery-mode-select', { detail: { mode } }));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !ktvModePicker.classList.contains('hidden')) setKtvModePickerOpen(false);
+    });
     ktvCloseBtn.addEventListener('click', () => toggleKtvMode(false));
     ktvPlayPauseBtn.addEventListener('click', () => playPauseBtn.click());
     document.getElementById('ktvPrevBtn').addEventListener('click', playPrev);
@@ -5630,6 +5672,16 @@
           });
         }
       }
+
+      window.addEventListener('trip-gallery-mode-select', event => {
+        const mode = event.detail && event.detail.mode;
+        if (mode !== 'split' && mode !== 'slideshow') return;
+        syncSplitToggle.checked = mode === 'split';
+        syncSlideshowToggle.checked = mode === 'slideshow';
+        setPanelOpen(true);
+        // 照片尚在載入時先啟動歌曲；照片準備完成後由既有同步流程接手。
+        startSongForGallery();
+      });
 
       function setPanelOpen(open) {
         panel.hidden = !open;
