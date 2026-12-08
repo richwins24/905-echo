@@ -5681,10 +5681,20 @@
         const mode = event.detail && event.detail.mode;
         if (!document.body.classList.contains('theme-travel')) return;
         if (mode !== 'split' && mode !== 'slideshow') return;
+        if (!allPhotosLoaded()) {
+          const loaded = readyPhotoIndexes.length;
+          const total = totalCount;
+          const failureNote = failedFiles.length ? `，另有 ${failedFiles.length} 張照片載入失敗` : '';
+          const message = total
+            ? `畢旅照片尚未全部載入完成（${loaded} / ${total} 張已就緒${failureNote}）。請等照片載入完成後，再開啟同步模式。`
+            : '畢旅照片清單或預覽尚未載入完成，請稍後再試。';
+          window.alert(message);
+          return;
+        }
         syncSplitToggle.checked = mode === 'split';
         syncSlideshowToggle.checked = mode === 'slideshow';
         setPanelOpen(true);
-        // 照片尚在載入時先啟動歌曲；照片準備完成後由既有同步流程接手。
+        // 照片已確認完整載入後才啟用同步；歌曲未播放時才會啟動。
         startSongForGallery();
       });
 
