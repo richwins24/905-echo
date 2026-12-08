@@ -1921,6 +1921,9 @@
         <button id="ktvModePickerClose" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-600 text-slate-300 hover:bg-slate-800" aria-label="關閉模式選單"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="space-y-3">
+        <button type="button" data-ktv-mode="lyrics" class="flex w-full items-center gap-4 rounded-2xl border border-sky-300/30 bg-sky-950/30 p-4 text-left transition hover:border-sky-200/70 hover:bg-sky-900/40">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sky-500/20 text-xl text-sky-200"><i class="fa-solid fa-align-center"></i></span><span><b class="block text-base font-black text-white">一般歌詞模式</b><small class="mt-1 block text-xs text-slate-300">使用原本播放器下方的同步歌詞面板</small></span><i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+        </button>
         <button type="button" data-ktv-mode="ktv" class="flex w-full items-center gap-4 rounded-2xl border border-purple-300/30 bg-purple-900/30 p-4 text-left transition hover:border-purple-200/70 hover:bg-purple-800/40">
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-purple-500/20 text-xl text-purple-200"><i class="fa-solid fa-expand"></i></span><span><b class="block text-base font-black text-white">KTV 模式</b><small class="mt-1 block text-xs text-slate-300">全螢幕同步歌詞與播放器控制</small></span><i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
         </button>
@@ -3093,7 +3096,10 @@
       const mode = option.dataset.ktvMode;
       setKtvModePickerOpen(false);
       if (mode === 'ktv') toggleKtvMode(true);
-      else window.dispatchEvent(new CustomEvent('trip-gallery-mode-select', { detail: { mode } }));
+      else if (mode === 'lyrics') {
+        if (!lyricsOn) document.getElementById('lyricsBtn').click();
+        else openLyricsPanel(true);
+      } else window.dispatchEvent(new CustomEvent('trip-gallery-mode-select', { detail: { mode } }));
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !ktvModePicker.classList.contains('hidden')) setKtvModePickerOpen(false);
@@ -3357,7 +3363,8 @@
     }
     audio.addEventListener('playing', countPlaybackStart);
     audio.addEventListener('play', () => openLyricsPanel(true));
-    openLyricsPanel(false);
+    // 一般歌詞模式預設展開；歌曲載入後可直接看詞，不必再點歌詞按鈕。
+    openLyricsPanel(true);
     audio.addEventListener('ended', () => openLyricsPanel(false));
     if (!document.getElementById('lyricsBox').innerHTML.trim()) {
       document.getElementById('lyricsBox').innerHTML = '<p class="text-slate-500 text-sm pt-12">播放歌曲後顯示歌詞</p>';
