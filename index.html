@@ -5644,8 +5644,8 @@
       nextId = songs.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
       refreshAll();
 
-      // 頁面進入時預設播放「沿途有你」；若瀏覽器阻擋自動播放，仍先載入歌曲資訊。
-      const defaultSong = songs.find(s => String(s.title || '').includes('沿途有你'));
+      // 頁面進入時預設播放「把星光留給你」；若瀏覽器阻擋自動播放，仍先載入歌曲資訊。
+      const defaultSong = songs.find(s => String(s.title || '').includes('把星光留給你'));
       if (defaultSong) {
         loadSong(defaultSong.id, 0, false).catch(() => {
           currentId = defaultSong.id;
