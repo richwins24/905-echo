@@ -265,46 +265,19 @@
     }
   
     
-        /* ===== 照南國中行事曆 10 大介面主題風格 (純事件命名) ===== */
+        /* ===== 照南國中行事曆個人化介面主題 ===== */
     :root {
-      --primary-color: #3b82f6;
-      --primary-hover: #2563eb;
-      --primary-border: #3b82f6;
-      --primary-text: #93c5fd;
-      --primary-gradient: linear-gradient(135deg, rgba(30, 58, 138, 0.7), rgba(15, 23, 42, 0.9));
-      --bg-radial: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
-      --aura-color-1: radial-gradient(circle, #1d4ed8 0%, #06b6d4 70%, transparent 100%);
-      --aura-color-2: radial-gradient(circle, #3b82f6 0%, #6366f1 70%, transparent 100%);
+      --primary-color: #f0a85c;
+      --primary-hover: #dd8741;
+      --primary-border: #f0a85c;
+      --primary-text: #ffd49a;
+      --primary-gradient: linear-gradient(135deg, rgba(120, 70, 57, .78), rgba(15, 23, 42, .94));
+      --bg-radial: radial-gradient(circle at 50% 0%, rgba(240, 168, 92, .19) 0%, rgba(15, 23, 42, 0) 70%);
+      --aura-color-1: radial-gradient(circle, #f0a85c 0%, #2dd4bf 70%, transparent 100%);
+      --aura-color-2: radial-gradient(circle, #fb7185 0%, #fbbf24 70%, transparent 100%);
     }
 
     body { background-image: var(--bg-radial); }
-
-    /* 藍色主題 (預設) */
-    body.theme-blue {
-      --primary-color: #3b82f6; --primary-hover: #2563eb; --primary-border: #3b82f6; --primary-text: #93c5fd;
-      --primary-gradient: linear-gradient(135deg, rgba(30, 58, 138, 0.7), rgba(15, 23, 42, 0.9));
-      --bg-radial: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
-      --aura-color-1: radial-gradient(circle, #1d4ed8 0%, #06b6d4 70%, transparent 100%);
-      --aura-color-2: radial-gradient(circle, #3b82f6 0%, #6366f1 70%, transparent 100%);
-    }
-
-    /* 綠色主題 */
-    body.theme-green {
-      --primary-color: #10b981; --primary-hover: #059669; --primary-border: #10b981; --primary-text: #6ee7b7;
-      --primary-gradient: linear-gradient(135deg, rgba(6, 78, 59, 0.7), rgba(15, 23, 42, 0.9));
-      --bg-radial: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
-      --aura-color-1: radial-gradient(circle, #047857 0%, #0d9488 70%, transparent 100%);
-      --aura-color-2: radial-gradient(circle, #34d399 0%, #15803d 70%, transparent 100%);
-    }
-
-    /* 經典紫主題 */
-    body.theme-purple {
-      --primary-color: #a855f7; --primary-hover: #9333ea; --primary-border: #a855f7; --primary-text: #c084fc;
-      --primary-gradient: linear-gradient(135deg, rgba(88, 28, 135, 0.7), rgba(15, 23, 42, 0.9));
-      --bg-radial: radial-gradient(circle at 50% 0%, rgba(147, 51, 234, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
-      --aura-color-1: radial-gradient(circle, #7e22ce 0%, #3b82f6 70%, transparent 100%);
-      --aura-color-2: radial-gradient(circle, #ec4899 0%, #8b5cf6 70%, transparent 100%);
-    }
 
     /* 心事主題：夜色藍紫與柔和暖光，呼應歌詞中的失落、理解與自我接納 */
     body.theme-song {
@@ -315,7 +288,7 @@
       --aura-color-2: radial-gradient(circle, #c08497 0%, #a78bfa 62%, transparent 100%);
     }
 
-    /* 響應主題色覆蓋全站組件 (包含自訂義、預設與歌曲主題) */
+    /* 響應主題色覆蓋全站組件（心事與畢業旅行介面） */
     .bg-purple-600 { background-color: var(--primary-color) !important; }
     .hover\:bg-purple-500:hover { background-color: var(--primary-hover) !important; }
     .hover\:bg-purple-800\/60:hover { background-color: color-mix(in srgb, var(--primary-hover) 35%, transparent) !important; }
@@ -963,6 +936,94 @@
       #tripPhotoViewerLyricsBox .trip-sync-lyric-line { margin-bottom: .7rem; font-size: clamp(.8rem, 4vw, 1.05rem); }
     }
 
+    /* ===== 三首歌的個人化主題介面 ===== */
+    /* ===== 三首歌共用的個人化主題介面 ===== */
+    body.theme-care {
+      --primary-color:#87bfa9; --primary-hover:#66a88e; --primary-border:#87bfa9; --primary-text:#c5f2dc;
+      --primary-gradient:linear-gradient(135deg,rgba(28,75,73,.8),rgba(15,23,42,.96));
+      --bg-radial:radial-gradient(circle at 50% 0%,rgba(110,231,183,.19) 0%,rgba(15,23,42,0) 72%);
+      --aura-color-1:radial-gradient(circle,#63c9a4 0%,#a7e2c4 58%,transparent 100%);
+      --aura-color-2:radial-gradient(circle,#f4b77b 0%,#a7d9c6 62%,transparent 100%);
+    }
+    #personalSongThemeSection { display:none; }
+    body.theme-care #personalSongThemeSection { display:block; }
+    .personal-song-intro { position:relative; overflow:hidden; margin-bottom:1rem; border:1px solid rgba(167,243,208,.17); border-radius:1.5rem; padding:1.15rem 1.35rem; background:radial-gradient(ellipse at 90% 0%,rgba(110,231,183,.14),transparent 42%),linear-gradient(120deg,rgba(15,55,59,.8),rgba(15,23,42,.86)); }
+    .personal-song-intro-kicker { color:#a7f3d0; font-size:.62rem; font-weight:900; letter-spacing:.2em; }
+    .personal-song-intro h2 { margin-top:.3rem; color:#fff; font-size:clamp(1.25rem,2.5vw,1.8rem); font-weight:950; }
+    .personal-song-intro p { margin-top:.35rem; max-width:58rem; color:rgba(226,232,240,.76); font-size:.78rem; line-height:1.75; }
+    .personal-song-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .personal-song-card { display:grid; grid-template-columns:minmax(0,1fr) 3.6rem; position:relative; isolation:isolate; overflow:hidden; min-height:100%; align-items:start; gap:.75rem; border:1px solid rgba(255,255,255,.12); border-radius:1.45rem; padding:1.1rem; background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(30,41,59,.84)); box-shadow:0 18px 44px rgba(2,6,23,.25),inset 0 1px rgba(255,255,255,.06); }
+    .personal-song-copy { position:relative; z-index:2; min-width:0; }
+    .personal-song-kicker { display:inline-flex; align-items:center; gap:.4rem; border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:.35rem .58rem; color:#e2e8f0; background:rgba(255,255,255,.06); font-size:.53rem; font-weight:800; letter-spacing:.1em; }
+    .personal-song-title { margin-top:.85rem; color:#fff; font-size:clamp(1.12rem,1.7vw,1.45rem); font-weight:950; line-height:1.35; letter-spacing:.015em; }
+    .personal-song-summary { margin-top:.55rem; color:rgba(226,232,240,.86); font-size:.76rem; line-height:1.8; }
+    .personal-song-art { position:relative; z-index:1; display:grid; min-height:3.6rem; place-items:start center; padding-top:.35rem; }
+    .personal-song-orb { display:grid; width:3.15rem; aspect-ratio:1; place-items:center; position:relative; border:1px solid rgba(255,255,255,.18); border-radius:50%; color:#d1fae5; font-size:1.05rem; background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 42%,rgba(2,6,23,.5) 76%); box-shadow:0 0 0 7px rgba(255,255,255,.025),0 0 28px rgba(110,231,183,.16),inset 0 0 18px rgba(255,255,255,.08); }
+    .personal-song-orb::before { content:''; position:absolute; inset:-.45rem; border:1px solid rgba(255,255,255,.12); border-radius:50%; }
+    .personal-song-card:nth-child(1) { border-color:rgba(253,186,116,.23); background:radial-gradient(ellipse at 90% 0%,rgba(251,191,108,.13),transparent 38%),linear-gradient(145deg,rgba(69,38,45,.78),rgba(15,23,42,.95)); }
+    .personal-song-card:nth-child(1) .personal-song-orb { color:#ffdfb4; box-shadow:0 0 0 7px rgba(251,191,108,.035),0 0 28px rgba(251,191,108,.2),inset 0 0 18px rgba(255,255,255,.08); }
+    .personal-song-card:nth-child(2) { border-color:rgba(165,180,252,.23); background:radial-gradient(ellipse at 90% 0%,rgba(129,140,248,.14),transparent 38%),linear-gradient(145deg,rgba(30,27,75,.82),rgba(15,23,42,.95)); }
+    .personal-song-card:nth-child(2) .personal-song-orb { color:#e0e7ff; box-shadow:0 0 0 7px rgba(129,140,248,.035),0 0 28px rgba(129,140,248,.2),inset 0 0 18px rgba(255,255,255,.08); }
+    .personal-song-card:nth-child(3) { border-color:rgba(110,231,183,.22); background:radial-gradient(ellipse at 90% 0%,rgba(110,231,183,.13),transparent 38%),linear-gradient(145deg,rgba(15,55,59,.82),rgba(15,23,42,.95)); }
+    @media (max-width:950px) { .personal-song-grid { grid-template-columns:1fr; }.personal-song-card { grid-template-columns:minmax(0,1fr) 3.8rem; } }
+    @media (max-width:767px) {
+      .personal-song-intro { padding:1rem; }
+      .personal-song-card { grid-template-columns:minmax(0,1fr) 2.8rem; gap:.55rem; padding:.95rem; border-radius:1.15rem; }
+      .personal-song-title { font-size:1.2rem; }
+      .personal-song-summary { font-size:.74rem; }
+      .personal-song-orb { width:2.55rem; font-size:.9rem; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .personal-song-orb::before { animation: personalOrbBreathe 7s ease-in-out infinite alternate; }
+      @keyframes personalOrbBreathe { to { transform:scale(1.07); opacity:.55; } }
+    }
+    /* ===== 聖誕歌曲「把星光留給你」主題：靜態節慶裝飾與歌曲導讀 ===== */
+    body.theme-christmas {
+      --primary-color:#d9b45f; --primary-hover:#c49a3f; --primary-border:#d9b45f; --primary-text:#f8df9b;
+      --primary-gradient:linear-gradient(135deg,rgba(20,71,61,.82),rgba(10,20,42,.96));
+      --bg-radial:radial-gradient(circle at 50% 0%,rgba(212,175,87,.2) 0%,rgba(15,23,42,0) 72%);
+      --aura-color-1:radial-gradient(circle,#d9b45f 0%,#f1d98c 58%,transparent 100%);
+      --aura-color-2:radial-gradient(circle,#2f9b70 0%,#a6d98e 62%,transparent 100%);
+    }
+    #christmasThemeSection { display:none; }
+    body.theme-christmas #christmasThemeSection { display:block; }
+    .christmas-hero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(13rem,.7fr); align-items:center; gap:1.5rem; min-height:21rem; overflow:hidden; border:1px solid rgba(234,209,137,.3); border-radius:2rem; padding:clamp(1.5rem,4vw,2.7rem); background:radial-gradient(ellipse at 82% 14%,rgba(212,175,87,.24),transparent 36%),radial-gradient(ellipse at 5% 100%,rgba(34,139,94,.2),transparent 42%),linear-gradient(125deg,rgba(7,20,39,.99),rgba(12,53,48,.96) 56%,rgba(55,38,42,.92)); box-shadow:0 24px 70px rgba(2,6,23,.36),inset 0 1px rgba(255,255,255,.08); }
+    .christmas-copy { position:relative; z-index:3; }
+    .christmas-kicker { display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(253,230,138,.32); border-radius:999px; padding:.42rem .8rem; color:#fde68a; background:rgba(253,230,138,.09); font-size:.64rem; font-weight:900; letter-spacing:.16em; }
+    .christmas-title { margin-top:1rem; color:#fff8df; font-size:clamp(2.1rem,5vw,3.9rem); font-weight:950; line-height:1.15; letter-spacing:.04em; text-shadow:0 0 28px rgba(253,230,138,.2); }
+    .christmas-description { max-width:47rem; margin-top:.9rem; color:rgba(241,245,249,.9); font-size:.9rem; line-height:2; }
+    .christmas-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.15rem; }
+    .christmas-tags span { border:1px solid rgba(253,230,138,.22); border-radius:999px; padding:.38rem .7rem; color:#fef3c7; background:rgba(255,255,255,.065); font-size:.65rem; font-weight:750; }
+    .christmas-play-button { display:inline-flex; align-items:center; gap:.55rem; margin-top:1rem; border:1px solid rgba(253,230,138,.55); border-radius:999px; padding:.7rem 1rem; color:#fff8df; background:linear-gradient(120deg,#991b1b,#166534); box-shadow:0 10px 26px rgba(2,6,23,.24); font-size:.82rem; font-weight:900; cursor:pointer; transition:filter .18s ease,transform .18s ease; }
+    .christmas-play-button:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .christmas-play-button:focus-visible { outline:3px solid #fde68a; outline-offset:3px; }
+    .christmas-play-status { min-height:1.2rem; margin-top:.35rem; color:#fde68a; font-size:.7rem; line-height:1.6; }
+    .christmas-art { position:relative; z-index:3; display:grid; min-height:15rem; place-items:center; }
+    .christmas-scene { display:block; width:min(100%,26rem); height:auto; overflow:visible; filter:drop-shadow(0 18px 24px rgba(2,6,23,.28)); }
+    /* 簡潔歌曲介紹 */
+    .christmas-story-section { margin-top:1.35rem; }
+    .christmas-section-heading { margin:0 0 .85rem; }
+    .christmas-section-eyebrow { color:#d9b45f; font-size:.62rem; font-weight:900; letter-spacing:.2em; }
+    .christmas-section-heading h3 { margin-top:.28rem; color:#fff8df; font-size:1.35rem; font-weight:900; }
+    .christmas-section-heading p { margin-top:.32rem; color:rgba(203,213,225,.76); font-size:.8rem; line-height:1.8; }
+    .christmas-story-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; }
+    .christmas-story-card { position:relative; overflow:hidden; border:1px solid rgba(234,209,137,.17); border-radius:1.2rem; padding:1rem 1.05rem; background:linear-gradient(145deg,rgba(12,31,48,.9),rgba(15,46,45,.76)); }
+    .christmas-story-card:nth-child(2) { background:linear-gradient(145deg,rgba(22,37,67,.9),rgba(21,44,56,.78)); }
+    .christmas-story-card:nth-child(3) { background:linear-gradient(145deg,rgba(49,35,48,.86),rgba(17,43,47,.82)); }
+    .christmas-story-number { display:inline-grid; width:1.65rem; height:1.65rem; place-items:center; border:1px solid rgba(253,230,138,.24); border-radius:.58rem; color:#fde68a; background:rgba(253,230,138,.08); font-size:.62rem; font-weight:900; }
+    .christmas-story-card h4 { margin-top:.62rem; color:#fff7df; font-size:.88rem; font-weight:900; }
+    .christmas-story-card p { margin-top:.4rem; color:rgba(226,232,240,.8); font-size:.74rem; line-height:1.85; }
+    .christmas-memory-note { margin-top:.85rem; border:1px solid rgba(234,209,137,.2); border-radius:1rem; padding:.85rem 1rem; color:rgba(241,245,249,.84); background:linear-gradient(100deg,rgba(212,175,87,.09),rgba(34,139,94,.08)); font-size:.76rem; line-height:1.8; }
+    .christmas-memory-note strong { color:#fde68a; }
+
+        @media (max-width:900px) { .christmas-story-grid { grid-template-columns:1fr; } }
+    @media (max-width:767px) {
+      .christmas-hero { grid-template-columns:1fr; gap:.25rem; min-height:0; border-radius:1.4rem; padding:1.15rem; }
+      .christmas-title { font-size:2.05rem; }
+      .christmas-description { font-size:.82rem; }
+      .christmas-art { min-height:9rem; }
+      .christmas-star-halo { width:8.5rem; }
+    }
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-database-compat.js"></script>
@@ -999,84 +1060,34 @@
           </div>
         </div>
         <button id="featureCompareBtn" type="button" aria-controls="featureCompareDetails" aria-expanded="false" title="展開訪客與登入功能比較" class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-purple-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-300"><i class="fa-solid fa-table-list"></i><span>功能比較</span></button>
-                <!-- 10 大行事曆介面主題切換按鈕 -->
-        <!-- 個人化主題風格切換 (藍色、綠色、經典紫、自訂義) -->
+                <!-- 個人化介面主題切換按鈕 -->
+        <!-- 個人化主題風格切換：保留既有主題，新增三首歌的專屬情緒介面 -->
         <div class="relative">
           <button id="themeMenuBtn" class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white border border-purple-400/50 transition flex items-center gap-1.5 shadow-sm" title="個人化主題風格">
             <i class="fa-solid fa-palette text-white" id="themeIcon"></i>
             <span id="themeNameLabel" class="hidden sm:inline">主題風格</span>
             <i class="fa-solid fa-chevron-down text-[10px] text-white/80"></i>
           </button>
-          <!-- 主題選擇下拉選單 -->
-          <div id="themeDropdown" class="hidden absolute right-0 mt-2 w-64 bg-slate-900/95 border border-purple-500/40 backdrop-blur-xl rounded-2xl p-3 shadow-2xl z-50 text-xs">
+          <div id="themeDropdown" class="hidden absolute right-0 mt-2 w-72 max-w-[calc(100vw-1rem)] bg-slate-900/95 border border-purple-500/40 backdrop-blur-xl rounded-2xl p-3 shadow-2xl z-50 text-xs">
             <div class="px-2 py-1 font-bold text-white border-b border-slate-800 flex items-center justify-between mb-2">
               <span>🎨 個人化主題風格</span>
               <span class="text-[10px] text-purple-400">全介面切換</span>
             </div>
-            <!-- 預設三大主題 -->
             <div class="space-y-1 mb-2.5" id="presetThemesList">
-              <div onclick="applyPresetTheme('blue')" id="themeBtn-blue" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50"></span>
-                  <div>
-                    <p class="font-bold text-white text-xs">活力藍色</p>
-                    <p class="text-[10px] text-slate-400">清新藍調視覺風格</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-check text-blue-400 text-xs check-icon hidden" id="check-blue"></i>
-              </div>
-              <div onclick="applyPresetTheme('green')" id="themeBtn-green" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50"></span>
-                  <div>
-                    <p class="font-bold text-white text-xs">青春綠色</p>
-                    <p class="text-[10px] text-slate-400">活力草綠生機風格</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-check text-emerald-400 text-xs check-icon hidden" id="check-green"></i>
-              </div>
-              <div onclick="applyPresetTheme('purple')" id="themeBtn-purple" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-purple-500 shadow-sm shadow-purple-500/50"></span>
-                  <div>
-                    <p class="font-bold text-white text-xs">經典紫色</p>
-                    <p class="text-[10px] text-slate-400">905 典雅夢幻紫調</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-check text-purple-400 text-xs check-icon hidden" id="check-purple"></i>
-              </div>
               <div onclick="applyPresetTheme('song')" id="themeBtn-song" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-indigo-400 shadow-sm shadow-indigo-400/50"></span>
-                  <div>
-                    <p class="font-bold text-white text-xs">心事單曲企劃</p>
-                    <p class="text-[10px] text-slate-400">專屬這首歌的沉浸式活動介面</p>
-                  </div>
-                </div>
+                <div class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-indigo-400 shadow-sm shadow-indigo-400/50"></span><div><p class="font-bold text-white text-xs">心事介面</p><p class="text-[10px] text-slate-400">原有沉浸式活動主題</p></div></div>
                 <i class="fa-solid fa-check text-indigo-300 text-xs check-icon hidden" id="check-song"></i>
               </div>
               <div onclick="applyPresetTheme('travel')" id="themeBtn-travel" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-sm shadow-amber-300/50"></span>
-                  <div>
-                    <p class="font-bold text-white text-xs">畢業旅行</p>
-                    <p id="travelThemeStatus" class="text-[10px] text-slate-400">所有使用者皆可使用</p>
-                  </div>
-                </div>
+                <div class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-sm shadow-amber-300/50"></span><div><p class="font-bold text-white text-xs">畢業旅行</p><p id="travelThemeStatus" class="text-[10px] text-slate-400">所有使用者皆可使用</p></div></div>
                 <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-amber-200/70 text-xs" id="travelLockIcon" aria-label="管理員解鎖後開放"></i><i class="fa-solid fa-check text-amber-200 text-xs check-icon hidden" id="check-travel"></i></span>
               </div>
-            </div>
-            <!-- 自訂義主題色區塊 -->
-            <div class="border-t border-slate-800 pt-2.5 px-2">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> 自訂義主題色彩
-                </span>
-                <span id="customColorHexLabel" class="text-[10px] font-mono text-purple-400">#3b82f6</span>
+              <div class="my-2 border-t border-slate-800"></div>
+              <div id="themeBtn-care" class="flex items-center justify-between p-2 rounded-xl opacity-60 cursor-not-allowed pointer-events-none select-none" aria-disabled="true" title="此主題尚未開放">
+                <div class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-emerald-300/70"></span><div><p class="font-bold text-white text-xs">慢慢照顧自己・三首歌</p><p class="text-[10px] text-amber-200/80">Coming Soon・目前尚未開放</p></div></div><span class="rounded-full border border-amber-200/25 px-2 py-0.5 text-[9px] font-bold text-amber-200">COMING SOON</span>
               </div>
-              <div class="flex items-center gap-2">
-                <input type="color" id="customColorPicker" value="#3b82f6" class="w-9 h-9 rounded-xl cursor-pointer border border-slate-700 bg-transparent p-0.5 hover:scale-105 transition shrink-0">
-                <div class="flex-1 text-[10px] text-slate-400 leading-tight">點擊色盤選擇喜愛的色彩，全站介面隨選即變</div>
+              <div onclick="applyPresetTheme('christmas')" id="themeBtn-christmas" class="flex items-center justify-between p-2 rounded-xl cursor-pointer hover:bg-slate-800 transition">
+                <div class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-sm shadow-amber-300/50"></span><div><p class="font-bold text-white text-xs">把星光留給你</p><p class="text-[10px] text-slate-400">聖誕回憶與祝福主題</p></div></div><i class="fa-solid fa-check text-amber-200 text-xs check-icon hidden" id="check-christmas"></i>
               </div>
             </div>
           </div>
@@ -1343,6 +1354,127 @@
         </div>
       </section>
   </div>
+
+  <!-- 三首歌的個人化主題導讀：以 CSS 光影呈現，不含照片、匯歌或播放功能 -->
+  <section id="personalSongThemeSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="三首歌的個人化主題介紹">
+    <div class="personal-song-intro">
+      <span class="personal-song-intro-kicker">本次活動・歌曲介紹</span>
+      <h2>本次活動歌曲</h2>
+      <p>以下三首歌曲會在同一個主題介面中呈現。</p>
+    </div>
+    <div class="personal-song-grid">
+    <article id="restThemeCard" class="personal-song-card" aria-labelledby="restThemeTitle">
+      <div class="personal-song-copy">
+        <span class="personal-song-kicker"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> A GENTLE PAUSE・溫柔歇息</span>
+        <h2 class="personal-song-title" id="restThemeTitle">我也想休息一下</h2>
+        <p class="personal-song-summary">這首歌像一盞落日時分的暖燈，陪著忙碌、疲倦卻仍努力向前的人，練習把「我累了」說出口。它不催促你振作，而是提醒你：今天沒有做到最好，也值得給自己一點時間。</p>
+      </div>
+      <div class="personal-song-art" aria-hidden="true"><div class="personal-song-orb"><i class="fa-solid fa-pause"></i></div></div>
+    </article>
+    <article id="strongThemeCard" class="personal-song-card" aria-labelledby="strongThemeTitle">
+      <div class="personal-song-copy">
+        <span class="personal-song-kicker"><i class="fa-solid fa-heart" aria-hidden="true"></i> NO NEED TO PRETEND・真心接住</span>
+        <h2 class="personal-song-title" id="strongThemeTitle">今天不想逞強</h2>
+        <p class="personal-song-summary">這是一首留給那些總說「我沒事」的人。它讓失望、疲倦和沒被看見的努力，都有一個可以暫時安放的地方；不必急著給答案，也不必把微笑當成責任。</p>
+      </div>
+      <div class="personal-song-art" aria-hidden="true"><div class="personal-song-orb"><i class="fa-solid fa-heart-pulse"></i></div></div>
+    </article>
+    <article id="slowThemeCard" class="personal-song-card" aria-labelledby="slowThemeTitle">
+      <div class="personal-song-copy">
+        <span class="personal-song-kicker"><i class="fa-solid fa-leaf" aria-hidden="true"></i> AT YOUR OWN PACE・自己的步伐</span>
+        <h2 class="personal-song-title" id="slowThemeTitle">慢一點也沒關係</h2>
+        <p class="personal-song-summary">當身邊的人都像有了方向，這首歌邀請你先聽聽自己的聲音。還沒找到答案不代表停在原地；那些走得緩慢、猶豫而真實的日子，也正在悄悄帶你成長。</p>
+      </div>
+      <div class="personal-song-art" aria-hidden="true"><div class="personal-song-orb"><i class="fa-solid fa-seedling"></i></div></div>
+    </article>
+    </div>
+  </section>
+
+  <!-- 聖誕歌曲專屬活動主視覺與歌曲介紹；不變更播放或資料庫功能 -->
+  <section id="christmasThemeSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="把星光留給你・聖誕歌曲主題與介紹">
+    <div class="christmas-hero">
+<div class="christmas-copy">
+        <span class="christmas-kicker"><i class="fa-solid fa-bell" aria-hidden="true"></i> CHRISTMAS SONG・聖誕回憶</span>
+        <h2 class="christmas-title">把星光留給你</h2>
+        <p class="christmas-description">以教室裡的歌聲、交換的卡片與禮物，收藏一起走過的聖誕夜。這首歌把祝福送給彼此，也記下青春裡共同的燈火；即使未來走向不同風景，再聽見熟悉的鐘聲時，仍能想起曾經一起唱過的歌曲。</p>
+        <div class="christmas-tags"><span>聖誕夜回憶</span><span>校園時光</span><span>祝福與陪伴</span><span>青春紀念</span></div>
+        <button type="button" id="christmasPlaySongBtn" data-christmas-play-title="把星光留給你" class="christmas-play-button"><i class="fa-solid fa-circle-play" aria-hidden="true"></i><span>直接聆聽《把星光留給你》</span></button>
+        <p id="christmasSongPlayerStatus" class="christmas-play-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="christmas-art" aria-hidden="true">
+        <svg class="christmas-scene" viewBox="0 0 420 300" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="xmasGlow" cx="50%" cy="46%" r="58%"><stop offset="0" stop-color="#f7d979" stop-opacity=".2"/><stop offset="1" stop-color="#f7d979" stop-opacity="0"/></radialGradient>
+            <linearGradient id="treeGreen" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4ade80"/><stop offset=".55" stop-color="#16875b"/><stop offset="1" stop-color="#07533f"/></linearGradient>
+            <linearGradient id="santaRed" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fb7185"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+            <linearGradient id="giftGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+          </defs>
+          <circle cx="210" cy="157" r="139" fill="url(#xmasGlow)"/>
+          <circle cx="210" cy="157" r="132" fill="none" stroke="#f5d67f" stroke-opacity=".24"/>
+          <circle cx="210" cy="157" r="112" fill="none" stroke="#f5d67f" stroke-opacity=".16" stroke-dasharray="3 8"/>
+          <!-- 星星與聖誕樹 -->
+          <path d="M210 27l5.6 11.4 12.6 1.8-9.1 8.9 2.2 12.5-11.3-5.9-11.3 5.9 2.2-12.5-9.1-8.9 12.6-1.8z" fill="#fde68a" stroke="#fff4c2" stroke-width="1.5"/>
+          <path d="M210 63L177 111h17l-40 46h22l-44 51h156l-44-51h22l-40-46h17z" fill="url(#treeGreen)" stroke="#a7f3d0" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M210 65L188 108m-18 48h80m-104 51h128" fill="none" stroke="#bbf7d0" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
+          <rect x="198" y="205" width="24" height="35" rx="4" fill="#9a5a2b" stroke="#e8b879" stroke-width="2"/>
+          <circle cx="210" cy="99" r="4.5" fill="#fb7185"/><circle cx="190" cy="132" r="4.5" fill="#fde68a"/><circle cx="231" cy="134" r="4.5" fill="#7dd3fc"/>
+          <circle cx="175" cy="163" r="4.7" fill="#c4b5fd"/><circle cx="213" cy="158" r="4.7" fill="#fb7185"/><circle cx="247" cy="166" r="4.7" fill="#fde68a"/>
+          <circle cx="163" cy="192" r="4.4" fill="#7dd3fc"/><circle cx="194" cy="185" r="4.4" fill="#fde68a"/><circle cx="230" cy="190" r="4.4" fill="#fb7185"/><circle cx="258" cy="193" r="4.4" fill="#c4b5fd"/>
+          <!-- 雪人：帽子、圍巾、胡蘿蔔鼻子 -->
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M55 201l-24-18m24 18l-15 2m15-2l-5-15M108 201l23-19m-23 19l15 2m-15-2l5-15" fill="none" stroke="#9a5a2b" stroke-width="4"/>
+            <circle cx="82" cy="256" r="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="82" cy="207" r="26" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="82" cy="164" r="21" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M63 150h38l-5-22H69z" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M61 151h42" stroke="#b91c1c" stroke-width="6"/>
+            <circle cx="75" cy="161" r="2.2" fill="#1e293b" stroke="none"/><circle cx="89" cy="161" r="2.2" fill="#1e293b" stroke="none"/>
+            <path d="M82 166l13 4-13 4z" fill="#f97316" stroke="none"/>
+            <path d="M65 184q17 8 34 0l-2 10q-14 8-29 0z" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+            <circle cx="82" cy="207" r="2.5" fill="#334155" stroke="none"/><circle cx="82" cy="219" r="2.5" fill="#334155" stroke="none"/>
+            <circle cx="82" cy="251" r="3" fill="#334155" stroke="none"/><circle cx="82" cy="265" r="3" fill="#334155" stroke="none"/>
+          </g>
+          <!-- 聖誕老人：紅帽、白鬍子與紅色服裝 -->
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M322 188q20-17 41 0l11 67h-63z" fill="url(#santaRed)" stroke="#fecaca" stroke-width="2"/>
+            <path d="M311 252h66l-2 11h-62z" fill="#fff7ed" stroke="#e2e8f0" stroke-width="1.5"/>
+            <path d="M318 222h48" stroke="#1e293b" stroke-width="8"/><rect x="337" y="216" width="12" height="13" rx="2" fill="#fde68a" stroke="#fff1b8" stroke-width="1.5"/>
+            <path d="M319 194l-12 26 14 4m42-30 13 25-14 4" fill="none" stroke="url(#santaRed)" stroke-width="12"/>
+            <circle cx="307" cy="224" r="7" fill="#f4c7a1" stroke="#fff1e6" stroke-width="1.5"/><circle cx="376" cy="223" r="7" fill="#f4c7a1" stroke="#fff1e6" stroke-width="1.5"/>
+            <path d="M322 265h19v8h-25q-3-5 6-8zm28 0h20q8 3 5 8h-27z" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+            <circle cx="342" cy="146" r="27" fill="#f4c7a1" stroke="#fff1e6" stroke-width="2"/>
+            <path d="M317 147q1 32 25 39 24-7 25-39-8 9-16 5-9 12-18 0-8 4-16-5z" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+            <circle cx="333" cy="143" r="2.2" fill="#1e293b"/><circle cx="351" cy="143" r="2.2" fill="#1e293b"/>
+            <circle cx="342" cy="153" r="4" fill="#ef4444" stroke="#fecaca" stroke-width="1"/>
+            <path d="M320 130q2-33 31-34 22-1 28 22l-15 8-19-8-14 16z" fill="url(#santaRed)" stroke="#fecaca" stroke-width="2"/>
+            <path d="M316 130q24 11 51 0" fill="none" stroke="#fff7ed" stroke-width="8"/>
+            <circle cx="378" cy="116" r="7" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+          </g>
+          <!-- 包裝好的聖誕禮物 -->
+          <g stroke="#fff1c2" stroke-width="1.5" stroke-linejoin="round">
+            <rect x="145" y="231" width="44" height="39" rx="3" fill="#b91c1c"/><path d="M166 231v39m-21-24h44" fill="none" stroke="#fde68a" stroke-width="5"/><path d="M166 231q-19-18-18-4 2 8 18 4 17-14 19-3 1 8-19 3z" fill="#fde68a"/>
+            <rect x="192" y="222" width="48" height="48" rx="3" fill="#166534"/><path d="M215 222v48m-23-29h48" fill="none" stroke="#facc15" stroke-width="5"/><path d="M215 222q-19-18-18-4 2 8 18 4 17-14 19-3 1 8-19 3z" fill="#facc15"/>
+            <rect x="244" y="235" width="42" height="35" rx="3" fill="#7c3aed"/><path d="M265 235v35m-21-21h42" fill="none" stroke="#fff" stroke-width="4"/><path d="M265 235q-17-16-16-4 1 7 16 4 16-13 17-3 1 7-17 3z" fill="#fff"/>
+          </g>
+          <path d="M120 284h194" stroke="#a7f3d0" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+          <path d="M128 276l4 6m168-6l4 6" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <section class="christmas-story-section" aria-labelledby="christmasStoryHeading">
+      <div class="christmas-section-heading">
+        <span class="christmas-section-eyebrow">SONG INTRODUCTION</span>
+        <h3 id="christmasStoryHeading">歌曲介紹</h3>
+        <p>從熟悉的校園聖誕夜，到送給彼此的祝福，再到各自奔向未來，歌詞把共同走過的日子收進一首歌裡。</p>
+      </div>
+      <div class="christmas-story-grid">
+        <article class="christmas-story-card"><span class="christmas-story-number">01</span><h4>教室裡的聖誕夜</h4><p>街燈、窗邊的光、教室裡唱過的歌，還有寫著心願的卡片與交換禮物。熟悉的座位和走廊，也成了值得珍藏的風景。</p></article>
+        <article class="christmas-story-card"><span class="christmas-story-number">02</span><h4>把祝福唱給彼此</h4><p>副歌將星光、祝福與回憶送給身邊的人。無論明天各自走向哪裡，都希望這份曾經分享的溫暖留在心底。</p></article>
+        <article class="christmas-story-card"><span class="christmas-story-number">03</span><h4>青春送來的禮物</h4><p>歌詞想像明年新的風景，也盼望多年後再次相遇時，還記得熟悉的旋律。一起走過的日子，是可以帶向未來的聖誕禮物。</p></article>
+      </div>
+      <div class="christmas-memory-note"><strong>歌曲想留下的話：</strong>即使未來各自前行，曾分享的心願、一起唱過的歌，以及這一晚的燈火，都會是青春裡長久珍藏的回憶。</div>
+    </section></section>
 
   <!-- 單曲限定的沉浸式聆聽企劃主視覺；切換其他主題時隱藏 -->
   <section id="heartEventBanner" class="max-w-7xl mx-auto px-4 pt-5" aria-label="單曲主題活動：沒有人知道我的心事">
@@ -3526,90 +3658,34 @@
 
 
     
-        // ===== 照南國中 115 行事曆 · 10 大介面主題風格 (純事件命名) =====
-    // ===== 個人化主題風格切換 (藍色、綠色、經典紫、自訂義) =====
-    let currentThemeMode = 'blue'; // 'blue', 'green', 'purple', 'custom'
-    let currentCustomHex = '#3b82f6';
-
-    function hexToRgb(hex) {
-      hex = hex.replace('#', '');
-      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-      const num = parseInt(hex, 16);
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-    }
-
-    function applyCustomColor(hex) {
-      currentThemeMode = 'custom';
-      currentCustomHex = hex;
-      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-travel');
-
-      const { r, g, b } = hexToRgb(hex);
-      const hoverHex = '#' + [
-        Math.max(0, r - 30).toString(16).padStart(2, '0'),
-        Math.max(0, g - 30).toString(16).padStart(2, '0'),
-        Math.max(0, b - 30).toString(16).padStart(2, '0')
-      ].join('');
-      const textHex = '#' + [
-        Math.min(255, r + 70).toString(16).padStart(2, '0'),
-        Math.min(255, g + 70).toString(16).padStart(2, '0'),
-        Math.min(255, b + 70).toString(16).padStart(2, '0')
-      ].join('');
-
-      document.documentElement.style.setProperty('--primary-color', hex);
-      document.documentElement.style.setProperty('--primary-hover', hoverHex);
-      document.documentElement.style.setProperty('--primary-border', hex);
-      document.documentElement.style.setProperty('--primary-text', textHex);
-      document.documentElement.style.setProperty('--primary-gradient', `linear-gradient(135deg, rgba(${r}, ${g}, ${b}, 0.65), rgba(15, 23, 42, 0.95))`);
-      document.documentElement.style.setProperty('--bg-radial', `radial-gradient(circle at 50% 0%, rgba(${r}, ${g}, ${b}, 0.22) 0%, rgba(15, 23, 42, 0) 70%)`);
-      document.documentElement.style.setProperty('--aura-color-1', `radial-gradient(circle, ${hex} 0%, rgba(${r}, ${g}, ${b}, 0.5) 70%, transparent 100%)`);
-      document.documentElement.style.setProperty('--aura-color-2', `radial-gradient(circle, ${textHex} 0%, ${hoverHex} 70%, transparent 100%)`);
-
-      const lbl = document.getElementById('themeNameLabel');
-      if (lbl) lbl.textContent = '自訂色彩';
-      const hexLbl = document.getElementById('customColorHexLabel');
-      if (hexLbl) hexLbl.textContent = hex;
-      const picker = document.getElementById('customColorPicker');
-      if (picker) picker.value = hex;
-
-      try {
-        localStorage.setItem('sg_theme_mode', 'custom');
-        localStorage.setItem('sg_custom_hex', hex);
-      } catch (e) {}
-
-      updateThemeUISelection();
-    }
+    // ===== 個人化主題風格：保留原主題並加入三首歌的情緒介面 =====
+    let currentThemeMode = 'travel';
+    const availableThemeModes = ['song', 'travel', 'christmas'];
 
     function applyPresetTheme(theme) {
-      // 畢業旅行主題已對所有使用者開放，不再檢查管理員帳號。
+      // 僅接受選單內的主題；不支援的舊版偏好回到畢業旅行。
+      if (!availableThemeModes.includes(theme)) theme = 'travel';
       currentThemeMode = theme;
-      // 移除動態 inline style
       ['--primary-color', '--primary-hover', '--primary-border', '--primary-text', '--primary-gradient', '--bg-radial', '--aura-color-1', '--aura-color-2'].forEach(p => {
         document.documentElement.style.removeProperty(p);
       });
-
-      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-travel');
+      document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-song', 'theme-travel', 'theme-care', 'theme-christmas');
       document.body.classList.add('theme-' + theme);
 
       const lbl = document.getElementById('themeNameLabel');
-      const names = { blue: '藍色主題', green: '綠色主題', purple: '經典紫色', song: '心事單曲企劃', travel: '畢業旅行' };
-      if (lbl) lbl.textContent = names[theme] || '主題風格';
-
-      try {
-        localStorage.setItem('sg_theme_mode', theme);
-      } catch (e) {}
-
+      const names = { song: '心事介面', travel: '畢業旅行', christmas: '把星光留給你' };
+      if (lbl) lbl.textContent = names[theme];
+      try { localStorage.setItem('sg_theme_mode', theme); } catch (e) {}
       updateThemeUISelection();
     }
 
     function updateThemeUISelection() {
-      ['blue', 'green', 'purple', 'song', 'travel'].forEach(t => {
+      availableThemeModes.forEach(t => {
         const check = document.getElementById('check-' + t);
         const btn = document.getElementById('themeBtn-' + t);
         if (check) check.classList.toggle('hidden', currentThemeMode !== t);
         if (btn) btn.classList.toggle('bg-slate-800/80', currentThemeMode === t);
       });
-      const hexLbl = document.getElementById('customColorHexLabel');
-      if (hexLbl) hexLbl.classList.toggle('font-bold', currentThemeMode === 'custom');
     }
 
     function updateTravelThemeGateUI() {
@@ -3633,31 +3709,23 @@
       });
     }
 
-    const customColorPicker = document.getElementById('customColorPicker');
-    if (customColorPicker) {
-      customColorPicker.addEventListener('input', (e) => {
-        applyCustomColor(e.target.value);
-      });
-      customColorPicker.addEventListener('change', (e) => {
-        applyCustomColor(e.target.value);
-      });
-    }
-
-    // 初始化載入使用者偏好主題
+    // 新版首次載入（包括舊版留下的主題偏好）預設進入《把星光留給你》；
+    // 使用者之後手動選擇的主題仍會照常保存並在下次載入沿用。
     try {
-      const storedMode = localStorage.getItem('sg_theme_mode');
-      // 將尚未選主題或舊版預設藍色導向「心事」；其他已選主題照常保留。
-      const savedMode = (!storedMode || storedMode === 'blue') ? 'travel' : storedMode;
-      const savedHex = localStorage.getItem('sg_custom_hex') || '#3b82f6';
-      if (savedMode === 'custom') {
-        applyCustomColor(savedHex);
+      const defaultKey = 'sg_christmas_default_v1';
+      const hasOpenedChristmasDefault = localStorage.getItem(defaultKey) === '1';
+      if (!hasOpenedChristmasDefault) {
+        applyPresetTheme('christmas');
+        localStorage.setItem(defaultKey, '1');
       } else {
-        applyPresetTheme(savedMode);
+        const storedMode = localStorage.getItem('sg_theme_mode');
+        applyPresetTheme(availableThemeModes.includes(storedMode) ? storedMode : 'christmas');
       }
     } catch (e) {
-      applyPresetTheme('song');
+      applyPresetTheme('christmas');
     }
     updateTravelThemeGateUI();
+
 
     // ===== 九宮格心情選擇：各格獨立，不設定情緒順序 =====
     (() => {
@@ -3760,6 +3828,28 @@
             if (status) status.textContent = `已載入「${title}」至下方播放器。`;
           }
         });
+      });
+    })();
+
+    // ===== 聖誕主題：由歌曲資料庫直接載入並播放同名歌曲 =====
+    (() => {
+      const button = document.getElementById('christmasPlaySongBtn');
+      const status = document.getElementById('christmasSongPlayerStatus');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const title = button.dataset.christmasPlayTitle || '把星光留給你';
+        const exact = songs.find(song => String(song.title || '').trim() === title);
+        const match = exact || songs.find(song => String(song.title || '').includes(title));
+        if (!match) {
+          if (status) status.textContent = `歌曲資料庫目前找不到「${title}」，請先將音檔加入你的歌曲資料庫。`;
+          return;
+        }
+        if (typeof window.playSongById !== 'function') {
+          if (status) status.textContent = '播放器尚未準備完成，請稍後再試。';
+          return;
+        }
+        window.playSongById(match.id);
+        if (status) status.textContent = `已載入「${match.title}」並開始播放。`;
       });
     })();
 
@@ -4037,7 +4127,7 @@
       { icon: 'fa-user-astronaut', color: 'text-cyan-300', title: '會員中心', location: '位置：登入後頁首下方的會員中心區塊', text: '登入後可以在這裡管理個人資料、收藏、播放清單、音樂幣與徽章。', target: '#accountArea' },
       { icon: 'fa-star', color: 'text-amber-300', title: '按讚、評分與留言', location: '位置：歌曲卡片下方的互動按鈕', text: '登入後可對歌曲按讚、評分與留言，留下你的聆聽回饋。', target: '#musicGrid > div:first-child' },
       { icon: 'fa-trophy', color: 'text-yellow-300', title: '905 班人氣歌曲榜', location: '位置：頁面中段「905 班人氣歌曲榜」', text: '登入後每期可以支持一首歌曲，投票結果會即時更新。', target: '#voteBox' },
-      { icon: 'fa-palette', color: 'text-fuchsia-300', title: '主題風格', location: '位置：頁首右側「主題風格」按鈕', text: '按這裡可以切換藍色、綠色、紫色、心事與其他主題風格。', target: '#themeMenuBtn' },
+      { icon: 'fa-palette', color: 'text-fuchsia-300', title: '主題風格', location: '位置：頁首右側「主題風格」按鈕', text: '按這裡可以切換「畢業旅行」與「心事介面」兩種專屬主題。', target: '#themeMenuBtn' },
       { icon: 'fa-calendar-days', color: 'text-emerald-300', title: '倒數看板', location: '位置：首頁左上方倒數看板', text: '這裡會顯示會考與畢業倒數，也可以點擊切換不同倒數模式。', target: '#gradHeroBanner' },
       { icon: 'fa-calendar-check', color: 'text-lime-300', title: '9年級・青春里程碑行事曆', location: '位置：倒數看板右側「9年級・青春里程碑行事曆」', text: '這裡整理 9 年級的重要日期與任務；系統會自動標示目前進行中的里程碑，左右滑動可以查看完整行事曆。', target: '#timelineTrack' }
     ];
