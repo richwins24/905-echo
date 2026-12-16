@@ -72,5 +72,14 @@
     "cover": "music/covers/cover-08.png",
     "src": "music/mp3/song-08.mp3",
     "lyrics_file": "music/lyrics/song-08.json"
+  },
+  {
+    "id": 10,
+    "title": "星光留給你",
+    "intro": "把星光留給你，把祝福唱給你。這是一首充滿聖誕氛圍的溫暖抒情歌曲，記錄一起度過的美好時光，也將祝福與回憶送給即將迎向未來的彼此。",
+    "genre": "聖誕抒情",
+    "cover": "music/covers/cover-10.png",
+    "src": "music/mp3/song-10.mp3",
+    "lyrics_file": "music/lyrics/song-10.json"
   }
 ]
