@@ -1,5 +1,10 @@
 [
   {"id":"daily_checkin","title":"905 報到星火","description":"領取每日登入音樂幣，記下今天也來到 905。","sticker":"✨","icon":"fa-sun","tier":"bronze"},
   {"id":"first_song","title":"青春初聲","description":"完成第一次歌曲播放。","sticker":"🎵","icon":"fa-music","tier":"bronze"},
-  {"id":"trip_memory","title":"畢旅時光膠囊","description":"完成畢旅行程明信片配對遊戲。","sticker":"🚌","icon":"fa-route","tier":"legend"}
+  {"id":"trip_memory","title":"畢旅時光膠囊","description":"完成畢旅行程明信片配對遊戲。","sticker":"🚌","icon":"fa-route","tier":"legend"},
+  {"id":"starlight_7_days","title":"七日星軌","description":"在不同日子播放歌曲，累計 7 天，留下持續閃亮的聆聽足跡。","sticker":"🌠","icon":"fa-calendar-days","tier":"silver"},
+  {"id":"constellation_5_songs","title":"星空漫遊者","description":"聆聽至少 5 首不同的歌曲，拼出自己的青春星圖。","sticker":"🌌","icon":"fa-star","tier":"silver"},
+  {"id":"star_playlist_5","title":"星光收藏歌單","description":"在個人歌單中收藏至少 5 首歌曲，收好喜歡的每一道星光。","sticker":"💿","icon":"fa-compact-disc","tier":"gold"},
+  {"id":"starlight_rater_5","title":"星語評論家","description":"為至少 5 首不同歌曲留下評分，分享你的聆聽感受。","sticker":"✨","icon":"fa-star-half-stroke","tier":"gold"},
+  {"id":"starlight_genres_4","title":"星海漫遊","description":"聆聽至少 4 種不同曲風，探索屬於你的音樂星海。","sticker":"🌈","icon":"fa-earth-asia","tier":"legend"}
 ]
