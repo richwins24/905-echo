@@ -142,6 +142,11 @@
     #lyricsBox.fx-trip-stars .lyric-line.on, #ktvLyricsBox.fx-trip-stars .ktv-line.on { color:#fef3c7; text-shadow:0 0 8px #fbbf24,0 0 22px rgba(251,191,36,.8),0 0 40px rgba(251,191,36,.38); }
     #lyricsBox.fx-sea-breeze .lyric-line.on, #ktvLyricsBox.fx-sea-breeze .ktv-line.on { color:#a5f3fc; text-shadow:0 0 8px rgba(34,211,238,.8),0 0 28px rgba(6,182,212,.68); }
     #lyricsBox.fx-sunset .lyric-line.on, #ktvLyricsBox.fx-sunset .ktv-line.on { color:#fed7aa; text-shadow:0 0 8px rgba(251,146,60,.85),0 0 24px rgba(236,72,153,.65),0 0 40px rgba(249,115,22,.35); }
+    /* 新增字幕特效：星塵微光（月亮免費）、月夜銀河與極光流彩 */
+    #lyricsBox.fx-star-dust .lyric-line.on, #ktvLyricsBox.fx-star-dust .ktv-line.on { color:#fff7cc; text-shadow:0 0 5px rgba(253,230,138,.9),0 0 14px rgba(250,204,21,.65),0 0 28px rgba(255,255,255,.28); }
+    #lyricsBox.fx-moon-galaxy .lyric-line.on, #ktvLyricsBox.fx-moon-galaxy .ktv-line.on { color:transparent; -webkit-text-fill-color:transparent; background:linear-gradient(100deg,#c4b5fd 0%,#93c5fd 48%,#f0abfc 100%); background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 0 8px rgba(167,139,250,.58)) drop-shadow(0 0 18px rgba(96,165,250,.28)); }
+    #lyricsBox.fx-aurora-flow .lyric-line.on, #ktvLyricsBox.fx-aurora-flow .ktv-line.on { color:transparent; -webkit-text-fill-color:transparent; background:linear-gradient(90deg,#5eead4,#67e8f9,#a5b4fc,#f0abfc,#5eead4); background-size:260% 100%; background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 0 9px rgba(45,212,191,.52)) drop-shadow(0 0 20px rgba(167,139,250,.28)); }
+    @keyframes lyricAuroraFlow { from { background-position:0% 50%; } to { background-position:100% 50%; } }
     #lyricsBox.fx-postcard .lyric-line.on, #ktvLyricsBox.fx-postcard .ktv-line.on { display:inline-block; border:1px solid rgba(253,186,116,.7); border-radius:.75rem; padding:.12em .55em; color:#fff7ed; background:linear-gradient(100deg,rgba(124,45,18,.38),rgba(15,23,42,.34),rgba(14,116,144,.32)); box-shadow:0 0 22px rgba(251,146,60,.22),inset 0 0 14px rgba(255,255,255,.07); }
     #lyricsBox.fx-track-ribbon .lyric-line.on, #ktvLyricsBox.fx-track-ribbon .ktv-line.on { color:transparent; -webkit-text-fill-color:transparent; background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399,#38bdf8); background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 0 10px rgba(251,191,36,.42)); }
     #lyricsBox.fx-medal-gold .lyric-line.on, #ktvLyricsBox.fx-medal-gold .ktv-line.on { color:transparent; -webkit-text-fill-color:transparent; background:linear-gradient(180deg,#fff7ae 4%,#facc15 35%,#d97706 68%,#fff0a6 100%); background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 0 10px rgba(250,204,21,.55)); }
@@ -158,6 +163,7 @@
       #lyricsBox.fx-victory-confetti .lyric-line.on, #ktvLyricsBox.fx-victory-confetti .ktv-line.on,
       #lyricsBox.fx-rainbow-relay .lyric-line.on, #ktvLyricsBox.fx-rainbow-relay .ktv-line.on { animation: lyricRainbowShift 5s linear infinite; }
       #lyricsBox.fx-finish-checker .lyric-line.on, #ktvLyricsBox.fx-finish-checker .ktv-line.on { animation: lyricFinishPulse 2s ease-in-out infinite alternate; }
+      #lyricsBox.fx-aurora-flow .lyric-line.on, #ktvLyricsBox.fx-aurora-flow .ktv-line.on { animation: lyricAuroraFlow 4.5s linear infinite; }
     }
     @keyframes lyricStarPulse { from { filter:brightness(.95); } to { filter:brightness(1.2); } }
     @keyframes lyricRainbowShift { from { background-position:0% 50%; } to { background-position:100% 50%; } }
@@ -2022,7 +2028,7 @@
           </select>
         </div>
         <div id="lyricFxShopList" class="grid max-h-[62vh] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2" aria-label="所有字幕特效商品"></div>
-        <div id="lyricFxShopStatus" class="min-h-5 border-t border-slate-800 pt-3 text-xs text-slate-400" role="status" aria-live="polite">目前提供 7 款字幕特效，其中包含畢旅限定付費特效；購買後可永久使用。</div>
+        <div id="lyricFxShopStatus" class="min-h-5 border-t border-slate-800 pt-3 text-xs text-slate-400" role="status" aria-live="polite">目前提供 10 款字幕特效，其中包含畢旅限定付費特效；購買後可永久使用。</div>
       </div>
     </section>
   </div>
@@ -3311,7 +3317,7 @@
     function applyLyricStyle() {
       if (!lyricEffectInitialized) {
         const saved = getLyricStyle().fx;
-        activeLyricEffectId = ['glow', 'heart-song'].includes(saved) ? saved : 'none';
+        activeLyricEffectId = ['glow', 'heart-song', 'star-dust'].includes(saved) ? saved : 'none';
         lyricEffectInitialized = true;
       }
       const box = document.getElementById('lyricsBox');
@@ -4368,7 +4374,12 @@
         ['genre_3', Object.keys(activity.ktvDays || {}).length >= 1], ['genre_6', Object.keys(activity.ktvDays || {}).length >= 3],
         ['morning_listener', !!activity.morningListener],
         ['night_listener', !!activity.nightListener], ['rated_1', rated >= 1], ['rated_10', rated >= 2],
-        ['playlist_tracks_10', totalPlaylistTracks() >= 2]
+        ['playlist_tracks_10', totalPlaylistTracks() >= 2],
+        ['starlight_7_days', Object.keys(activity.listeningDays || {}).length >= 7],
+        ['constellation_5_songs', plays.uniqueSongs >= 5],
+        ['star_playlist_5', totalPlaylistTracks() >= 5],
+        ['starlight_rater_5', rated >= 5],
+        ['starlight_genres_4', plays.genres >= 4]
       ];
       conditions.forEach(([id, earned]) => { if (earned) awardMemberAchievement(id); });
     }
