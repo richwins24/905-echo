@@ -1106,7 +1106,7 @@
     <section id="accountArea" class="hidden mx-auto max-w-7xl px-4 pt-4 mb-6 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-4 shadow-lg md:p-5">
       <button id="memberAccountToggle" type="button" class="hidden w-full items-center gap-3 rounded-2xl border border-cyan-300/30 bg-gradient-to-r from-slate-900 via-purple-950/70 to-cyan-950/60 px-4 py-3 text-left shadow-lg transition hover:border-cyan-200/60 hover:from-slate-800 hover:to-cyan-900/60" aria-expanded="false" aria-controls="memberAccountView" title="開啟會員中心">
         <span id="memberAccountToggleAvatar" class="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border border-cyan-300/40 bg-purple-900/60 text-lg text-white">♪</span>
-        <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center gap-x-2 gap-y-0.5"><b class="text-sm text-white">會員中心</b><span id="memberAccountToggleName" class="truncate text-xs text-cyan-200"></span></span><span id="memberAccountToggleLevel" class="mt-1 block text-[11px] text-slate-400"></span></span>
+        <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center gap-x-2 gap-y-0.5"><b class="text-sm text-white">會員中心</b><span id="memberAccountToggleName" class="truncate text-xs text-cyan-200"></span></span></span>
         <i id="memberAccountToggleIcon" class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-200" aria-hidden="true"></i>
       </button>
       <div id="memberAccountView" class="hidden">
@@ -1115,8 +1115,6 @@
           <div class="mr-auto">
             <p class="text-xs font-bold tracking-wider text-emerald-300">目前狀態：已登入</p>
             <p id="accountWelcomeName" class="mt-1 font-bold text-white">個人帳號</p>
-            <p id="memberLevelDisplay" class="mt-1 text-xs font-bold text-cyan-200" aria-live="polite">Lv.1 初聲同學・0 / 3 枚升級</p>
-            <p class="text-xs text-slate-400">稱號依累積徽章數提升；花費音樂幣不會降級。</p>
             <p class="text-xs text-slate-400">個人資料與歌單會儲存在這個帳號</p>
           </div>
           <button id="accountSignOutBtn" class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:bg-slate-700">登出</button>
@@ -1666,41 +1664,39 @@
   </section>
 
   <div class="max-w-7xl mx-auto px-4 pt-5">
-    <!-- 📢 905 畢業旅行雙歌廣播 -->
+    <!-- 📢 905 星光歌曲廣播 -->
     <div class="mb-6 bg-slate-900/90 border border-purple-500/30 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-lg backdrop-blur">
       <span class="shrink-0 flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
         <i class="fa-solid fa-bullhorn"></i> 905 廣播
       </span>
       <div class="marquee-container flex-1 text-xs text-slate-300 font-medium">
         <div class="marquee-content">
-          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
-          <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
-          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
-          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
-          <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
-          <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
-          <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
-          <span>🌊 走過壽山、看過美麗的海，最好的風景是有你們在</span>
-          <span>💛 有你們在，旅程就變得不一樣；歡笑我都記在心上</span>
-          <span>🌬️ 旗津海風吹過臉龐，義大摩天輪慢慢轉向遠方</span>
-          <span>🚂 哈瑪星鐵道留下腳印，愛河夜晚有溫暖的風景</span>
-          <span>🎤 晚會燈光照亮笑臉，大家唱著熟悉的歌、不想說再見</span>
-          <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
+          <span>🎶 905 星光企劃｜《把星光留給你》把溫柔祝福送給每一位同學</span>
+          <span>🌟 把星光留給你｜願這首歌陪你走過每一段青春旅程</span>
+          <span>✨ 抬頭看看夜空，每一顆星都收藏著我們一起走過的回憶</span>
+          <span>💫 不論明天各自走向哪裡，願星光照亮前方，也照亮彼此</span>
+          <span>🎁 把祝福化作星光，送給一路同行、一起長大的你</span>
+          <span>🌌 905 的相遇與笑聲，會像星星一樣，在記憶裡一直閃亮</span>
+          <span>🎵 聆聽《把星光留給你》，把溫暖與勇氣帶向明天</span>
+          <span>💛 願每個平凡的夜晚，都有一束星光守候著你</span>
+          <span>🌠 星光不會忘記我們的約定，青春回憶也會一直發亮</span>
+          <span>🎄 讓《把星光留給你》成為冬日裡，送給彼此的一份溫柔</span>
+          <span>🌟 謝謝你曾在 905 的星空下，和大家分享一段閃閃發亮的時光</span>
+          <span>🎶 把星光留給你，也把最真摯的祝福留在心裡</span>
         </div>
         <div class="marquee-content" aria-hidden="true">
-          <span>🎶 905 畢旅雙歌企劃｜主推〈沿途有你〉 × 第二首〈再把這一天留久一點〉</span>
-          <span>🎵 沿途有你｜寫給 905 畢業旅行與青春同行的歌</span>
-          <span>📸 再把這一天留久一點｜相機裡的照片拍了一遍又一遍，好像這樣就能把時間留住一些</span>
-          <span>🎹 能不能再把這一天留久一點，讓這段回憶再多一些時間</span>
-          <span>☀️ 清晨陽光照進車窗，我們帶著行李一起出發</span>
-          <span>😄 一路上的笑聲陪著風飛揚，窗外風景慢慢變了模樣</span>
-          <span>🌞 井仔腳的天空有陽光，高雄街道留下我們的笑</span>
-          <span>🌊 走過壽山、看過美麗的海，最好的風景是有你們在</span>
-          <span>💛 有你們在，旅程就變得不一樣；歡笑我都記在心上</span>
-          <span>🌬️ 旗津海風吹過臉龐，義大摩天輪慢慢轉向遠方</span>
-          <span>🚂 哈瑪星鐵道留下腳印，愛河夜晚有溫暖的風景</span>
-          <span>🎤 晚會燈光照亮笑臉，大家唱著熟悉的歌、不想說再見</span>
-          <span>🧳 旅程總會結束，謝謝你們陪我看過沿途的風景</span>
+          <span>🎶 905 星光企劃｜《把星光留給你》把溫柔祝福送給每一位同學</span>
+          <span>🌟 把星光留給你｜願這首歌陪你走過每一段青春旅程</span>
+          <span>✨ 抬頭看看夜空，每一顆星都收藏著我們一起走過的回憶</span>
+          <span>💫 不論明天各自走向哪裡，願星光照亮前方，也照亮彼此</span>
+          <span>🎁 把祝福化作星光，送給一路同行、一起長大的你</span>
+          <span>🌌 905 的相遇與笑聲，會像星星一樣，在記憶裡一直閃亮</span>
+          <span>🎵 聆聽《把星光留給你》，把溫暖與勇氣帶向明天</span>
+          <span>💛 願每個平凡的夜晚，都有一束星光守候著你</span>
+          <span>🌠 星光不會忘記我們的約定，青春回憶也會一直發亮</span>
+          <span>🎄 讓《把星光留給你》成為冬日裡，送給彼此的一份溫柔</span>
+          <span>🌟 謝謝你曾在 905 的星空下，和大家分享一段閃閃發亮的時光</span>
+          <span>🎶 把星光留給你，也把最真摯的祝福留在心裡</span>
         </div>
       </div>
     </div>
@@ -4286,25 +4282,6 @@
     let MEMBER_ACHIEVEMENTS = [];
     let ACHIEVEMENT_BY_ID = {};
     const BADGE_REWARD_POINTS = { bronze: 10, silver: 20, gold: 30, legend: 30 };
-    const MEMBER_LEVELS = [
-      { level: 1, title: '初聲同學', min: 0, next: 1 },
-      { level: 2, title: '旋律同行', min: 1, next: 2 },
-      { level: 3, title: '回憶收藏家', min: 2, next: 3 },
-      { level: 4, title: '905 傳說', min: 3, next: null }
-    ];
-    function getMemberLevel(badgeCount) {
-      const count = Math.max(0, Math.min(MEMBER_ACHIEVEMENTS.length, Number(badgeCount) || 0));
-      const current = [...MEMBER_LEVELS].reverse().find(level => count >= level.min) || MEMBER_LEVELS[0];
-      const next = MEMBER_LEVELS.find(level => level.min > count) || null;
-      return { ...current, count, next, progress: next ? `${count} / ${next.min} 枚` : `${count} / ${MEMBER_ACHIEVEMENTS.length} 枚・最高稱號` };
-    }
-    function renderMemberLevel() {
-      const element = document.getElementById('memberLevelDisplay');
-      if (!element) return;
-      const count = MEMBER_ACHIEVEMENTS.filter(item => hasMemberAchievement(item.id)).length;
-      const level = getMemberLevel(count);
-      element.textContent = `Lv.${level.level} ${level.title}・${level.progress}`;
-    }
     let userPlayData = {};
     let leaderboardData = {};
     let profileUnlockInProgress = false;
@@ -4331,7 +4308,6 @@
       MEMBER_ACHIEVEMENTS = achievements;
       ACHIEVEMENT_BY_ID = Object.fromEntries(MEMBER_ACHIEVEMENTS.map(item => [item.id, item]));
       updateLyricFxStoreUI();
-      renderMemberLevel();
       renderAccountPanel();
     }
 
@@ -4403,7 +4379,6 @@
       if (!collection) return;
       const earnedCount = MEMBER_ACHIEVEMENTS.filter(item => hasMemberAchievement(item.id)).length;
       if (count) count.textContent = `${earnedCount} / ${MEMBER_ACHIEVEMENTS.length}`;
-      renderMemberLevel();
       collection.innerHTML = MEMBER_ACHIEVEMENTS.map(item => {
         const earned = hasMemberAchievement(item.id);
         const tierLabel = { bronze: '青銅回聲', silver: '銀河旋律', gold: '金色珍藏', legend: '傳說限定' }[item.tier] || '905 收藏';
@@ -4474,7 +4449,7 @@
       list.innerHTML = entries.slice(0, 10).map(([uid, entry], index) => {
         const self = !!currentUser && uid === currentUser.uid;
         const avatar = entry.avatar ? `<span class="grid h-8 w-8 place-items-center rounded-full border border-cyan-200/15 bg-slate-800 text-lg">${esc(entry.avatar)}</span>` : `<span class="grid h-8 w-8 place-items-center rounded-full border border-slate-700 bg-slate-800 text-sm font-black text-cyan-100">${esc(String(entry.displayName || '同').charAt(0))}</span>`;
-        return `<article class="leaderboard-row ${self ? 'is-self' : ''}"><span class="leaderboard-rank">${index + 1}</span><span class="flex min-w-0 items-center gap-2">${avatar}<span class="min-w-0"><b class="block truncate text-xs text-white">${esc(entry.displayName || '905 同學')}${self ? '（你）' : ''}</b><span class="text-[10px] text-slate-400">Lv.${getMemberLevel(entry.badgeCount).level} ${esc(getMemberLevel(entry.badgeCount).title)}・${Number(entry.badgeCount) || 0} / ${MEMBER_ACHIEVEMENTS.length} 枚徽章</span></span></span><span class="leaderboard-metrics">聽歌 ${Number(entry.totalListens) || 0} 次<br>${Number(entry.points) || 0} 音樂幣</span></article>`;
+        return `<article class="leaderboard-row ${self ? 'is-self' : ''}"><span class="leaderboard-rank">${index + 1}</span><span class="flex min-w-0 items-center gap-2">${avatar}<span class="min-w-0"><b class="block truncate text-xs text-white">${esc(entry.displayName || '905 同學')}${self ? '（你）' : ''}</b><span class="text-[10px] text-slate-400">徽章 ${Number(entry.badgeCount) || 0} / ${MEMBER_ACHIEVEMENTS.length}</span></span></span><span class="leaderboard-metrics">聽歌 ${Number(entry.totalListens) || 0} 次<br>${Number(entry.points) || 0} 音樂幣</span></article>`;
       }).join('');
     }
 
@@ -4716,7 +4691,6 @@
       nicknameInput.value = profile.nickname || currentUser.displayName || '';
       selectedProfileAvatar = typeof profile.avatar === 'string' ? profile.avatar : '';
       renderMemberCollection();
-      document.getElementById('memberAccountToggleLevel').textContent = document.getElementById('memberLevelDisplay').textContent;
       renderProfileUnlocks(profile);
       renderDailyRewardUI();
 
