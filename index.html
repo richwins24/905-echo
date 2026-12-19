@@ -334,7 +334,12 @@
     }
 
     body.theme-song .heart-event-card { isolation: isolate; }
-    body.theme-song .event-layout { position: relative; z-index: 2; }
+    body.theme-song .event-layout {
+      position: relative; z-index: 2; min-height: 100%; padding: clamp(1.2rem, 2.4vw, 2rem);
+      border: 1px solid rgba(199, 210, 254, 0.2); border-radius: 1.6rem;
+      background: linear-gradient(145deg, rgba(30, 27, 75, .72), rgba(15, 23, 42, .64));
+      box-shadow: inset 0 1px rgba(255,255,255,.06), 0 16px 34px rgba(2,6,23,.16);
+    }
     body.theme-song .event-poster-art {
       min-height: 17rem; display: flex; align-items: center; justify-content: center; position: relative;
     }
@@ -599,6 +604,20 @@
     }
     #playlistChips button, #genreFilters button, #hotBox button { transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
     #playlistChips button:hover, #genreFilters button:hover, #hotBox button:hover { transform: translateY(-1px); }
+    .dashboard-collapse { min-width: 0; margin-bottom: 1.35rem !important; }
+    .dashboard-collapse-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem; cursor: pointer;
+      list-style: none; min-height: 3.25rem; border: 1px solid rgba(148,163,184,.2); border-radius: 1rem;
+      padding: .9rem 1.1rem; color: #e2e8f0; background: rgba(15,23,42,.82); font-size: .9rem; font-weight: 900;
+    }
+    .dashboard-collapse-summary::-webkit-details-marker { display: none; }
+    .dashboard-collapse-summary::marker { content: ''; }
+    .dashboard-collapse-summary:hover, .dashboard-collapse-summary:focus-visible { outline: none; border-color: rgba(196,181,253,.5); background: rgba(30,41,59,.95); }
+    .dashboard-collapse-summary i { color: #c4b5fd; transition: transform .2s ease; }
+    .dashboard-collapse[open] > .dashboard-collapse-summary i { transform: rotate(180deg); }
+    .dashboard-collapse > section { margin-top: .55rem; }
+    .dashboard-collapse > .dashboard-collapse-body { margin-top: .55rem; }
+    @media (max-width: 767px) { .dashboard-collapse-summary { min-height: 3rem; padding: .8rem .95rem; font-size: .84rem; } }
     #vaultBox, #plBanner, #noticeBox, #voteBox, #newSongBanner, #adminPanel {
       border-radius: 1rem;
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.14);
@@ -1030,6 +1049,90 @@
       .christmas-art { min-height:9rem; }
       .christmas-star-halo { width:8.5rem; }
     }
+    /* ===== 全站雙主打歌曲區 ===== */
+    #featuredSongsBanner { display: none !important; }
+    #mergedSongShowcase { display: none; }
+    body.theme-christmas #mergedSongShowcase { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 1.25rem; align-items: stretch; }
+    body.theme-christmas #mergedSongShowcase .merged-song-left,
+    body.theme-christmas #mergedSongShowcase #christmasThemeSection { display: contents; }
+    body.theme-christmas #mergedSongShowcase .christmas-hero { grid-column: 1; grid-row: 1; width: 100%; }
+    body.theme-christmas #mergedSongShowcase .christmas-story-section { grid-column: 1 / -1; grid-row: 2; }
+    body.theme-christmas #mergedSongShowcase #christmasThemeSection { max-width: none; width: 100%; height: auto; margin: 0; padding: 0; }
+    body.theme-christmas #mergedSongShowcase #mergedMeSongCard { grid-column: 2; grid-row: 1; align-self: stretch; }
+    .merged-me-song { position: relative; width: 100%; height: 100%; min-height: 100%; overflow: hidden; border: 1px solid rgba(251,191,36,.28); border-radius: 2rem; padding: clamp(1.35rem, 3vw, 2.2rem); background: radial-gradient(circle at 80% 14%, rgba(251,191,36,.2), transparent 28%), radial-gradient(circle at 12% 100%, rgba(180,83,9,.2), transparent 42%), linear-gradient(145deg, rgba(69,38,21,.94), rgba(15,23,42,.98) 72%); box-shadow: 0 24px 70px rgba(2,6,23,.28), inset 0 1px rgba(255,255,255,.08); }
+    .merged-me-song::before { content: '每一個我'; position: absolute; right: -1.5rem; bottom: 1.5rem; color: rgba(253,230,138,.07); font-size: clamp(4rem, 9vw, 7rem); font-weight: 900; line-height: 1; transform: rotate(-10deg); pointer-events: none; }
+    .merged-me-song .merged-me-disc { position: relative; z-index: 1; width: min(13rem, 70vw); aspect-ratio: 1; margin: 1.5rem auto 1.25rem; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.08) 0 2px, rgba(30,41,59,.8) 3px 6px); border: 1px solid rgba(253,230,138,.3); box-shadow: 0 0 55px rgba(251,191,36,.24), 0 25px 45px rgba(0,0,0,.3); display: grid; place-items: center; }
+    .merged-me-song .merged-me-disc::after { content: '✦'; color: #fde68a; font-size: 2.5rem; text-shadow: 0 0 20px rgba(251,191,36,.9); }
+    .merged-me-song .merged-me-copy { position: relative; z-index: 2; }
+    .merged-me-song .merged-me-copy h2 { margin-top: .55rem; color: #fff; font-size: clamp(1.65rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: .04em; }
+    .merged-me-song .merged-me-copy p { margin-top: .8rem; color: rgba(226,232,240,.82); font-size: .82rem; line-height: 1.8; }
+    .merged-me-song .merged-me-motivation { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid rgba(253,230,138,.16); border-radius: 1rem; background: rgba(15,23,42,.3); }
+    .merged-me-song .merged-me-motivation h3 { color: #fef3c7; font-size: .84rem; font-weight: 900; letter-spacing: .04em; }
+    .merged-me-song .merged-me-motivation p { margin-top: .45rem; color: rgba(254,243,199,.76); font-size: .76rem; line-height: 1.85; }
+    .merged-me-song .merged-me-quote { margin-top: 1rem; border-left: 2px solid rgba(251,191,36,.7); padding-left: .8rem; color: #fde68a; font-size: .78rem; line-height: 1.8; }
+    .merged-me-song .merged-me-play { margin-top: 1.3rem; display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .7rem 1rem; background: linear-gradient(90deg, #b45309, #d97706); color: #fff; font-size: .75rem; font-weight: 900; border: 1px solid rgba(253,230,138,.5); box-shadow: 0 8px 22px rgba(180,83,9,.25); }
+    body.theme-song #heartEventBanner .heart-event-card { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 1.25rem; align-items: stretch; }
+    body.theme-song #heartEventBanner .heart-event-card > .event-layout { grid-column: 1; grid-row: 1; min-width: 0; }
+    body.theme-song #heartEventBanner .heart-event-card > #heartMeSongCard { grid-column: 2; grid-row: 1; align-self: stretch; }
+    body.theme-song #heartEventBanner .heart-event-card > .relative.z-10 { grid-column: 1 / -1; grid-row: 2; }
+    @media (max-width: 1023px) { body.theme-song #heartEventBanner .heart-event-card { grid-template-columns: 1fr; } body.theme-song #heartEventBanner .heart-event-card > .event-layout { grid-column: 1; grid-row: 1; } body.theme-song #heartEventBanner .heart-event-card > #heartMeSongCard { grid-column: 1; grid-row: 2; } body.theme-song #heartEventBanner .heart-event-card > .relative.z-10 { grid-column: 1; grid-row: 3; } }
+    body.theme-trip .trip-featured-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 1.25rem; align-items: stretch; }
+    body.theme-trip .trip-featured-row > #tripPlaylistCard { margin-bottom: 0; min-width: 0; }
+    body.theme-trip .trip-featured-row > #tripMeSongCard { min-width: 0; }
+    @media (max-width: 1023px) { body.theme-trip .trip-featured-row { grid-template-columns: 1fr; gap: .75rem; } }
+    @media (max-width: 1023px) {
+      body.theme-christmas #mergedSongShowcase { grid-template-columns: 1fr; }
+      body.theme-christmas #mergedSongShowcase .christmas-hero { grid-column: 1; grid-row: 1; }
+      body.theme-christmas #mergedSongShowcase #mergedMeSongCard { grid-column: 1; grid-row: 2; }
+      body.theme-christmas #mergedSongShowcase .christmas-story-section { grid-column: 1; grid-row: 3; }
+      .merged-me-song { min-height: 0; }
+    }
+    @media (max-width: 767px) { body.theme-christmas #mergedSongShowcase { gap: .75rem; } .merged-me-song { border-radius: 1.4rem; padding: 1.15rem; } }
+    .featured-song-card {
+      position: relative; min-height: 15rem; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(196,181,253,.22); border-radius: 1.5rem;
+      background: linear-gradient(135deg, rgba(49,46,129,.58), rgba(15,23,42,.94));
+      box-shadow: 0 18px 50px rgba(2,6,23,.24);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .featured-song-card::before {
+      content: ''; position: absolute; inset: -40% -20%; pointer-events: none;
+      background: radial-gradient(circle, rgba(196,181,253,.2), transparent 55%);
+      transform: translate(20%, 10%); transition: transform .5s ease;
+    }
+    .featured-song-card:hover, .featured-song-card:focus-visible {
+      transform: translateY(-3px); border-color: rgba(251,207,232,.72);
+      box-shadow: 0 20px 55px rgba(79,70,229,.28), 0 0 0 3px rgba(244,114,182,.1);
+      outline: none;
+    }
+    .featured-song-card:hover::before, .featured-song-card:focus-visible::before { transform: translate(-8%, -8%) scale(1.15); }
+    .featured-song-card.is-starlight { background: radial-gradient(circle at 76% 24%, rgba(253,230,138,.2), transparent 18%), linear-gradient(135deg, rgba(6,78,59,.88), rgba(20,24,53,.96) 55%, rgba(127,29,29,.72)); border-color: rgba(253,230,138,.3); }
+    .featured-song-card.is-starlight::before { background: radial-gradient(circle, rgba(253,230,138,.24), transparent 56%); }
+    .featured-song-card.is-starlight .featured-song-play { background: linear-gradient(90deg, rgba(185,28,28,.72), rgba(217,119,6,.62)); border-color: rgba(253,230,138,.42); }
+    .featured-song-card.is-starlight .featured-song-art { background: radial-gradient(circle at 50% 42%, rgba(253,230,138,.16) 0 8%, transparent 9%), repeating-radial-gradient(circle, rgba(253,230,138,.08) 0 2px, rgba(6,78,59,.48) 3px 6px); box-shadow: 0 0 45px rgba(253,230,138,.3); }
+    .featured-song-card.is-starlight .featured-song-art::after { content: '★'; color: #fde68a; font-size: 2.3rem; }
+    .featured-song-card.is-me { background: linear-gradient(135deg, rgba(120,53,15,.5), rgba(15,23,42,.95) 70%); }
+    .featured-song-card.is-me::before { background: radial-gradient(circle, rgba(251,191,36,.2), transparent 56%); }
+    .featured-song-art {
+      position: absolute; right: 1.25rem; bottom: -1.25rem; width: 10rem; height: 10rem;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.2);
+      background: repeating-radial-gradient(circle, rgba(255,255,255,.07) 0 2px, rgba(15,23,42,.56) 3px 6px);
+      box-shadow: 0 0 45px rgba(129,140,248,.35); opacity: .9;
+    }
+    .is-me .featured-song-art { box-shadow: 0 0 45px rgba(251,191,36,.28); }
+    .featured-song-art::after { content: '✦'; position: absolute; inset: 0; display: grid; place-items: center; color: #fef3c7; font-size: 2rem; text-shadow: 0 0 18px currentColor; }
+    .featured-song-copy { position: relative; z-index: 1; max-width: 72%; }
+    .featured-song-copy h3 { margin-top: .45rem; color: #fff; font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 900; letter-spacing: .04em; }
+    .featured-song-copy p { margin-top: .65rem; color: rgba(226,232,240,.8); font-size: .78rem; line-height: 1.75; }
+    .featured-song-play { margin-top: 1.15rem; display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .6rem .9rem; background: rgba(255,255,255,.12); color: #fff; font-size: .72rem; font-weight: 800; border: 1px solid rgba(255,255,255,.16); }
+    .featured-song-card:hover .featured-song-play, .featured-song-card:focus-visible .featured-song-play { background: rgba(255,255,255,.2); }
+    @media (max-width: 767px) {
+      .featured-song-card { min-height: 12.5rem; }
+      .featured-song-art { right: -.8rem; bottom: -.9rem; width: 8rem; height: 8rem; }
+      .featured-song-copy { max-width: 78%; }
+      .featured-song-copy p { font-size: .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .featured-song-card { transition: none; } }
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-database-compat.js"></script>
@@ -1298,6 +1401,37 @@
   <!-- 班級公告：由 music/notice.json 載入，顯示於頁面最上方 -->
   <div id="noticeBox" class="hidden max-w-7xl mx-auto mb-5 px-5 py-5 md:px-8 md:py-7" role="status" aria-live="polite"></div>
 
+  <!-- 全站共用雙主打：兩張卡片各佔一半，點擊後直接交給既有播放器播放 -->
+  <section id="featuredSongsBanner" class="max-w-7xl mx-auto px-4 pt-5" aria-labelledby="featuredSongsTitle">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="text-[10px] font-black tracking-[.24em] text-purple-300">MY ORIGINAL SONGS</p>
+        <h2 id="featuredSongsTitle" class="mt-1 text-xl font-black text-white md:text-2xl">我的主打歌曲</h2>
+        <p class="mt-1 text-xs text-slate-400">選一首歌，直接開始聆聽 Richie 的創作。</p>
+      </div>
+      <span class="rounded-full border border-purple-300/20 bg-purple-300/10 px-3 py-1 text-[10px] font-bold text-purple-200">905・青春的回聲</span>
+    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <button type="button" class="featured-song-card is-starlight text-left" data-featured-song="星空送給你" aria-label="播放《把星光留給你》">
+        <span class="featured-song-copy block p-5 md:p-6">
+          <span class="text-[10px] font-black tracking-[.2em] text-amber-200">CHRISTMAS SONG・星光主打</span>
+          <span class="featured-song-copy block"><h3>把星光留給你</h3><p>把教室裡的歌聲、青春的祝福與共同回憶，留在星光裡送給你。</p></span>
+          <span class="featured-song-play"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>直接播放</span>
+        </span>
+        <span class="featured-song-art" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="featured-song-card is-me text-left" data-featured-song="每一個我" aria-label="播放《每一個我》">
+        <span class="featured-song-copy block p-5 md:p-6">
+          <span class="text-[10px] font-black tracking-[.2em] text-amber-200">ORIGINAL SONG・我的創作</span>
+          <span class="featured-song-copy block"><h3>每一個我</h3><p>把不同階段的自己與走過的故事，寫進旋律裡。</p></span>
+          <span class="featured-song-play"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>直接播放</span>
+        </span>
+        <span class="featured-song-art" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p id="featuredSongStatus" class="mt-3 min-h-5 text-xs text-slate-400" role="status" aria-live="polite"></p>
+  </section>
+
   <div id="tripGalleryShell" class="max-w-7xl mx-auto px-4 pt-5 mb-5">
       <!-- 畢業旅行照片輪播：清單讀取 music/trip-photos.json，照片放 music/trip-photos/ -->
       <section id="tripGallery" class="mb-6 rounded-2xl border border-pink-400/30 bg-slate-900/90 p-4 shadow-lg md:p-5">
@@ -1394,7 +1528,9 @@
     </div>
   </section>
 
-  <!-- 聖誕歌曲專屬活動主視覺與歌曲介紹；不變更播放或資料庫功能 -->
+  <!-- 聖誕歌曲與《每一個我》融合主視覺；左側保留原完整介面，右側新增個人主題曲 -->
+  <section id="mergedSongShowcase" class="max-w-7xl mx-auto px-4 pt-5" aria-label="主題歌曲雙欄介面">
+    <div class="merged-song-left">
   <section id="christmasThemeSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="把星光留給你・聖誕歌曲主題與介紹">
     <div class="christmas-hero">
 <div class="christmas-copy">
@@ -1479,6 +1615,19 @@
       </div>
       <div class="christmas-memory-note"><strong>歌曲想留下的話：</strong>即使未來各自前行，曾分享的心願、一起唱過的歌，以及這一晚的燈火，都會是青春裡長久珍藏的回憶。</div>
     </section></section>
+    </div>
+    <article id="mergedMeSongCard" class="merged-me-song" aria-labelledby="mergedMeSongTitle">
+      <div class="merged-me-copy">
+        <span class="text-[10px] font-black tracking-[.22em] text-amber-200">ORIGINAL SONG・我的主題曲</span>
+        <h2 id="mergedMeSongTitle">每一個我</h2>
+        <p>有時候熱鬧，有時候安靜；每一個不同階段的自己，都值得被好好珍藏。</p>
+        <blockquote class="merged-me-quote">「我寫下這些歌，不只是為了唱，而是想讓每段故事，都有留下的地方。」</blockquote>
+      </div>
+      <div class="merged-me-disc" aria-hidden="true"></div>
+      <p class="relative z-10 text-xs leading-6 text-amber-100/75">這是一首寫給不同階段自己的歌，也寫給正在走過自己人生故事的你。</p>
+      <button type="button" class="merged-me-play" data-featured-song="每一個我" aria-label="播放《每一個我》"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>直接播放《每一個我》</button>
+    </article>
+  </section>
 
   <!-- 單曲限定的沉浸式聆聽企劃主視覺；切換其他主題時隱藏 -->
   <section id="heartEventBanner" class="max-w-7xl mx-auto px-4 pt-5" aria-label="單曲主題活動：沒有人知道我的心事">
@@ -1509,6 +1658,21 @@
           <div class="event-poster-stamp">HEAR · FEEL · HEAL</div>
         </div>
       </div>
+      <article id="heartMeSongCard" class="merged-me-song" aria-labelledby="heartMeSongTitle">
+        <div class="merged-me-copy">
+          <span class="text-[10px] font-black tracking-[.22em] text-amber-200">ORIGINAL SONG・我的主題曲</span>
+          <h2 id="heartMeSongTitle">每一個我</h2>
+          <p>有時候熱鬧，有時候安靜；每一個不同階段的自己，都值得被好好珍藏。</p>
+          <div class="merged-me-motivation">
+            <h3>為什麼要把這些寫成歌？</h3>
+            <p>因為有些心情很難用幾句話說完，卻可以交給旋律慢慢保存。把走過的日子、曾經的快樂與低落寫進歌裡，不只是記錄自己，也希望讓正在經歷相似故事的人知道：你不是一個人，而你的每一個樣子，都值得留下。</p>
+          </div>
+          <blockquote class="merged-me-quote">「我寫下這些歌，不只是為了唱，而是想讓每段故事，都有留下的地方。」</blockquote>
+        </div>
+        <div class="merged-me-disc" aria-hidden="true"></div>
+        <p class="relative z-10 text-xs leading-6 text-amber-100/75">這是一首寫給不同階段自己的歌，也寫給正在走過自己人生故事的你。</p>
+        <button type="button" class="merged-me-play" data-featured-song="每一個我" aria-label="播放《每一個我》"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>直接播放《每一個我》</button>
+      </article>
       <div class="relative z-10 mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10 pt-4">
         <div class="flex items-center gap-3">
           <span class="text-[10px] md:text-xs tracking-wide text-indigo-100/70">留一段時間，聽聽自己的心</span>
@@ -1540,6 +1704,7 @@
 
   <!-- 畢業旅行主題限定：旅程回憶、歌詞與配對小遊戲；其他主題不顯示 -->
   <section id="tripExperienceSection" class="max-w-7xl mx-auto px-4 pt-5" aria-label="畢業旅行回憶">
+    <div class="trip-featured-row">
     <section id="tripPlaylistCard" class="mb-5 rounded-3xl p-4 sm:p-5" aria-labelledby="tripPlaylistTitle">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
@@ -1556,6 +1721,22 @@
         </div>
       </div>
     </section>
+    <article id="tripMeSongCard" class="merged-me-song" aria-labelledby="tripMeSongTitle">
+      <div class="merged-me-copy">
+        <span class="text-[10px] font-black tracking-[.22em] text-amber-200">ORIGINAL SONG・旅程裡的另一個我</span>
+        <h2 id="tripMeSongTitle">每一個我</h2>
+        <p>畢業旅行不只留下風景，也留下和同學一起笑、一起聊天，以及不想太快道別的自己。</p>
+        <div class="merged-me-motivation">
+          <h3>為什麼畢旅也要寫進這首歌？</h3>
+          <p>因為旅程會結束，但一起走過的片段不必消失。把車上的笑聲、沿途的風景與彼此陪伴的心情寫成歌，未來再次聽見時，就能找回那段一起出發的青春。</p>
+        </div>
+        <blockquote class="merged-me-quote">「照片留住畫面，而歌曲留住當時的心情。」</blockquote>
+      </div>
+      <div class="merged-me-disc" aria-hidden="true"></div>
+      <p class="relative z-10 text-xs leading-6 text-amber-100/75">《每一個我》也記錄著旅程中的我們：曾經同行、曾經歡笑，也帶著這些回憶繼續向前。</p>
+      <button type="button" class="merged-me-play" data-featured-song="每一個我" aria-label="播放《每一個我》"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>直接播放《每一個我》</button>
+    </article>
+    </div>
 
 
 
@@ -1711,7 +1892,9 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
       
       <!-- 【左】大型畢業倒數看板 -->
-      <section id="gradHeroBanner" class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-950/70 via-slate-900/90 to-indigo-950/70 border border-purple-500/40 p-6 flex flex-col justify-between shadow-2xl cursor-pointer" title="點擊切換 畢業倒數 / 認識天數">
+      <details class="dashboard-collapse lg:col-span-5">
+        <summary class="dashboard-collapse-summary"><span><i class="fa-solid fa-graduation-cap mr-2 text-amber-300"></i>905 會考倒數</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <section id="gradHeroBanner" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-950/70 via-slate-900/90 to-indigo-950/70 border border-purple-500/40 p-6 flex flex-col justify-between shadow-2xl cursor-pointer" title="點擊切換 畢業倒數 / 認識天數">
         <div>
           <div class="flex items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
@@ -1761,9 +1944,12 @@
           <span class="text-purple-300">永遠的 905 ✨</span>
         </p>
       </section>
+      </details>
 
       <!-- 【右】9年級第一學期青春里程碑大時間軸（依據行事曆） -->
-      <section class="lg:col-span-7 bg-slate-900/90 border border-purple-500/30 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
+      <details class="dashboard-collapse lg:col-span-7">
+        <summary class="dashboard-collapse-summary"><span><i class="fa-solid fa-route mr-2 text-lime-300"></i>9年級・青春里程碑行事曆</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <section class="bg-slate-900/90 border border-purple-500/30 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-lg bg-purple-600/30 text-purple-400 flex items-center justify-center font-bold text-sm border border-purple-500/40">
@@ -1855,6 +2041,7 @@
         </div>
         <p class="text-[11px] text-slate-500 mt-2 text-right">← 左右滑動查看九年級里程碑，已為你定位下一個任務 →</p>
       </section>
+      </details>
 
     </div>
   </div>
@@ -1883,6 +2070,9 @@
       <button id="newSongDismiss" class="shrink-0 text-xs text-slate-300 hover:text-white">知道了</button>
     </div>
 
+    <details class="dashboard-collapse mb-4">
+      <summary class="dashboard-collapse-summary"><span><i class="fa-solid fa-folder mr-2 text-amber-300"></i>播放清單</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <div class="dashboard-collapse-body">
     <!-- 播放清單工具與新歌通知 -->
     <div id="myListBox" class="mb-4 flex flex-wrap items-center gap-2 text-sm">
       <span class="text-slate-400"><i class="fa-solid fa-folder"></i> 播放清單</span>
@@ -1922,12 +2112,17 @@
       </div>
       <div id="playlistAddList" class="max-h-72 space-y-2 overflow-y-auto"></div>
     </div>
+      </div>
+    </details>
 
     <!-- 本週熱門 -->
     <div id="hotBox" class="flex flex-wrap items-center gap-2 mb-6"></div>
 
     <!-- 905 班人氣歌曲榜 -->
-    <div id="voteBox" class="mb-6 overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 p-4 shadow-lg md:p-5"></div>
+    <details class="dashboard-collapse mb-6">
+      <summary class="dashboard-collapse-summary"><span><i class="fa-solid fa-trophy mr-2 text-amber-300"></i>905 班人氣歌曲榜</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <div id="voteBox" class="dashboard-collapse-body overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 p-4 shadow-lg md:p-5"></div>
+    </details>
 
     <!-- 篩選與排序 -->
     <div class="flex flex-col md:flex-row md:items-center gap-3 mb-6">
@@ -5294,6 +5489,52 @@
       fadeVolume(target, 500);
     }
 
+    function findFeaturedSong(displayTitle) {
+      const aliases = displayTitle === '星空送給你'
+        ? ['星空送給你', '把星光留給你', '星光送給你']
+        : ['每一個我'];
+      return songs.find(song => aliases.some(title => String(song.title || '').trim() === title))
+        || songs.find(song => aliases.some(title => String(song.title || '').includes(title)));
+    }
+
+    async function playFeaturedSong(displayTitle) {
+      const status = document.getElementById('featuredSongStatus');
+      const song = findFeaturedSong(displayTitle);
+      if (!song) {
+        if (status) status.textContent = `目前歌曲庫尚未找到《${displayTitle}》，請確認 music/songs.json 已加入音檔。`;
+        return;
+      }
+      if (status) status.textContent = `正在播放《${song.title}》…`;
+      try {
+        window.playSongById(song.id);
+        if (status) status.textContent = `目前播放：${song.title}`;
+      } catch (error) {
+        console.error('主打歌曲播放失敗：', error);
+        if (status) status.textContent = `《${song.title}》暫時無法播放，請稍後再試。`;
+      }
+    }
+
+    document.getElementById('featuredSongsBanner')?.addEventListener('click', event => {
+      const card = event.target.closest('[data-featured-song]');
+      if (!card) return;
+      playFeaturedSong(card.dataset.featuredSong);
+    });
+    document.getElementById('mergedMeSongCard')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-featured-song]');
+      if (!button) return;
+      playFeaturedSong(button.dataset.featuredSong);
+    });
+    document.getElementById('heartMeSongCard')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-featured-song]');
+      if (!button) return;
+      playFeaturedSong(button.dataset.featuredSong);
+    });
+    document.getElementById('tripMeSongCard')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-featured-song]');
+      if (!button) return;
+      playFeaturedSong(button.dataset.featuredSong);
+    });
+
     document.getElementById('randomBtn').addEventListener('click', () => {
       const pool = getFilteredSongs().filter(s => s.id !== currentId);
       const unheard = pool.filter(s => !userHist[s.id]);
@@ -5629,8 +5870,8 @@
       nextId = songs.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
       refreshAll();
 
-      // 頁面進入時預設播放「把星光留給你」；若瀏覽器阻擋自動播放，仍先載入歌曲資訊。
-      const defaultSong = songs.find(s => String(s.title || '').includes('把星光留給你'));
+      // 頁面進入時預設載入主打歌曲；是否自動播放仍遵守瀏覽器的播放政策。
+      const defaultSong = findFeaturedSong('星空送給你');
       if (defaultSong) {
         loadSong(defaultSong.id, 0, false).catch(() => {
           currentId = defaultSong.id;
