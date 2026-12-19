@@ -81,5 +81,14 @@
     "cover": "music/covers/cover-10.png",
     "src": "music/mp3/song-10.mp3",
     "lyrics_file": "music/lyrics/song-10.json"
+  },
+  {
+    "id": 11,
+    "title": "每一個我",
+    "intro": "每個人都有不同的模樣，有時熱鬧，有時安靜。透過音樂記錄生活中的心情、故事與每個不同的自己，讓那些平凡的瞬間，都成為值得珍藏的回憶。",
+    "genre": "主題曲",
+    "cover": "music/covers/cover-11.png",
+    "src": "music/mp3/song-11.mp3",
+    "lyrics_file": "music/lyrics/song-11.json"
   }
 ]
